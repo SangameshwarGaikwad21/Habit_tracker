@@ -3,8 +3,7 @@ import User from "@/models/user.models";
 import { ConnectionTODB } from "@/config/Db";
 import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
-import { randomInt, createHash } from "crypto";
-import { sendVerificationEmail } from "@/helpers/sendVerification";
+import jwt from "jsonwebtoken";
 
 export async function POST(request: NextRequest) {
   try {
@@ -12,6 +11,7 @@ export async function POST(request: NextRequest) {
 
     const { email, password } = await request.json();
 
+    // Validate input
     if (
       typeof email !== "string" ||
       typeof password !== "string" ||
@@ -27,9 +27,13 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Normalize email
     const normalizedEmail = email.trim().toLowerCase();
 
-    const user = await User.findOne({ email: normalizedEmail });
+    // Find user
+    const user = await User.findOne({
+      email: normalizedEmail,
+    });
 
     if (!user) {
       return NextResponse.json(
@@ -41,6 +45,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Compare password
     const isPasswordValid = await bcrypt.compare(
       password,
       user.password
@@ -56,73 +61,52 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (!user.isVerified) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Please verify your email first.",
-        },
-        { status: 403 }
-      );
+    // Check JWT secret
+    const jwtSecret = process.env.JWT_SECRET;
+
+    if (!jwtSecret) {
+      throw new Error("JWT_SECRET is not configured.");
     }
 
-    // Generate a secure six-digit login OTP
-    const otp = randomInt(100000, 1000000).toString();
-
-    const loginOtpHash = createHash("sha256")
-      .update(otp)
-      .digest("hex");
-
-    const loginOtpExpiry = new Date(
-      Date.now() + 10 * 60 * 1000
+    // Generate JWT token
+    const token = jwt.sign(
+      {
+        userId: user._id.toString(),
+      },
+      jwtSecret,
+      {
+        expiresIn: "7d",
+      }
     );
 
-    // Save the OTP hash and expiry
-    user.loginOtpHash = loginOtpHash;
-    user.loginOtpExpiry = loginOtpExpiry;
-
-    await user.save();
-
-    const emailResponse = await sendVerificationEmail(
-      user.email,
-      user.username,
-      otp,
-      "Habit Tracker - Login OTP"
-    );
-
-    if (!emailResponse.success) {
-      // Clear the OTP if email delivery fails
-      await User.updateOne(
-        { _id: user._id, loginOtpHash },
-        {
-          $unset: {
-            loginOtpHash: 1,
-            loginOtpExpiry: 1,
-          },
-        }
-      );
-
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Could not send login OTP. Please try again.",
-        },
-        { status: 502 }
-      );
-    }
-
-    // Do not create a session at this stage
-    return NextResponse.json(
+    // Create response
+    const response = NextResponse.json(
       {
         success: true,
-        requiresOtp: true,
-        message: "Login OTP sent to your email.",
-        email: user.email,
+        message: "Login successful.",
+        user: {
+          id: user._id.toString(),
+          username: user.username,
+          email: user.email,
+          isAdmin: user.isAdmin,
+        },
       },
       { status: 200 }
     );
+
+    // Store JWT in HTTP-only cookie
+    response.cookies.set("token", token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
+      maxAge: 7 * 24 * 60 * 60,
+    });
+
+    return response;
+
   } catch (error: unknown) {
-    console.error("Login OTP error:", error);
+    console.error("Login error:", error);
 
     return NextResponse.json(
       {

@@ -17,7 +17,7 @@ export async function sendVerificationEmail(
     const { data, error } = await resend.emails.send({
       from: process.env.RESEND_FROM_EMAIL!,
       to: email,
-      subject: "Habit Tracker - Email Verification Code",
+      subject,
       react: VerificationEmail({
         username,
         otp: verifyCode,
@@ -29,25 +29,22 @@ export async function sendVerificationEmail(
 
       return {
         success: false,
-        message: "Failed to send Habit Tracker verification email.",
+        message: "Failed to send email.",
       };
     }
 
-    console.log("Habit Tracker verification email sent:", data?.id);
+    console.log("Email sent:", data?.id);
 
     return {
       success: true,
-      message: "Habit Tracker verification email sent successfully.",
+      message: "Email sent successfully.",
     };
-  } catch (emailError) {
-    console.error(
-      "Error sending Habit Tracker verification email:",
-      emailError
-    );
+  } catch (error) {
+    console.error("Email sending error:", error);
 
     return {
       success: false,
-      message: "Failed to send Habit Tracker verification email.",
+      message: "Failed to send email.",
     };
   }
 }
