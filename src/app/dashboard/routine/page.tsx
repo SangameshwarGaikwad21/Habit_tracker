@@ -197,159 +197,145 @@ export default function RoutinePage() {
   }
 
   return (
-    <main className="min-h-screen bg-[var(--page-bg)] p-4 text-[var(--text-primary)] sm:p-6 lg:p-8">
-      <div className="mx-auto max-w-6xl space-y-8">
+  <main className="flex h-[calc(100dvh-0px)] min-h-0 flex-col overflow-hidden bg-[var(--page-bg)] p-4 text-[var(--text-primary)] sm:p-6 lg:p-8">
+    <div className="mx-auto flex h-full min-h-0 w-full max-w-6xl flex-col gap-5">
 
-        {/* HEADER */}
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-          <div>
-            <p className="text-sm font-medium text-[var(--accent)]">
-              DAILY PLANNER
-            </p>
-
-            <h1 className="mt-2 text-3xl font-bold">
-              My Routine
-            </h1>
-
-            <p className="mt-2 text-sm text-[var(--text-secondary)]">
-              Create and manage your daily activities.
-            </p>
-          </div>
-
-         <button
-            type="button"
-            onClick={handleSaveRoutine}
-            disabled={isLoading || routine.length === 0}
-            className="inline-flex w-auto items-center justify-center rounded-xl bg-[var(--accent)] px-6 py-3 font-semibold text-[var(--accent-contrast)] transition hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {isLoading ? (
-              <>
-                <span className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-                Saving...
-              </>
-            ) : (
-              "Save Routine"
-            )}
-          </button>
-        </div>
-
-        {/* TOTAL ACTIVITIES */}
-        <div className={cardClass}>
-          <p className="text-sm text-[var(--text-secondary)]">
-            Total Routine Activities
+      {/* HEADER */}
+      <div className="flex shrink-0 flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div>
+          <p className="text-sm font-medium text-[var(--accent)]">
+            DAILY PLANNER
           </p>
 
-          <h2 className="mt-2 text-3xl font-bold">
-            {routine.length}
-          </h2>
+          <h1 className="mt-2 text-3xl font-bold">
+            My Routine
+          </h1>
+
+          <p className="mt-2 text-sm text-[var(--text-secondary)]">
+            Create and manage your daily activities.
+          </p>
         </div>
 
-        {/* MESSAGES */}
-        {(formError || error || successMessage) && (
-          <div
-            className={`rounded-xl border p-4 text-sm ${
-              formError || error
-                ? "border-red-500/30 bg-red-500/10 text-red-500"
-                : "border-emerald-500/30 bg-emerald-500/10 text-emerald-500"
-            }`}
-          >
-            {formError || error || successMessage}
-          </div>
-        )}
+        <button
+          type="button"
+          onClick={handleSaveRoutine}
+          disabled={isLoading || routine.length === 0}
+          className="inline-flex w-auto shrink-0 items-center justify-center rounded-xl bg-[var(--accent)] px-6 py-3 font-semibold text-[var(--accent-contrast)] transition hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {isLoading ? "Saving..." : "Save Routine"}
+        </button>
+      </div>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[350px_1fr]">
+      {/* TOTAL ACTIVITIES */}
+      <div className={`${cardClass} shrink-0`}>
+        <p className="text-sm text-[var(--text-secondary)]">
+          Total Routine Activities
+        </p>
 
-          {/* ADD ROUTINE FORM */}
-          <section className={`${cardClass} h-fit`}>
-            <h2 className="text-xl font-semibold">
-              {editingIndex !== null ? "Edit Activity" : "Add Routine"}
-            </h2>
+        <h2 className="mt-2 text-3xl font-bold">
+          {routine.length}
+        </h2>
+      </div>
 
-            <p className="mt-2 text-sm text-[var(--text-secondary)]">
-              Add an activity and choose its duration.
-            </p>
+      {/* MESSAGES */}
+      {(formError || error || successMessage) && (
+        <div className="shrink-0 rounded-xl border border-[var(--border-color)] p-3 text-sm">
+          {formError || error || successMessage}
+        </div>
+      )}
 
-            <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+      {/* MAIN CONTENT */}
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-5 overflow-hidden lg:grid-cols-[350px_minmax(0,1fr)]">
 
-              <div>
-                <label className="mb-2 block text-sm font-medium">
-                  Activity Name
-                </label>
+        {/* ADD ROUTINE FORM */}
+        <section className={`${cardClass} h-fit`}>
+          <h2 className="text-xl font-semibold">
+            {editingIndex !== null ? "Edit Activity" : "Add Routine"}
+          </h2>
 
-                <input
-                  type="text"
-                  name="title"
-                  value={activity.title}
-                  onChange={handleChange}
-                  placeholder="e.g. Study DSA, Gym, Reading..."
-                  className={inputClass}
-                />
-              </div>
+          <p className="mt-2 text-sm text-[var(--text-secondary)]">
+            Add an activity and choose its duration.
+          </p>
 
-              <div>
-                <label className="mb-2 block text-sm font-medium">
-                  Start Time
-                </label>
+          <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+            <div>
+              <label className="mb-2 block text-sm font-medium">
+                Activity Name
+              </label>
 
-                <input
-                  type="time"
-                  name="startTime"
-                  value={activity.startTime}
-                  onChange={handleChange}
-                  className={inputClass}
-                />
-              </div>
-
-              <div>
-                <label className="mb-2 block text-sm font-medium">
-                  End Time
-                </label>
-
-                <input
-                  type="time"
-                  name="endTime"
-                  value={activity.endTime}
-                  onChange={handleChange}
-                  className={inputClass}
-                />
-              </div>
-
-              <button type="submit" className={primaryButton}>
-                {editingIndex !== null
-                  ? "Update Activity"
-                  : "+ Add Activity"}
-              </button>
-
-              {editingIndex !== null && (
-                <button
-                  type="button"
-                  onClick={resetForm}
-                  className="w-full rounded-xl border border-[var(--border-color)] py-3 text-sm text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
-                >
-                  Cancel
-                </button>
-              )}
-            </form>
-          </section>
-
-          {/* ROUTINE LIST */}
-          <section className={cardClass}>
-            <div className="mb-6 flex items-center justify-between">
-              <div>
-                <h2 className="text-xl font-semibold">
-                  My Daily Activities
-                </h2>
-
-                <p className="mt-1 text-sm text-[var(--text-secondary)]">
-                  Your personal daily schedule.
-                </p>
-              </div>
-
-              <span className="rounded-lg bg-[var(--accent)]/10 px-3 py-2 text-xs text-[var(--accent)]">
-                {routine.length} Activities
-              </span>
+              <input
+                type="text"
+                name="title"
+                value={activity.title}
+                onChange={handleChange}
+                placeholder="e.g. Study DSA, Gym, Reading..."
+                className={inputClass}
+              />
             </div>
 
+            <div>
+              <label className="mb-2 block text-sm font-medium">
+                Start Time
+              </label>
+
+              <input
+                type="time"
+                name="startTime"
+                value={activity.startTime}
+                onChange={handleChange}
+                className={inputClass}
+              />
+            </div>
+
+            <div>
+              <label className="mb-2 block text-sm font-medium">
+                End Time
+              </label>
+
+              <input
+                type="time"
+                name="endTime"
+                value={activity.endTime}
+                onChange={handleChange}
+                className={inputClass}
+              />
+            </div>
+
+            <button type="submit" className={primaryButton}>
+              {editingIndex !== null ? "Update Activity" : "+ Add Activity"}
+            </button>
+
+            {editingIndex !== null && (
+              <button
+                type="button"
+                onClick={resetForm}
+                className="w-full rounded-xl border border-[var(--border-color)] py-3 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              >
+                Cancel
+              </button>
+            )}
+          </form>
+        </section>
+
+        {/* ROUTINE LIST - INTERNAL SCROLL */}
+        <section className={`${cardClass} flex min-h-0 flex-col overflow-hidden`}>
+          <div className="mb-5 flex shrink-0 items-center justify-between">
+            <div>
+              <h2 className="text-xl font-semibold">
+                My Daily Activities
+              </h2>
+
+              <p className="mt-1 text-sm text-[var(--text-secondary)]">
+                Your personal daily schedule.
+              </p>
+            </div>
+
+            <span className="rounded-lg bg-[var(--accent)]/10 px-3 py-2 text-xs text-[var(--accent)]">
+              {routine.length} Activities
+            </span>
+          </div>
+
+          <div className="min-h-0 flex-1 space-y-3 overflow-y-auto pr-2">
             {routine.length === 0 ? (
               <div className="flex min-h-64 flex-col items-center justify-center text-center">
                 <span className="text-5xl">📋</span>
@@ -363,50 +349,49 @@ export default function RoutinePage() {
                 </p>
               </div>
             ) : (
-              <div className="space-y-3">
-                {routine.map((item, index) => (
-                  <div
-                    key={index}
-                    className="flex flex-col justify-between gap-4 rounded-xl border border-[var(--border-color)] bg-[var(--input-bg)] p-4 sm:flex-row sm:items-center"
-                  >
-                    <div className="flex min-w-0 items-center gap-3">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--accent)]/10 text-lg text-[var(--accent)]">
-                        🕒
-                      </span>
+              routine.map((item, index) => (
+                <div
+                  key={index}
+                  className="flex flex-col justify-between gap-4 rounded-xl border border-[var(--border-color)] bg-[var(--input-bg)] p-4 sm:flex-row sm:items-center"
+                >
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--accent)]/10 text-lg text-[var(--accent)]">
+                      🕒
+                    </span>
 
-                      <div className="min-w-0">
-                        <p className="break-words font-medium">
-                          {item.title}
-                        </p>
+                    <div className="min-w-0">
+                      <p className="break-words font-medium">
+                        {item.title}
+                      </p>
 
-                        <p className="mt-1 text-xs text-[var(--text-secondary)]">
-                          {formatTime(item.startTime)} – {formatTime(item.endTime)}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex shrink-0 gap-2">
-                      <button
-                        onClick={() => handleEdit(index)}
-                        className="rounded-lg border border-[var(--border-color)] px-3 py-2 text-xs text-[var(--accent)] transition hover:bg-[var(--accent)]/10"
-                      >
-                        Edit
-                      </button>
-
-                      <button
-                        onClick={() => handleDelete(index)}
-                        className="rounded-lg border border-red-500/20 px-3 py-2 text-xs text-red-500 transition hover:bg-red-500/10"
-                      >
-                        Delete
-                      </button>
+                      <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                        {formatTime(item.startTime)} – {formatTime(item.endTime)}
+                      </p>
                     </div>
                   </div>
-                ))}
-              </div>
+
+                  <div className="flex shrink-0 gap-2">
+                    <button
+                      onClick={() => handleEdit(index)}
+                      className="rounded-lg border border-[var(--border-color)] px-3 py-2 text-xs text-[var(--accent)] hover:bg-[var(--accent)]/10"
+                    >
+                      Edit
+                    </button>
+
+                    <button
+                      onClick={() => handleDelete(index)}
+                      className="rounded-lg border border-red-500/20 px-3 py-2 text-xs text-red-500 hover:bg-red-500/10"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </div>
+              ))
             )}
-          </section>
-        </div>
+          </div>
+        </section>
       </div>
-    </main>
-  );
+    </div>
+  </main>
+);
 }
