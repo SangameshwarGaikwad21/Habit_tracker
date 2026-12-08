@@ -50,29 +50,27 @@ export default function LoginPage() {
 
   // Handle login
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  event.preventDefault();
 
-    if (!formData.email.trim() || !formData.password) {
-      return;
-    }
+  if (!formData.email.trim() || !formData.password) {
+    return;
+  }
 
-    try {
-      const result = await dispatch(
-        loginUser({
-          email: formData.email.trim(),
-          password: formData.password,
-        })
-      ).unwrap();
+  try {
+    await dispatch(
+      loginUser({
+        email: formData.email.trim(),
+        password: formData.password,
+      })
+    ).unwrap();
 
-      if (result.success && result.requiresOtp) {
-      router.push(
-        `/verify-otp?email=${encodeURIComponent(result.email)}`
-      );
-    }
-    } catch (err) {
-      console.error("Login failed:", err);
-    }
-  };
+    // Direct login success redirect
+    router.push("/dashboard");
+  } catch (err) {
+    console.error("Login failed:", err);
+  }
+};
+
 
   return (
     <main
