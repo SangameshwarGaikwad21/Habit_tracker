@@ -2,13 +2,15 @@ import { configureStore } from "@reduxjs/toolkit";
 import authReducer from "./fetures/auth.Slice";
 import habitReducer from "./fetures/habit.slice";
 import routineReducer from "./fetures/routine.slice";
+import taskReducer from "./fetures/task.Slice";
 
 
 export const store = configureStore({
   reducer: {
       auth: authReducer,
       habit: habitReducer,
-      routine:routineReducer
+      routine:routineReducer,
+      task:taskReducer
   },
 });
 
