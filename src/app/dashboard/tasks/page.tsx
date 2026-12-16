@@ -193,8 +193,8 @@ export default function TasksPage() {
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="e.g. Complete DSA practice, Learn PostgreSQL..."
-              className="min-w-0 flex-1 rounded-xl border border-slate-700 bg-[#1b2739] px-4 py-3 text-sm text-white outline-none placeholder:text-slate-500 transition focus:border-sky-400"
+              placeholder="Add any task..."
+              className="min-w-0 flex-1 rounded-xl border border-slate-700 bg-[#1b2739] px-5 py-5 text-sm text-white outline-none placeholder:text-slate-500 transition focus:border-sky-400"
             />
 
             <button
