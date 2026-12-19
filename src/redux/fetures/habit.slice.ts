@@ -1,4 +1,3 @@
-
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "@/lib/axios";
 import type { AxiosError } from "axios";
