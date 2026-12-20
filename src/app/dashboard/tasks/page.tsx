@@ -36,12 +36,30 @@ export default function TasksPage() {
   const [editId, setEditId] = useState<string | null>(null);
   const [editTitle, setEditTitle] = useState("");
 
-  // Fetch tasks
+  // --------------------------------------
+  // THEME CLASSES
+  // --------------------------------------
+
+  const cardClass =
+    "rounded-xl border border-[var(--border-color)] bg-[var(--card-bg)] transition-colors duration-300";
+
+  const mutedText = "text-[var(--text-secondary)]";
+
+  const inputClass =
+    "min-w-0 rounded-xl border border-[var(--border-color)] bg-[var(--input-bg)] px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition placeholder:text-[var(--text-secondary)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/10";
+
+  // --------------------------------------
+  // FETCH TASKS
+  // --------------------------------------
+
   useEffect(() => {
     dispatch(fetchTasks());
   }, [dispatch]);
 
-  // Create task
+  // --------------------------------------
+  // CREATE TASK
+  // --------------------------------------
+
   const handleCreateTask = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -55,7 +73,10 @@ export default function TasksPage() {
     }
   };
 
-  // Update task
+  // --------------------------------------
+  // UPDATE TASK
+  // --------------------------------------
+
   const handleUpdateTask = async (id: string) => {
     if (!editTitle.trim()) return;
 
@@ -74,7 +95,10 @@ export default function TasksPage() {
     }
   };
 
-  // Delete task
+  // --------------------------------------
+  // DELETE TASK
+  // --------------------------------------
+
   const handleDeleteTask = async (id: string) => {
     const confirmed = window.confirm(
       "Are you sure you want to delete this task?"
@@ -89,14 +113,18 @@ export default function TasksPage() {
     }
   };
 
+  // --------------------------------------
+  // STATISTICS
+  // --------------------------------------
+
   const totalTasks = tasks.length;
 
-  // Your current backend does not have a completed field.
+  // Backend currently does not have a completed field.
   const completedTasks = 0;
   const pendingTasks = totalTasks;
 
   return (
-    <main className="flex h-full min-h-0 flex-col overflow-hidden bg-[#0b1220] p-4 text-white md:p-6">
+    <main className="flex h-full min-h-0 flex-col overflow-hidden bg-[var(--page-bg)] p-4 text-[var(--text-primary)] transition-colors duration-300 md:p-6">
 
       {/* MAIN CONTAINER */}
       <div className="mx-auto flex h-full min-h-0 w-full max-w-7xl flex-col">
@@ -106,9 +134,12 @@ export default function TasksPage() {
 
           <div>
             <div className="mb-1 flex items-center gap-2">
-              <ListTodo size={15} className="text-sky-400" />
+              <ListTodo
+                size={15}
+                className="text-[var(--accent)]"
+              />
 
-              <p className="text-xs font-bold tracking-[0.15em] text-sky-400">
+              <p className="text-xs font-bold tracking-[0.15em] text-[var(--accent)]">
                 TASK MANAGEMENT
               </p>
             </div>
@@ -117,15 +148,18 @@ export default function TasksPage() {
               My Tasks
             </h1>
 
-            <p className="mt-1 text-xs text-slate-400 md:text-sm">
+            <p className={`mt-1 text-xs md:text-sm ${mutedText}`}>
               Stay organized and make every day productive.
             </p>
           </div>
 
-          <div className="hidden items-center gap-2 rounded-xl border border-slate-700 bg-[#111d2e] px-4 py-3 sm:flex">
-            <Sparkles size={17} className="text-sky-400" />
+          <div className={`hidden items-center gap-2 rounded-xl border border-[var(--border-color)] bg-[var(--card-bg)] px-4 py-3 sm:flex`}>
+            <Sparkles
+              size={17}
+              className="text-[var(--accent)]"
+            />
 
-            <span className="text-sm font-medium text-slate-300">
+            <span className={`text-sm font-medium ${mutedText}`}>
               Daily Planner
             </span>
           </div>
@@ -136,67 +170,73 @@ export default function TasksPage() {
         <section className="mb-5 grid shrink-0 grid-cols-3 gap-3">
 
           {/* TOTAL */}
-          <div className="rounded-xl border border-slate-700/70 bg-[#111d2e] p-3 md:p-4">
+          <div className={`${cardClass} p-3 md:p-4`}>
             <div className="flex items-center justify-between gap-1">
-              <p className="text-[11px] font-medium text-slate-400 md:text-sm">
+
+              <p className={`text-[11px] font-medium md:text-sm ${mutedText}`}>
                 Total Tasks
               </p>
 
               <ClipboardList
                 size={19}
-                className="shrink-0 text-sky-400"
+                className="shrink-0 text-sky-500"
               />
+
             </div>
 
             <h2 className="mt-3 text-2xl font-bold md:text-3xl">
               {totalTasks}
             </h2>
 
-            <p className="mt-1 hidden text-xs text-slate-500 sm:block">
+            <p className={`mt-1 hidden text-xs sm:block ${mutedText}`}>
               All your tasks
             </p>
           </div>
 
           {/* COMPLETED */}
-          <div className="rounded-xl border border-slate-700/70 bg-[#111d2e] p-3 md:p-4">
+          <div className={`${cardClass} p-3 md:p-4`}>
             <div className="flex items-center justify-between gap-1">
-              <p className="text-[11px] font-medium text-slate-400 md:text-sm">
+
+              <p className={`text-[11px] font-medium md:text-sm ${mutedText}`}>
                 Completed
               </p>
 
               <CheckCircle2
                 size={19}
-                className="shrink-0 text-emerald-400"
+                className="shrink-0 text-emerald-500"
               />
+
             </div>
 
             <h2 className="mt-3 text-2xl font-bold md:text-3xl">
               {completedTasks}
             </h2>
 
-            <p className="mt-1 hidden text-xs text-slate-500 sm:block">
+            <p className={`mt-1 hidden text-xs sm:block ${mutedText}`}>
               Tasks finished
             </p>
           </div>
 
           {/* PENDING */}
-          <div className="rounded-xl border border-slate-700/70 bg-[#111d2e] p-3 md:p-4">
+          <div className={`${cardClass} p-3 md:p-4`}>
             <div className="flex items-center justify-between gap-1">
-              <p className="text-[11px] font-medium text-slate-400 md:text-sm">
+
+              <p className={`text-[11px] font-medium md:text-sm ${mutedText}`}>
                 Pending
               </p>
 
               <Clock3
                 size={19}
-                className="shrink-0 text-amber-400"
+                className="shrink-0 text-amber-500"
               />
+
             </div>
 
             <h2 className="mt-3 text-2xl font-bold md:text-3xl">
               {pendingTasks}
             </h2>
 
-            <p className="mt-1 hidden text-xs text-slate-500 sm:block">
+            <p className={`mt-1 hidden text-xs sm:block ${mutedText}`}>
               Tasks remaining
             </p>
           </div>
@@ -204,14 +244,14 @@ export default function TasksPage() {
         </section>
 
         {/* ADD TASK */}
-        <section className="mb-5 shrink-0 rounded-xl border border-slate-700/70 bg-[#111d2e] p-4">
+        <section className={`${cardClass} mb-5 shrink-0 p-4`}>
 
           <div className="mb-3">
             <h2 className="text-base font-semibold md:text-lg">
               Add New Task
             </h2>
 
-            <p className="mt-1 text-xs text-slate-400">
+            <p className={`mt-1 text-xs ${mutedText}`}>
               What do you want to accomplish today?
             </p>
           </div>
@@ -227,13 +267,13 @@ export default function TasksPage() {
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Write your next task..."
               maxLength={200}
-              className="min-w-0 flex-1 rounded-xl border border-slate-700 bg-[#1b2739] px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-sky-400 focus:ring-2 focus:ring-sky-400/10"
+              className={`${inputClass} flex-1`}
             />
 
             <button
               type="submit"
               disabled={!title.trim() || isLoading}
-              className="flex items-center justify-center gap-2 rounded-xl bg-sky-400 px-5 py-3 text-sm font-semibold text-[#081321] transition hover:bg-sky-300 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[var(--accent-contrast)] transition hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isLoading ? (
                 <Loader2 size={17} className="animate-spin" />
@@ -250,15 +290,15 @@ export default function TasksPage() {
 
         {/* ERROR MESSAGE */}
         {error && (
-          <div className="mb-4 shrink-0 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-400">
+          <div className="mb-4 shrink-0 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-500">
             {error}
           </div>
         )}
 
         {/* TASK LIST CONTAINER */}
-        <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-slate-700/70 bg-[#111d2e] p-4 md:p-5">
+        <section className={`${cardClass} flex min-h-0 flex-1 flex-col overflow-hidden p-4 md:p-5`}>
 
-          {/* TASK HEADER - FIXED */}
+          {/* TASK HEADER */}
           <div className="mb-4 flex shrink-0 items-center justify-between gap-3">
 
             <div>
@@ -266,61 +306,61 @@ export default function TasksPage() {
                 My Daily Tasks
               </h2>
 
-              <p className="mt-1 text-xs text-slate-400">
+              <p className={`mt-1 text-xs ${mutedText}`}>
                 Your personal task list.
               </p>
             </div>
 
-            <span className="shrink-0 rounded-lg border border-slate-700 bg-[#1b2739] px-3 py-2 text-xs font-medium text-sky-400">
+            <span className="shrink-0 rounded-lg border border-[var(--border-color)] bg-[var(--input-bg)] px-3 py-2 text-xs font-medium text-[var(--accent)]">
               {totalTasks} Tasks
             </span>
 
           </div>
 
-          {/* SCROLLABLE AREA - ONLY THIS SECTION SCROLLS */}
-          <div
-            className="min-h-0 flex-1 overflow-y-auto pr-2 [scrollbar-color:#475569_transparent] [scrollbar-width:thin]"
-          >
+          {/* SCROLLABLE AREA */}
+          <div className="min-h-0 flex-1 overflow-y-auto pr-2 [scrollbar-width:thin]">
 
             {/* LOADING */}
             {isLoading && tasks.length === 0 ? (
 
               <div className="flex h-full min-h-40 items-center justify-center">
                 <div className="text-center">
+
                   <Loader2
                     size={30}
-                    className="mx-auto animate-spin text-sky-400"
+                    className="mx-auto animate-spin text-[var(--accent)]"
                   />
 
-                  <p className="mt-3 text-sm text-slate-400">
+                  <p className={`mt-3 text-sm ${mutedText}`}>
                     Loading your tasks...
                   </p>
+
                 </div>
               </div>
 
-            ) : tasks.length === 0 ? (
+           ) : tasks.length === 0 ? (
 
-              /* EMPTY STATE */
-              <div className="flex min-h-60 flex-col items-center justify-center text-center">
+                    <div className="flex min-h-60 flex-col items-center justify-center text-center">
 
-                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#1b3045]">
-                  <ClipboardList
-                    size={30}
-                    className="text-sky-400"
-                  />
-                </div>
+                      {/* EMPTY STATE */}
+                      <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--input-bg)]">
+                        <ClipboardList
+                          size={30}
+                          className="text-[var(--accent)]"
+                        />
+                      </div>
 
-                <h3 className="mt-5 text-lg font-semibold">
-                  No tasks added yet
-                </h3>
+                      <h3 className="mt-5 text-lg font-semibold">
+                        No tasks added yet
+                      </h3>
 
-                <p className="mt-2 max-w-xs text-sm text-slate-400">
-                  Your task list is waiting. Add your first task and get started!
-                </p>
+                      <p className={`mt-2 max-w-xs text-sm ${mutedText}`}>
+                        Your task list is waiting. Add your first task and get started!
+                      </p>
 
-              </div>
+                    </div>
 
-            ) : (
+                  ) : (
 
               /* TASK CARDS */
               <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
@@ -329,7 +369,7 @@ export default function TasksPage() {
 
                   <div
                     key={task._id}
-                    className="rounded-xl border border-slate-700/80 bg-[#1a2739] p-4 transition duration-200 hover:border-sky-400/50 hover:bg-[#1d2b40]"
+                    className="rounded-xl border border-[var(--border-color)] bg-[var(--input-bg)] p-4 transition duration-200 hover:border-[var(--accent)]/50"
                   >
 
                     {editId === task._id ? (
@@ -345,7 +385,7 @@ export default function TasksPage() {
                           }
                           autoFocus
                           maxLength={200}
-                          className="min-w-0 flex-1 rounded-xl border border-slate-600 bg-[#0b1220] px-4 py-3 text-sm text-white outline-none focus:border-sky-400"
+                          className={`${inputClass} flex-1`}
                         />
 
                         <div className="flex gap-2">
@@ -356,7 +396,7 @@ export default function TasksPage() {
                               handleUpdateTask(task._id)
                             }
                             disabled={!editTitle.trim() || isLoading}
-                            className="flex items-center justify-center rounded-lg bg-sky-400 p-3 text-[#081321] transition hover:bg-sky-300 disabled:opacity-50"
+                            className="flex items-center justify-center rounded-lg bg-[var(--accent)] p-3 text-[var(--accent-contrast)] transition hover:opacity-80 disabled:opacity-50"
                             aria-label="Save changes"
                           >
                             <Check size={18} />
@@ -368,7 +408,7 @@ export default function TasksPage() {
                               setEditId(null);
                               setEditTitle("");
                             }}
-                            className="flex items-center justify-center rounded-lg border border-slate-600 p-3 text-slate-300 transition hover:bg-slate-700"
+                            className="flex items-center justify-center rounded-lg border border-[var(--border-color)] p-3 text-[var(--text-secondary)] transition hover:bg-[var(--card-bg)]"
                             aria-label="Cancel editing"
                           >
                             <X size={18} />
@@ -387,20 +427,20 @@ export default function TasksPage() {
 
                           <div className="flex min-w-0 items-center gap-3">
 
-                            <div className="shrink-0 rounded-xl bg-[#1b3045] p-3">
+                            <div className="shrink-0 rounded-xl bg-[var(--card-bg)] p-3">
                               <ClipboardList
                                 size={20}
-                                className="text-sky-400"
+                                className="text-[var(--accent)]"
                               />
                             </div>
 
                             <div className="min-w-0">
 
-                              <h3 className="break-words text-sm font-semibold text-white">
+                              <h3 className="break-words text-sm font-semibold">
                                 {task.title}
                               </h3>
 
-                              <p className="mt-1 text-xs text-slate-400">
+                              <p className={`mt-1 text-xs ${mutedText}`}>
                                 {new Date(task.date).toLocaleDateString(
                                   "en-IN",
                                   {
@@ -415,30 +455,30 @@ export default function TasksPage() {
 
                           </div>
 
-                          <span className="shrink-0 rounded-full border border-amber-500/20 bg-amber-500/10 px-3 py-1 text-[11px] font-medium text-amber-400">
+                          <span className="shrink-0 rounded-full border border-amber-500/20 bg-amber-500/10 px-3 py-1 text-[11px] font-medium text-amber-600">
                             Pending
                           </span>
 
                         </div>
 
                         {/* DIVIDER */}
-                        <div className="my-4 border-t border-slate-700" />
+                        <div className={`my-4 border-t ${"border-[var(--border-color)]"}`} />
 
                         {/* TASK STATUS */}
                         <div className="flex items-center justify-between gap-2">
 
-                          <span className="text-xs text-slate-400">
+                          <span className={`text-xs ${mutedText}`}>
                             Task status
                           </span>
 
-                          <span className="text-xs font-medium text-sky-400">
+                          <span className="text-xs font-medium text-[var(--accent)]">
                             Keep going!
                           </span>
 
                         </div>
 
                         {/* DIVIDER */}
-                        <div className="my-4 border-t border-slate-700" />
+                        <div className="my-4 border-t border-[var(--border-color)]" />
 
                         {/* ACTION BUTTONS */}
                         <div className="flex justify-end gap-2">
@@ -449,7 +489,7 @@ export default function TasksPage() {
                               setEditId(task._id);
                               setEditTitle(task.title);
                             }}
-                            className="flex items-center gap-2 rounded-lg border border-slate-700 px-3 py-2 text-xs font-medium text-sky-400 transition hover:bg-sky-400/10"
+                            className="flex items-center gap-2 rounded-lg border border-[var(--border-color)] px-3 py-2 text-xs font-medium text-[var(--accent)] transition hover:bg-[var(--accent)]/10"
                           >
                             <Pencil size={14} />
                             Edit
@@ -460,7 +500,7 @@ export default function TasksPage() {
                             onClick={() =>
                               handleDeleteTask(task._id)
                             }
-                            className="flex items-center gap-2 rounded-lg border border-red-500/20 px-3 py-2 text-xs font-medium text-red-400 transition hover:bg-red-500/10"
+                            className="flex items-center gap-2 rounded-lg border border-red-500/20 px-3 py-2 text-xs font-medium text-red-500 transition hover:bg-red-500/10"
                           >
                             <Trash2 size={14} />
                             Delete

@@ -10,7 +10,6 @@ import { fetchTasks } from "@/redux/fetures/task.Slice";
 
 import {
   CalendarDays,
-  Flame,
   Target,
   CheckCircle2,
   ListTodo,
@@ -63,17 +62,14 @@ const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 export default function OverviewPage() {
   const dispatch = useAppDispatch();
 
-  // AUTH
   const { user } = useAppSelector((state) => state.auth);
 
-  // HABITS
   const {
     habits,
     isFetching: habitsLoading,
     error: habitError,
   } = useAppSelector((state) => state.habit);
 
-  // TASKS
   const {
     tasks,
     isLoading: tasksLoading,
@@ -96,6 +92,19 @@ export default function OverviewPage() {
     dispatch(fetchHabits());
     dispatch(fetchTasks());
   }, [dispatch]);
+
+  // --------------------------------------
+  // THEME CLASSES
+  // --------------------------------------
+
+  const cardClass =
+    "rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] transition-colors duration-300";
+
+  const mutedText = "text-[var(--text-secondary)]";
+
+  const softBackground = "bg-[var(--input-bg)]";
+
+  const borderClass = "border-[var(--border-color)]";
 
   // --------------------------------------
   // REAL HABIT STATISTICS
@@ -121,8 +130,6 @@ export default function OverviewPage() {
   // --------------------------------------
 
   const totalTasks = tasks.length;
-
-  // Current task model does not have a completed field.
   const pendingTasks = totalTasks;
 
   // --------------------------------------
@@ -135,7 +142,6 @@ export default function OverviewPage() {
 
   const selectedHabits = habits.filter((habit) => {
     const habitDate = getLocalDate(new Date(habit.date));
-
     return getDateKey(habitDate) === selectedDate;
   });
 
@@ -143,7 +149,8 @@ export default function OverviewPage() {
     (habit) => habit.status === "completed"
   ).length;
 
-  const selectedPending = selectedHabits.length - selectedCompleted;
+  const selectedPending =
+    selectedHabits.length - selectedCompleted;
 
   const selectedProgress =
     selectedHabits.length > 0
@@ -218,7 +225,7 @@ export default function OverviewPage() {
   };
 
   // --------------------------------------
-  // REAL WEEKLY HABIT DATA
+  // WEEKLY HABIT DATA
   // --------------------------------------
 
   const weeklyData = useMemo(() => {
@@ -227,13 +234,16 @@ export default function OverviewPage() {
 
     return Array.from({ length: 7 }, (_, index) => {
       const date = new Date(startOfWeek);
+
       date.setDate(startOfWeek.getDate() + index);
 
       const dateKey = getDateKey(date);
 
       const dayHabits = habits.filter(
         (habit) =>
-          getDateKey(getLocalDate(new Date(habit.date))) === dateKey
+          getDateKey(
+            getLocalDate(new Date(habit.date))
+          ) === dateKey
       );
 
       const completed = dayHabits.filter(
@@ -255,8 +265,6 @@ export default function OverviewPage() {
     });
   }, [habits, today]);
 
-  // This is an average of the available current-status records,
-  // not historical completion history.
   const weeklyAverage = Math.round(
     weeklyData.reduce(
       (sum, item) => sum + item.percentage,
@@ -279,7 +287,7 @@ export default function OverviewPage() {
   // --------------------------------------
 
   return (
-    <main className="h-full min-h-0 overflow-y-auto bg-[#0b1220] p-4 text-white md:p-6 lg:p-8">
+    <main className="h-full min-h-0 overflow-y-auto bg-[var(--page-bg)] p-4 text-[var(--text-primary)] transition-colors duration-300 md:p-6 lg:p-8">
 
       <div className="mx-auto max-w-7xl space-y-6">
 
@@ -287,7 +295,7 @@ export default function OverviewPage() {
         <header className="flex flex-wrap items-center justify-between gap-4">
 
           <div>
-            <div className="mb-2 flex items-center gap-2 text-sm text-sky-400">
+            <div className="mb-2 flex items-center gap-2 text-sm text-[var(--accent)]">
               <Sun size={16} />
               {formatDate(today)}
             </div>
@@ -296,14 +304,14 @@ export default function OverviewPage() {
               Good day, {firstName}! 👋
             </h1>
 
-            <p className="mt-2 text-sm text-slate-400">
+            <p className={`mt-2 text-sm ${mutedText}`}>
               Every small step takes you closer to your goals.
             </p>
           </div>
 
-          <div className="flex items-center gap-2 rounded-xl border border-slate-700 bg-[#111d2e] px-4 py-3">
-            <Sparkles size={18} className="text-sky-400" />
-            <span className="text-sm text-slate-300">
+          <div className={`flex items-center gap-2 rounded-xl border ${borderClass} ${softBackground} px-4 py-3`}>
+            <Sparkles size={18} className="text-[var(--accent)]" />
+            <span className={`text-sm ${mutedText}`}>
               Your productivity space
             </span>
           </div>
@@ -312,14 +320,14 @@ export default function OverviewPage() {
 
         {/* ERROR */}
         {hasError && (
-          <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-400">
+          <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-500">
             {habitError || taskError}
           </div>
         )}
 
         {/* LOADING */}
         {isLoading && (
-          <div className="flex items-center gap-2 text-sm text-slate-400">
+          <div className={`flex items-center gap-2 text-sm ${mutedText}`}>
             <Loader2 size={16} className="animate-spin" />
             Refreshing your dashboard data...
           </div>
@@ -328,44 +336,40 @@ export default function OverviewPage() {
         {/* STATISTICS */}
         <section className="grid grid-cols-2 gap-3 xl:grid-cols-4">
 
-          {/* TOTAL HABITS */}
           <StatCard
             title="Total Habits"
             value={totalHabits}
             subtitle="Your tracked habits"
             icon={<Target size={20} />}
-            color="text-sky-400"
-            bg="bg-sky-400/10"
+            color="text-sky-500"
+            bg="bg-sky-500/10"
           />
 
-          {/* COMPLETED */}
           <StatCard
             title="Completed"
             value={completedHabits}
             subtitle="Currently completed"
             icon={<CheckCircle2 size={20} />}
-            color="text-emerald-400"
-            bg="bg-emerald-400/10"
+            color="text-emerald-500"
+            bg="bg-emerald-500/10"
           />
 
-          {/* PENDING */}
           <StatCard
             title="Pending Habits"
             value={pendingHabits}
             subtitle="Waiting for completion"
             icon={<Clock3 size={20} />}
-            color="text-amber-400"
-            bg="bg-amber-400/10"
+            color="text-amber-500"
+            bg="bg-amber-500/10"
           />
 
-          {/* TASKS */}
           <StatCard
             title="Total Tasks"
             value={totalTasks}
             subtitle={`${pendingTasks} currently pending`}
             icon={<ListTodo size={20} />}
-            color="text-purple-400"
-            bg="bg-purple-400/10"
+            color="text-purple-500"
+            bg="bg-purple-500/10"
           />
 
         </section>
@@ -373,7 +377,8 @@ export default function OverviewPage() {
         {/* DAILY PROGRESS */}
         <section className="grid grid-cols-1 gap-4 lg:grid-cols-3">
 
-          <div className="rounded-2xl border border-slate-700/70 bg-[#111d2e] p-5 lg:col-span-2">
+          {/* HABIT PROGRESS */}
+          <div className={`${cardClass} p-5 lg:col-span-2`}>
 
             <div className="flex items-center justify-between">
               <div>
@@ -381,12 +386,12 @@ export default function OverviewPage() {
                   Habit completion progress
                 </h2>
 
-                <p className="mt-1 text-xs text-slate-400">
+                <p className={`mt-1 text-xs ${mutedText}`}>
                   Based on your currently stored habit statuses.
                 </p>
               </div>
 
-              <TrendingUp className="text-sky-400" size={21} />
+              <TrendingUp className="text-[var(--accent)]" size={21} />
             </div>
 
             <div className="mt-7 flex items-end justify-between gap-3">
@@ -396,38 +401,38 @@ export default function OverviewPage() {
                   {habitProgress}%
                 </h3>
 
-                <p className="mt-2 text-xs text-slate-400">
+                <p className={`mt-2 text-xs ${mutedText}`}>
                   Completion ratio
                 </p>
               </div>
 
-              <span className="text-sm font-medium text-sky-400">
+              <span className="text-sm font-medium text-[var(--accent)]">
                 {completedHabits} / {totalHabits} habits
               </span>
 
             </div>
 
-            <div className="mt-5 h-3 overflow-hidden rounded-full bg-slate-700">
+            <div className={`mt-5 h-3 overflow-hidden rounded-full ${softBackground}`}>
               <div
                 className="h-full rounded-full bg-gradient-to-r from-sky-500 to-emerald-400 transition-all duration-500"
                 style={{ width: `${habitProgress}%` }}
               />
             </div>
 
-            <div className="mt-4 flex justify-between text-xs text-slate-400">
+            <div className={`mt-4 flex justify-between text-xs ${mutedText}`}>
               <span>0%</span>
               <span>100%</span>
             </div>
 
             {totalHabits === 0 && (
-              <p className="mt-4 text-xs text-slate-400">
+              <p className={`mt-4 text-xs ${mutedText}`}>
                 Add your first habit to start tracking your progress.
               </p>
             )}
 
             <Link
               href="/dashboard/habits"
-              className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-sky-400 hover:text-sky-300"
+              className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent)] hover:opacity-70"
             >
               Manage habits
               <ArrowUpRight size={16} />
@@ -436,13 +441,13 @@ export default function OverviewPage() {
           </div>
 
           {/* HABIT SUMMARY */}
-          <div className="rounded-2xl border border-slate-700/70 bg-[#111d2e] p-5">
+          <div className={`${cardClass} p-5`}>
 
             <h2 className="text-lg font-bold">
               Habit summary
             </h2>
 
-            <p className="mt-1 text-xs text-slate-400">
+            <p className={`mt-1 text-xs ${mutedText}`}>
               Your current habit status.
             </p>
 
@@ -450,17 +455,21 @@ export default function OverviewPage() {
 
               <div>
                 <div className="mb-2 flex justify-between text-sm">
-                  <span className="text-slate-400">Completed</span>
-                  <span className="font-semibold text-emerald-400">
+                  <span className={mutedText}>Completed</span>
+                  <span className="font-semibold text-emerald-500">
                     {completedHabits}
                   </span>
                 </div>
 
-                <div className="h-2 overflow-hidden rounded-full bg-slate-700">
+                <div className={`h-2 overflow-hidden rounded-full ${softBackground}`}>
                   <div
-                    className="h-full bg-emerald-400"
+                    className="h-full bg-emerald-500"
                     style={{
-                      width: `${totalHabits ? completedHabits / totalHabits * 100 : 0}%`,
+                      width: `${
+                        totalHabits
+                          ? (completedHabits / totalHabits) * 100
+                          : 0
+                      }%`,
                     }}
                   />
                 </div>
@@ -468,17 +477,21 @@ export default function OverviewPage() {
 
               <div>
                 <div className="mb-2 flex justify-between text-sm">
-                  <span className="text-slate-400">Pending</span>
-                  <span className="font-semibold text-amber-400">
+                  <span className={mutedText}>Pending</span>
+                  <span className="font-semibold text-amber-500">
                     {pendingHabits}
                   </span>
                 </div>
 
-                <div className="h-2 overflow-hidden rounded-full bg-slate-700">
+                <div className={`h-2 overflow-hidden rounded-full ${softBackground}`}>
                   <div
-                    className="h-full bg-amber-400"
+                    className="h-full bg-amber-500"
                     style={{
-                      width: `${totalHabits ? pendingHabits / totalHabits * 100 : 0}%`,
+                      width: `${
+                        totalHabits
+                          ? (pendingHabits / totalHabits) * 100
+                          : 0
+                      }%`,
                     }}
                   />
                 </div>
@@ -486,8 +499,8 @@ export default function OverviewPage() {
 
             </div>
 
-            <div className="mt-7 rounded-xl border border-slate-700 bg-[#1b2739] p-4">
-              <p className="text-xs text-slate-400">
+            <div className={`mt-7 rounded-xl border ${borderClass} ${softBackground} p-4`}>
+              <p className={`text-xs ${mutedText}`}>
                 Total tracked habits
               </p>
 
@@ -504,7 +517,7 @@ export default function OverviewPage() {
         <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
 
           {/* CALENDAR */}
-          <div className="rounded-2xl border border-slate-700/70 bg-[#111d2e] p-5">
+          <div className={`${cardClass} p-5`}>
 
             <div className="flex items-center justify-between">
               <div>
@@ -512,12 +525,12 @@ export default function OverviewPage() {
                   Activity calendar
                 </h2>
 
-                <p className="mt-1 text-xs text-slate-400">
+                <p className={`mt-1 text-xs ${mutedText}`}>
                   Explore dates and their stored habits.
                 </p>
               </div>
 
-              <CalendarDays className="text-sky-400" size={21} />
+              <CalendarDays className="text-[var(--accent)]" size={21} />
             </div>
 
             <div className="mt-6 flex items-center justify-between">
@@ -534,7 +547,7 @@ export default function OverviewPage() {
                 <button
                   type="button"
                   onClick={goToPreviousMonth}
-                  className="rounded-lg border border-slate-700 p-2 hover:bg-slate-700"
+                  className={`rounded-lg border ${borderClass} p-2 transition hover:bg-[var(--input-bg)]`}
                   aria-label="Previous month"
                 >
                   <ChevronLeft size={17} />
@@ -548,7 +561,7 @@ export default function OverviewPage() {
                     );
                     setSelectedDate(getDateKey(today));
                   }}
-                  className="rounded-lg border border-slate-700 px-3 text-xs hover:bg-slate-700"
+                  className={`rounded-lg border ${borderClass} px-3 text-xs transition hover:bg-[var(--input-bg)]`}
                 >
                   Today
                 </button>
@@ -556,7 +569,7 @@ export default function OverviewPage() {
                 <button
                   type="button"
                   onClick={goToNextMonth}
-                  className="rounded-lg border border-slate-700 p-2 hover:bg-slate-700"
+                  className={`rounded-lg border ${borderClass} p-2 transition hover:bg-[var(--input-bg)]`}
                   aria-label="Next month"
                 >
                   <ChevronRight size={17} />
@@ -571,7 +584,7 @@ export default function OverviewPage() {
               {weekdays.map((day) => (
                 <div
                   key={day}
-                  className="py-2 text-center text-xs font-semibold text-slate-500"
+                  className={`py-2 text-center text-xs font-semibold ${mutedText}`}
                 >
                   {day}
                 </div>
@@ -611,15 +624,16 @@ export default function OverviewPage() {
                     key={day}
                     type="button"
                     onClick={() => setSelectedDate(dateKey)}
+                    aria-pressed={isSelected(day)}
                     className={`
                       relative flex aspect-square flex-col items-center justify-center
                       rounded-xl text-xs font-medium transition
                       ${
                         isSelected(day)
-                          ? "bg-sky-400 text-[#081321]"
+                          ? "bg-[var(--accent)] text-[var(--accent-contrast)]"
                           : isToday(day)
-                            ? "border border-sky-400 text-sky-400"
-                            : "text-slate-300 hover:bg-slate-700"
+                            ? "border border-[var(--accent)] text-[var(--accent)]"
+                            : `text-[var(--text-primary)] hover:bg-[var(--input-bg)]`
                       }
                     `}
                   >
@@ -629,8 +643,8 @@ export default function OverviewPage() {
                       <span
                         className={`absolute bottom-1 h-1 w-1 rounded-full ${
                           allCompleted
-                            ? "bg-emerald-400"
-                            : "bg-amber-400"
+                            ? "bg-emerald-500"
+                            : "bg-amber-500"
                         }`}
                       />
                     )}
@@ -641,47 +655,47 @@ export default function OverviewPage() {
 
             </div>
 
-            <div className="mt-5 border-t border-slate-700 pt-4">
+            <div className={`mt-5 border-t ${borderClass} pt-4`}>
 
-              <p className="text-xs font-semibold text-slate-300">
+              <p className="text-xs font-semibold">
                 Selected date: {formatDate(selectedDateObject)}
               </p>
 
               <div className="mt-4 space-y-3">
 
                 {selectedHabits.length === 0 ? (
-                  <p className="text-xs text-slate-400">
+                  <p className={`text-xs ${mutedText}`}>
                     No habits are associated with this date.
                   </p>
                 ) : (
                   <>
                     <div className="flex justify-between text-xs">
-                      <span className="text-slate-400">
+                      <span className={mutedText}>
                         Completion
                       </span>
 
-                      <span className="font-semibold text-sky-400">
+                      <span className="font-semibold text-[var(--accent)]">
                         {selectedProgress}%
                       </span>
                     </div>
 
-                    <div className="h-2 overflow-hidden rounded-full bg-slate-700">
+                    <div className={`h-2 overflow-hidden rounded-full ${softBackground}`}>
                       <div
-                        className="h-full rounded-full bg-emerald-400"
+                        className="h-full rounded-full bg-emerald-500"
                         style={{
                           width: `${selectedProgress}%`,
                         }}
                       />
                     </div>
 
-                    <p className="text-xs text-slate-400">
+                    <p className={`text-xs ${mutedText}`}>
                       {selectedCompleted} completed · {selectedPending} pending
                     </p>
 
                     {selectedHabits.map((habit) => (
                       <div
                         key={habit._id}
-                        className="flex items-center justify-between gap-3 rounded-lg bg-[#1b2739] p-3"
+                        className={`flex items-center justify-between gap-3 rounded-lg ${softBackground} p-3`}
                       >
                         <span className="min-w-0 truncate text-xs font-medium">
                           {habit.title}
@@ -690,8 +704,8 @@ export default function OverviewPage() {
                         <span
                           className={
                             habit.status === "completed"
-                              ? "shrink-0 text-xs text-emerald-400"
-                              : "shrink-0 text-xs text-amber-400"
+                              ? "shrink-0 text-xs text-emerald-500"
+                              : "shrink-0 text-xs text-amber-500"
                           }
                         >
                           {habit.status}
@@ -708,7 +722,7 @@ export default function OverviewPage() {
           </div>
 
           {/* WEEKLY ACTIVITY */}
-          <div className="rounded-2xl border border-slate-700/70 bg-[#111d2e] p-5">
+          <div className={`${cardClass} p-5`}>
 
             <div className="flex items-center justify-between">
               <div>
@@ -716,12 +730,12 @@ export default function OverviewPage() {
                   Weekly activity
                 </h2>
 
-                <p className="mt-1 text-xs text-slate-400">
+                <p className={`mt-1 text-xs ${mutedText}`}>
                   Current stored habit status by date.
                 </p>
               </div>
 
-              <TrendingUp className="text-emerald-400" size={21} />
+              <TrendingUp className="text-emerald-500" size={21} />
             </div>
 
             <div className="mt-7 flex h-48 items-end justify-between gap-3">
@@ -732,22 +746,20 @@ export default function OverviewPage() {
                   className="flex h-full flex-1 flex-col items-center justify-end gap-3"
                 >
 
-                  <span className="text-[10px] text-slate-400">
+                  <span className={`text-[10px] ${mutedText}`}>
                     {item.percentage}%
                   </span>
 
-                  <div className="flex h-32 w-full items-end overflow-hidden rounded-lg bg-slate-800">
-
+                  <div className={`flex h-32 w-full items-end overflow-hidden rounded-lg ${softBackground}`}>
                     <div
                       className="w-full rounded-lg bg-gradient-to-t from-sky-600 to-emerald-400 transition-all"
                       style={{
                         height: `${item.percentage}%`,
                       }}
                     />
-
                   </div>
 
-                  <span className="text-[11px] text-slate-400">
+                  <span className={`text-[11px] ${mutedText}`}>
                     {item.day}
                   </span>
 
@@ -756,17 +768,17 @@ export default function OverviewPage() {
 
             </div>
 
-            <div className="mt-6 rounded-xl border border-slate-700 bg-[#1b2739] p-4">
+            <div className={`mt-6 rounded-xl border ${borderClass} ${softBackground} p-4`}>
 
-              <p className="text-xs text-slate-400">
+              <p className={`text-xs ${mutedText}`}>
                 Weekly average of available records
               </p>
 
-              <p className="mt-1 text-2xl font-bold text-emerald-400">
+              <p className="mt-1 text-2xl font-bold text-emerald-500">
                 {weeklyAverage}%
               </p>
 
-              <p className="mt-1 text-[11px] text-slate-500">
+              <p className={`mt-1 text-[11px] ${mutedText}`}>
                 Not a historical completion trend.
               </p>
 
@@ -790,7 +802,7 @@ export default function OverviewPage() {
               title="My Habits"
               description="Build and track your habits."
               icon={<CheckCircle2 size={20} />}
-              color="text-emerald-400"
+              color="text-emerald-500"
             />
 
             <QuickCard
@@ -798,7 +810,7 @@ export default function OverviewPage() {
               title="My Routine"
               description="Organize your daily schedule."
               icon={<Clock3 size={20} />}
-              color="text-sky-400"
+              color="text-sky-500"
             />
 
             <QuickCard
@@ -806,7 +818,7 @@ export default function OverviewPage() {
               title="My Tasks"
               description="Plan and manage your tasks."
               icon={<ListTodo size={20} />}
-              color="text-purple-400"
+              color="text-purple-500"
             />
 
             <QuickCard
@@ -814,7 +826,7 @@ export default function OverviewPage() {
               title="Challenges"
               description="Push yourself and grow stronger."
               icon={<Trophy size={20} />}
-              color="text-orange-400"
+              color="text-orange-500"
             />
 
           </div>
@@ -822,19 +834,19 @@ export default function OverviewPage() {
         </section>
 
         {/* FOOTER */}
-        <div className="rounded-2xl border border-slate-700/70 bg-gradient-to-r from-[#142b28] to-[#111d2e] p-5">
+        <div className={`${cardClass} bg-gradient-to-r from-emerald-500/10 to-[var(--card-bg)] p-5`}>
 
           <div className="flex flex-wrap items-center justify-between gap-4">
 
             <div className="flex items-center gap-3">
-              <Sparkles size={22} className="text-emerald-400" />
+              <Sparkles size={22} className="text-emerald-500" />
 
               <div>
                 <h3 className="font-semibold">
                   Progress over perfection.
                 </h3>
 
-                <p className="mt-1 text-xs text-slate-400">
+                <p className={`mt-1 text-xs ${mutedText}`}>
                   Show up today. Your future self will thank you.
                 </p>
               </div>
@@ -842,7 +854,7 @@ export default function OverviewPage() {
 
             <Link
               href="/dashboard/habits"
-              className="rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-bold text-[#071a12] hover:bg-emerald-400"
+              className="rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-bold text-[#071a12] transition hover:bg-emerald-400"
             >
               View habits
             </Link>
@@ -877,11 +889,11 @@ function StatCard({
   bg: string;
 }) {
   return (
-    <div className="rounded-2xl border border-slate-700/70 bg-[#111d2e] p-4 md:p-5">
+    <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] p-4 transition-colors duration-300 md:p-5">
 
       <div className="flex items-center justify-between gap-2">
 
-        <p className="text-xs font-medium text-slate-400">
+        <p className="text-xs font-medium text-[var(--text-secondary)]">
           {title}
         </p>
 
@@ -895,7 +907,7 @@ function StatCard({
         {value}
       </h2>
 
-      <p className="mt-1 text-xs text-slate-400">
+      <p className="mt-1 text-xs text-[var(--text-secondary)]">
         {subtitle}
       </p>
 
@@ -923,18 +935,18 @@ function QuickCard({
   return (
     <Link
       href={href}
-      className="group rounded-2xl border border-slate-700/70 bg-[#111d2e] p-4 transition hover:-translate-y-1 hover:border-slate-500"
+      className="group rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] p-4 transition duration-300 hover:-translate-y-1 hover:border-[var(--accent)]"
     >
 
       <div className="flex items-center justify-between">
 
-        <div className={`rounded-xl bg-slate-800 p-3 ${color}`}>
+        <div className={`rounded-xl bg-[var(--input-bg)] p-3 ${color}`}>
           {icon}
         </div>
 
         <ArrowUpRight
           size={18}
-          className="text-slate-500 transition group-hover:text-white"
+          className="text-[var(--text-secondary)] transition group-hover:text-[var(--accent)]"
         />
 
       </div>
@@ -943,7 +955,7 @@ function QuickCard({
         {title}
       </h3>
 
-      <p className="mt-1 text-xs text-slate-400">
+      <p className="mt-1 text-xs text-[var(--text-secondary)]">
         {description}
       </p>
 
