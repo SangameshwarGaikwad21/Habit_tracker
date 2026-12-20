@@ -1,7 +1,13 @@
+
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+import { UserProfile } from "@/redux/fetures/auth.Slice";
+
 import {
   LayoutDashboard,
   CheckCircle2,
@@ -12,6 +18,9 @@ import {
   Settings,
   ChevronRight,
   Sparkles,
+  Leaf,
+  Target,
+  Loader2,
 } from "lucide-react";
 
 const navigation = [
@@ -41,7 +50,7 @@ const navigation = [
     ],
   },
   {
-    title: "GROWTH",
+    title: "YOUR GROWTH",
     items: [
       {
         name: "Challenges",
@@ -59,86 +68,127 @@ const navigation = [
 
 export function Sidebar() {
   const pathname = usePathname();
+  const dispatch = useAppDispatch();
+
+  // AUTH STATE
+  const { user, isLoading } = useAppSelector(
+    (state) => state.auth
+  );
+
+  // FETCH USER PROFILE
+  useEffect(() => {
+    if (!user && !isLoading) {
+      dispatch(UserProfile());
+    }
+  }, [dispatch, user, isLoading]);
+
+  // ACTIVE NAVIGATION
+  const isActive = (href: string) => {
+    return href === "/dashboard"
+      ? pathname === href
+      : pathname === href ||
+          pathname.startsWith(`${href}/`);
+  };
+
+  // USER INITIAL
+  const userInitial = user?.username?.charAt(0)?.toUpperCase() || "U";
 
   return (
     <aside
-      className="flex min-h-screen w-64 shrink-0 flex-col border-r p-4"
+      className="sticky top-0 flex h-screen w-[260px] shrink-0 flex-col overflow-hidden border-r p-5"
       style={{
         backgroundColor: "var(--section-bg)",
         borderColor: "var(--border-color)",
         color: "var(--text-primary)",
       }}
     >
-      {/* Brand */}
+      {/* BRAND */}
       <Link
         href="/dashboard"
-        className="mb-10 flex items-center gap-3 px-2"
+        className="mb-10 flex shrink-0 items-center gap-3 px-1"
       >
         <div
-          className="flex h-10 w-10 items-center justify-center rounded-xl text-xl font-bold"
+          className="flex h-11 w-11 items-center justify-center rounded-2xl shadow-sm"
           style={{
             backgroundColor: "var(--accent)",
             color: "var(--accent-contrast)",
           }}
         >
-          H
+          <Leaf size={23} strokeWidth={2.2} />
         </div>
 
         <div>
           <h1 className="text-xl font-bold tracking-tight">
-            habitflow
+            HabitFlow
           </h1>
+
           <p
-            className="text-xs"
+            className="text-xs font-medium"
             style={{ color: "var(--text-secondary)" }}
           >
-            Build better habits
+            Build better every day.
           </p>
         </div>
       </Link>
 
-      {/* Navigation */}
-      <nav className="flex-1 space-y-8">
+      {/* NAVIGATION */}
+      <nav className="flex-1 space-y-8 overflow-y-auto">
         {navigation.map((group) => (
           <div key={group.title}>
             <p
-              className="mb-3 px-3 text-[11px] font-bold tracking-[0.15em]"
+              className="mb-3 px-3 text-[10px] font-bold tracking-[0.16em]"
               style={{ color: "var(--text-secondary)" }}
             >
               {group.title}
             </p>
 
-            <ul className="space-y-1">
+            <ul className="space-y-1.5">
               {group.items.map((item) => {
                 const Icon = item.icon;
-
-                const isActive =
-                  pathname === item.href ||
-                  (item.href !== "/dashboard" &&
-                    pathname.startsWith(item.href + "/"));
+                const active = isActive(item.href);
 
                 return (
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      aria-current={isActive ? "page" : undefined}
-                      className="group flex items-center justify-between rounded-xl px-3 py-3 text-sm font-medium transition-all duration-200"
+                      aria-current={
+                        active ? "page" : undefined
+                      }
+                      className={`
+                        group flex items-center justify-between
+                        rounded-xl px-3 py-3 text-[13px]
+                        font-semibold transition-all duration-200
+                        ${
+                          active
+                            ? "shadow-sm"
+                            : "hover:bg-black/[0.04] dark:hover:bg-white/[0.05]"
+                        }
+                      `}
                       style={{
-                        backgroundColor: isActive
+                        backgroundColor: active
                           ? "var(--accent)"
                           : "transparent",
-                        color: isActive
+
+                        color: active
                           ? "var(--accent-contrast)"
                           : "var(--text-secondary)",
                       }}
                     >
                       <span className="flex items-center gap-3">
-                        <Icon size={19} strokeWidth={2} />
+                        <Icon
+                          size={19}
+                          strokeWidth={active ? 2.4 : 1.8}
+                          className="transition-transform duration-200 group-hover:scale-110"
+                        />
+
                         {item.name}
                       </span>
 
-                      {isActive && (
-                        <ChevronRight size={16} />
+                      {active && (
+                        <ChevronRight
+                          size={16}
+                          strokeWidth={2.5}
+                        />
                       )}
                     </Link>
                   </li>
@@ -149,66 +199,103 @@ export function Sidebar() {
         ))}
       </nav>
 
-      {/* Bottom section */}
-      <div className="mt-8 space-y-4">
+      {/* MOTIVATION CARD */}
+      <div
+        className="mb-5 mt-5 shrink-0 rounded-2xl border p-4"
+        style={{
+          backgroundColor: "var(--background)",
+          borderColor: "var(--border-color)",
+        }}
+      >
         <div
-          className="rounded-2xl border p-4"
+          className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl"
           style={{
-            backgroundColor: "var(--card-bg)",
-            borderColor: "var(--border-color)",
+            backgroundColor: "var(--accent)",
+            color: "var(--accent-contrast)",
           }}
         >
-          <Sparkles
-            size={20}
-            style={{ color: "var(--accent)" }}
-          />
+          <Target size={19} />
+        </div>
 
-          <p className="mt-3 text-sm font-semibold">
-            Small steps, big results.
+        <p className="text-sm font-bold">
+          Small steps. Big changes.
+        </p>
+
+        <p
+          className="mt-1 text-xs leading-relaxed"
+          style={{ color: "var(--text-secondary)" }}
+        >
+          Stay consistent. Your future self will thank you.
+        </p>
+
+        <div
+          className="mt-3 flex items-center gap-1.5 text-xs font-semibold"
+          style={{ color: "var(--accent)" }}
+        >
+          <Sparkles size={13} />
+          Keep growing
+        </div>
+      </div>
+
+      {/* SETTINGS */}
+      <Link
+        href="/dashboard/settings"
+        aria-current={
+          isActive("/dashboard/settings")
+            ? "page"
+            : undefined
+        }
+        className="mb-4 flex shrink-0 items-center gap-3 rounded-xl px-3 py-3 text-[13px] font-semibold transition-colors hover:bg-black/[0.04] dark:hover:bg-white/[0.05]"
+        style={{
+          backgroundColor: isActive("/dashboard/settings")
+            ? "var(--accent)"
+            : "transparent",
+
+          color: isActive("/dashboard/settings")
+            ? "var(--accent-contrast)"
+            : "var(--text-secondary)",
+        }}
+      >
+        <Settings size={19} strokeWidth={1.8} />
+        Settings
+      </Link>
+
+      {/* AUTHENTICATED USER PROFILE */}
+      <div
+        className="flex shrink-0 items-center gap-3 border-t px-1 pt-5"
+        style={{
+          borderColor: "var(--border-color)",
+        }}
+      >
+        {/* USER AVATAR */}
+        <div
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold"
+          style={{
+            backgroundColor: "var(--accent)",
+            color: "var(--accent-contrast)",
+          }}
+        >
+          {isLoading && !user ? (
+            <Loader2 size={18} className="animate-spin" />
+          ) : (
+            userInitial
+          )}
+        </div>
+
+        {/* USER DETAILS */}
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-sm font-bold">
+            {user?.username || "Loading profile..."}
           </p>
 
           <p
-            className="mt-1 text-xs leading-5"
-            style={{ color: "var(--text-secondary)" }}
-          >
-            Stay consistent and make every day count.
-          </p>
-        </div>
-
-        <Link
-          href="/dashboard/settings"
-          className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-colors hover:bg-black/5 dark:hover:bg-white/5"
-          style={{ color: "var(--text-secondary)" }}
-        >
-          <Settings size={19} />
-          Settings
-        </Link>
-
-        <div
-          className="flex items-center gap-3 border-t px-2 pt-4"
-          style={{ borderColor: "var(--border-color)" }}
-        >
-          <div
-            className="flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold"
+            className="truncate text-xs"
             style={{
-              backgroundColor: "var(--accent)",
-              color: "var(--accent-contrast)",
+              color: "var(--text-secondary)",
             }}
           >
-            H
-          </div>
-
-          <div className="min-w-0">
-            <p className="truncate text-sm font-semibold">
-              My Workspace
-            </p>
-            <p
-              className="text-xs"
-              style={{ color: "var(--text-secondary)" }}
-            >
-              Personal account
-            </p>
-          </div>
+            {user?.email || "Personal account"}
+          </p>
         </div>
       </div>
     </aside>
