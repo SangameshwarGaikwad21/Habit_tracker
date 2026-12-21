@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -12,6 +11,8 @@ import {
   clearAuthMessages,
 } from "@/redux/fetures/auth.Slice";
 
+import { useTheme } from "@/components/providers/ThemeProvider";
+
 import {
   User,
   Mail,
@@ -23,18 +24,21 @@ import {
   Loader2,
   Settings,
   X,
+  CheckCircle2,
+  Palette,
+  Sun,
+  Moon,
 } from "lucide-react";
 
 export default function SettingsPage() {
   const dispatch = useAppDispatch();
   const router = useRouter();
 
-  const {
-    user,
-    isLoading,
-    error,
-    successMessage,
-  } = useAppSelector((state) => state.auth);
+  const { theme, setTheme } = useTheme();
+
+  const { user, isLoading, error, successMessage } = useAppSelector(
+    (state) => state.auth
+  );
 
   const [mounted, setMounted] = useState(false);
   const [username, setUsername] = useState("");
@@ -71,9 +75,7 @@ export default function SettingsPage() {
   const handleUpdateProfile = async () => {
     const trimmedUsername = username.trim();
 
-    if (!trimmedUsername) {
-      return;
-    }
+    if (!trimmedUsername) return;
 
     if (trimmedUsername === user?.username) {
       setIsEditing(false);
@@ -105,54 +107,89 @@ export default function SettingsPage() {
     }
   };
 
-  // Prevent hydration mismatch
   if (!mounted) {
     return (
-      <div className="mx-auto max-w-5xl p-8">
-        <div className="flex items-center gap-3">
-          <Loader2 className="h-5 w-5 animate-spin text-sky-600" />
-          <p className="text-sm text-gray-500">
-            Loading settings...
-          </p>
+      <div className="mx-auto flex min-h-[60vh] max-w-5xl items-center justify-center">
+        <div className="flex items-center gap-3 text-slate-400">
+          <Loader2 className="h-5 w-5 animate-spin text-sky-400" />
+          <p className="text-sm">Loading settings...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-8">
+    <div className="mx-auto w-full max-w-5xl space-y-7 text-[var(--text-primary)]">
 
       {/* HEADER */}
-      <div>
+      <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <Settings className="h-7 w-7 text-sky-600" />
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--accent)]/20 bg-[var(--accent)]/10">
+            <Settings className="h-6 w-6 text-[var(--accent)]" />
+          </div>
 
-          <h1 className="text-2xl font-bold text-gray-900">
-            Account Settings
-          </h1>
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight">
+              Account Settings
+            </h1>
+
+            <p className="mt-1 text-sm text-[var(--text-secondary)]">
+              Manage your profile and account preferences.
+            </p>
+          </div>
         </div>
 
-        <p className="mt-2 text-sm text-gray-500">
-          Manage your profile and account preferences.
-        </p>
+        {/* THEME TOGGLE */}
+        <div className="flex shrink-0 items-center gap-1">
+          <button
+            type="button"
+            onClick={() => setTheme("light")}
+            aria-label="Switch to light theme"
+            aria-pressed={theme === "light"}
+            title="Light theme"
+            className={`flex h-7 w-7 items-center justify-center rounded-lg transition-colors ${
+              theme === "light"
+                ? "bg-sky-500/15 text-sky-500"
+                : "text-[var(--text-secondary)] hover:bg-[var(--input-bg)] hover:text-sky-500"
+            }`}
+          >
+            <Sun className="h-4 w-4" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setTheme("blue")}
+            aria-label="Switch to dark blue theme"
+            aria-pressed={theme === "blue"}
+            title="Dark blue theme"
+            className={`flex h-7 w-7 items-center justify-center rounded-lg transition-colors ${
+              theme === "blue"
+                ? "bg-sky-500/15 text-sky-500"
+                : "text-[var(--text-secondary)] hover:bg-[var(--input-bg)] hover:text-sky-500"
+            }`}
+          >
+            <Moon className="h-4 w-4" />
+          </button>
+        </div>
       </div>
 
       {/* LOADING */}
       {isLoading && !user && (
-        <div className="flex items-center justify-center gap-2 rounded-xl border p-8">
-          <Loader2 className="h-5 w-5 animate-spin text-sky-600" />
+        <div className="flex items-center justify-center gap-3 rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] p-10 text-[var(--text-secondary)]">
+          <Loader2 className="h-5 w-5 animate-spin text-[var(--accent)]" />
           Loading profile...
         </div>
       )}
 
       {/* ERROR MESSAGE */}
       {error && (
-        <div className="flex items-center justify-between rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-600">
+        <div className="flex items-center justify-between gap-3 rounded-xl border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-400">
           <span>{error}</span>
 
           <button
             onClick={() => dispatch(clearAuthMessages())}
             aria-label="Dismiss error"
+            className="rounded-lg p-1 transition hover:bg-red-500/10"
           >
             <X className="h-4 w-4" />
           </button>
@@ -161,12 +198,16 @@ export default function SettingsPage() {
 
       {/* SUCCESS MESSAGE */}
       {successMessage && (
-        <div className="flex items-center justify-between rounded-xl border border-sky-200 bg-sky-50 p-4 text-sm text-sky-700">
-          <span>{successMessage}</span>
+        <div className="flex items-center justify-between gap-3 rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-4 text-sm text-emerald-400">
+          <div className="flex items-center gap-2">
+            <CheckCircle2 className="h-5 w-5" />
+            <span>{successMessage}</span>
+          </div>
 
           <button
             onClick={() => dispatch(clearAuthMessages())}
             aria-label="Dismiss success message"
+            className="rounded-lg p-1 transition hover:bg-emerald-500/10"
           >
             <X className="h-4 w-4" />
           </button>
@@ -176,15 +217,16 @@ export default function SettingsPage() {
       {/* PROFILE */}
       {user && (
         <>
-          <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+          {/* PROFILE INFORMATION */}
+          <section className="rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] p-5 shadow-sm transition-colors duration-300 sm:p-7">
 
-            <div className="mb-6 flex items-center justify-between">
+            <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
               <div>
-                <h2 className="text-lg font-semibold text-gray-900">
+                <h2 className="text-lg font-semibold">
                   Profile Information
                 </h2>
 
-                <p className="mt-1 text-sm text-gray-500">
+                <p className="mt-1 text-sm text-[var(--text-secondary)]">
                   Manage your personal information.
                 </p>
               </div>
@@ -195,7 +237,7 @@ export default function SettingsPage() {
                     dispatch(clearAuthMessages());
                     setIsEditing(true);
                   }}
-                  className="rounded-lg bg-sky-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-sky-700"
+                  className="w-fit rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-contrast)] transition hover:opacity-90"
                 >
                   Edit Profile
                 </button>
@@ -204,16 +246,16 @@ export default function SettingsPage() {
 
             {/* USER AVATAR */}
             <div className="mb-8 flex items-center gap-4">
-              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-sky-100 text-2xl font-bold text-sky-700">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-[var(--accent)]/20 bg-[var(--accent)]/10 text-2xl font-bold text-[var(--accent)]">
                 {user.username?.charAt(0).toUpperCase()}
               </div>
 
-              <div>
-                <h3 className="font-semibold text-gray-900">
+              <div className="min-w-0">
+                <h3 className="truncate font-semibold">
                   {user.username}
                 </h3>
 
-                <p className="text-sm text-gray-500">
+                <p className="mt-1 text-sm text-[var(--text-secondary)]">
                   Habit Tracker Member
                 </p>
               </div>
@@ -224,12 +266,12 @@ export default function SettingsPage() {
 
               {/* USERNAME */}
               <div>
-                <label className="mb-2 block text-sm font-medium text-gray-700">
+                <label className="mb-2 block text-sm font-medium text-[var(--text-secondary)]">
                   Username
                 </label>
 
                 <div className="relative">
-                  <User className="absolute left-3 top-3 h-5 w-5 text-gray-400" />
+                  <User className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500" />
 
                   <input
                     type="text"
@@ -238,25 +280,25 @@ export default function SettingsPage() {
                     disabled={!isEditing || isLoading}
                     minLength={3}
                     maxLength={30}
-                    className="w-full rounded-xl border border-gray-200 py-3 pl-11 pr-4 outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100 disabled:bg-gray-50"
+                    className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--input-bg)] py-3 pl-11 pr-4 text-[var(--text-primary)] outline-none transition placeholder:text-slate-500 focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/10 disabled:cursor-not-allowed disabled:opacity-60"
                   />
                 </div>
               </div>
 
               {/* EMAIL */}
               <div>
-                <label className="mb-2 block text-sm font-medium text-gray-700">
+                <label className="mb-2 block text-sm font-medium text-[var(--text-secondary)]">
                   Email Address
                 </label>
 
                 <div className="relative">
-                  <Mail className="absolute left-3 top-3 h-5 w-5 text-gray-400" />
+                  <Mail className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500" />
 
                   <input
                     type="email"
                     value={user.email}
                     disabled
-                    className="w-full rounded-xl border border-gray-200 bg-gray-50 py-3 pl-11 pr-4 text-gray-500"
+                    className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--input-bg)] py-3 pl-11 pr-4 text-[var(--text-secondary)] outline-none"
                   />
                 </div>
               </div>
@@ -266,17 +308,17 @@ export default function SettingsPage() {
             <div className="mt-6 flex items-center gap-2">
               {user.isVerified ? (
                 <>
-                  <ShieldCheck className="h-5 w-5 text-sky-600" />
+                  <ShieldCheck className="h-5 w-5 text-[var(--accent)]" />
 
-                  <span className="text-sm font-medium text-sky-600">
+                  <span className="text-sm font-medium text-[var(--accent)]">
                     Email Verified
                   </span>
                 </>
               ) : (
                 <>
-                  <ShieldAlert className="h-5 w-5 text-amber-500" />
+                  <ShieldAlert className="h-5 w-5 text-amber-400" />
 
-                  <span className="text-sm font-medium text-amber-600">
+                  <span className="text-sm font-medium text-amber-400">
                     Email Not Verified
                   </span>
                 </>
@@ -285,12 +327,12 @@ export default function SettingsPage() {
 
             {/* ACTION BUTTONS */}
             {isEditing && (
-              <div className="mt-6 flex justify-end gap-3">
+              <div className="mt-7 flex flex-col-reverse justify-end gap-3 border-t border-[var(--border-color)] pt-6 sm:flex-row">
 
                 <button
                   onClick={handleCancel}
                   disabled={isLoading}
-                  className="rounded-lg border border-gray-200 px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+                  className="rounded-xl border border-[var(--border-color)] px-5 py-2.5 text-sm font-medium text-[var(--text-secondary)] transition hover:bg-[var(--input-bg)] disabled:opacity-50"
                 >
                   Cancel
                 </button>
@@ -303,7 +345,7 @@ export default function SettingsPage() {
                     username.trim().length > 30 ||
                     username.trim() === user.username
                   }
-                  className="flex items-center gap-2 rounded-lg bg-sky-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-contrast)] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {isLoading ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -318,29 +360,31 @@ export default function SettingsPage() {
           </section>
 
           {/* ACCOUNT SECURITY */}
-          <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+          <section className="rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] p-5 shadow-sm transition-colors duration-300 sm:p-7">
 
-            <h2 className="mb-2 text-lg font-semibold text-gray-900">
-              Account Security
-            </h2>
+            <div className="mb-6">
+              <h2 className="text-lg font-semibold">
+                Account Security
+              </h2>
 
-            <p className="mb-5 text-sm text-gray-500">
-              Keep your account secure.
-            </p>
+              <p className="mt-1 text-sm text-[var(--text-secondary)]">
+                Keep your account secure.
+              </p>
+            </div>
 
-            <div className="flex items-center justify-between gap-4 rounded-xl border border-gray-200 p-4">
+            <div className="flex flex-col justify-between gap-4 rounded-xl border border-[var(--border-color)] bg-[var(--section-bg)] p-4 sm:flex-row sm:items-center">
 
               <div className="flex items-center gap-3">
-                <div className="rounded-lg bg-sky-50 p-3">
-                  <Lock className="h-5 w-5 text-sky-600" />
+                <div className="rounded-xl border border-[var(--accent)]/10 bg-[var(--accent)]/10 p-3">
+                  <Lock className="h-5 w-5 text-[var(--accent)]" />
                 </div>
 
                 <div>
-                  <h3 className="font-medium text-gray-900">
+                  <h3 className="font-medium">
                     Password
                   </h3>
 
-                  <p className="text-sm text-gray-500">
+                  <p className="mt-1 text-sm text-[var(--text-secondary)]">
                     Manage your account password.
                   </p>
                 </div>
@@ -348,7 +392,7 @@ export default function SettingsPage() {
 
               <button
                 onClick={() => router.push("/forgot-password")}
-                className="rounded-lg border border-gray-200 px-4 py-2 text-sm font-medium transition hover:border-sky-300 hover:bg-sky-50 hover:text-sky-700"
+                className="w-full rounded-xl border border-[var(--border-color)] px-4 py-2.5 text-sm font-medium text-[var(--text-secondary)] transition hover:border-[var(--accent)]/40 hover:bg-[var(--accent)]/10 hover:text-[var(--accent)] sm:w-auto"
               >
                 Change Password
               </button>
@@ -356,40 +400,46 @@ export default function SettingsPage() {
           </section>
 
           {/* ACCOUNT INFORMATION */}
-          <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+          <section className="rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] p-5 shadow-sm transition-colors duration-300 sm:p-7">
 
-            <h2 className="mb-4 text-lg font-semibold text-gray-900">
+            <h2 className="mb-6 text-lg font-semibold">
               Account Information
             </h2>
 
-            <div className="space-y-4 text-sm">
+            <div className="space-y-5 text-sm">
 
-              <div className="flex justify-between gap-4">
-                <span className="text-gray-500">
+              <div className="flex items-center justify-between gap-4 border-b border-[var(--border-color)] pb-4">
+                <span className="text-[var(--text-secondary)]">
                   Account status
                 </span>
 
-                <span className="font-medium text-sky-600">
+                <span className="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 font-medium text-emerald-400">
                   Active
                 </span>
               </div>
 
-              <div className="flex justify-between gap-4">
-                <span className="text-gray-500">
+              <div className="flex flex-col justify-between gap-2 border-b border-[var(--border-color)] pb-4 sm:flex-row sm:items-center">
+                <span className="text-[var(--text-secondary)]">
                   Email address
                 </span>
 
-                <span className="font-medium text-gray-700">
+                <span className="break-all font-medium">
                   {user.email}
                 </span>
               </div>
 
-              <div className="flex justify-between gap-4">
-                <span className="text-gray-500">
+              <div className="flex items-center justify-between gap-4">
+                <span className="text-[var(--text-secondary)]">
                   Verification
                 </span>
 
-                <span className="font-medium text-sky-600">
+                <span
+                  className={`font-medium ${
+                    user.isVerified
+                      ? "text-[var(--accent)]"
+                      : "text-amber-400"
+                  }`}
+                >
                   {user.isVerified ? "Verified" : "Pending"}
                 </span>
               </div>
@@ -397,20 +447,22 @@ export default function SettingsPage() {
           </section>
 
           {/* LOGOUT */}
-          <section className="rounded-2xl border border-red-200 bg-white p-6">
+          <section className="rounded-2xl border border-red-500/20 bg-[var(--card-bg)] p-5 shadow-sm transition-colors duration-300 sm:p-7">
 
-            <h2 className="font-semibold text-gray-900">
-              Sign Out
-            </h2>
+            <div>
+              <h2 className="font-semibold">
+                Sign Out
+              </h2>
 
-            <p className="mt-1 text-sm text-gray-500">
-              Sign out from your current account.
-            </p>
+              <p className="mt-1 text-sm text-[var(--text-secondary)]">
+                Sign out from your current account.
+              </p>
+            </div>
 
             <button
               onClick={handleLogout}
               disabled={loggingOut}
-              className="mt-4 flex items-center gap-2 rounded-lg bg-red-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-red-500/20 bg-red-500/10 px-5 py-3 text-sm font-semibold text-red-400 transition hover:border-red-500/40 hover:bg-red-500/20 disabled:cursor-not-allowed disabled:opacity-50 sm:w-fit"
             >
               {loggingOut ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

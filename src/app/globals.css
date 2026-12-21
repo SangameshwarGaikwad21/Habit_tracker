@@ -1,28 +1,37 @@
+
 @import "tailwindcss";
 
 :root,
 :root[data-theme="blue"] {
   color-scheme: dark;
+
   --page-bg: #0b1220;
   --section-bg: #0d1727;
   --card-bg: #101a2a;
   --input-bg: rgba(255, 255, 255, 0.04);
+
   --text-primary: #f1f5f9;
   --text-secondary: #94a3b8;
+
   --border-color: rgba(255, 255, 255, 0.1);
+
   --accent: #38bdf8;
   --accent-contrast: #0b1220;
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
+
   --page-bg: #f8fafc;
   --section-bg: #eff6ff;
   --card-bg: #ffffff;
   --input-bg: #ffffff;
+
   --text-primary: #0f172a;
   --text-secondary: #475569;
+
   --border-color: rgba(15, 23, 42, 0.12);
+
   --accent: #0284c7;
   --accent-contrast: #ffffff;
 }
@@ -36,5 +45,7 @@ body {
 body {
   background: var(--page-bg);
   color: var(--text-primary);
-  transition: background-color 250ms ease, color 250ms ease;
+  transition:
+    background-color 250ms ease,
+    color 250ms ease;
 }

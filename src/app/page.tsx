@@ -18,6 +18,7 @@ import {
 } from "framer-motion";
 import Lenis from "lenis";
 import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
+import { useTheme } from "@/components/providers/ThemeProvider";
 
 const display = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -29,7 +30,6 @@ const body = Instrument_Sans({
   variable: "--font-body",
 });
 
-type Theme = "blue" | "light";
 
 /* ---------------------------------- Data ---------------------------------- */
 
@@ -112,30 +112,8 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 /* ---------------------------------- Page ---------------------------------- */
 
 export default function Home() {
-  const [theme, setTheme] = useState<Theme>("blue");
-  const [mounted, setMounted] = useState(false);
+  const { theme } = useTheme();
   const reduce = useReducedMotion();
-
-  // Restore saved theme
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem("habit-theme");
-      if (saved === "blue" || saved === "light") setTheme(saved);
-    } catch {
-      /* storage unavailable */
-    }
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (!mounted) return;
-    document.documentElement.dataset.theme = theme;
-    try {
-      localStorage.setItem("habit-theme", theme);
-    } catch {
-      /* storage unavailable */
-    }
-  }, [theme, mounted]);
 
   // Smooth scroll (Lenis), skipped when the person prefers reduced motion
   useEffect(() => {
@@ -177,14 +155,6 @@ export default function Home() {
           </div>
 
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-            <button
-              type="button"
-              onClick={() => setTheme((c) => (c === "blue" ? "light" : "blue"))}
-              aria-label={theme === "blue" ? "Switch to light theme" : "Switch to dark theme"}
-              className="theme-button flex h-10 w-10 items-center justify-center rounded-xl border text-lg transition hover:scale-105"
-            >
-              {theme === "blue" ? "☀️" : "🌙"}
-            </button>
             <Link href="/login" className="nav-link hidden rounded-lg px-3 py-2 text-sm sm:inline-flex">
               Sign in
             </Link>
@@ -461,7 +431,7 @@ export default function Home() {
         }
         .btn-primary:hover { background: #67e8f9; transform: translateY(-2px); }
 
-        .secondary-button, .theme-button { border-color: var(--line); background: var(--button-surface); color: var(--text); }
+        .secondary-button { border-color: var(--line); background: var(--button-surface); color: var(--text); }
 
         .panel, .preview-card, .faq-card, .cta-card { background: var(--surface); border-color: var(--line); color: var(--text); }
         .panel { transition: border-color 0.3s, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -490,7 +460,7 @@ export default function Home() {
         .ring-progress { transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
 
         .habit-row:focus-visible, .btn-primary:focus-visible, .nav-link:focus-visible,
-        .theme-button:focus-visible, .secondary-button:focus-visible, summary:focus-visible {
+        .secondary-button:focus-visible, summary:focus-visible {
           outline: 2px solid var(--accent); outline-offset: 3px;
         }
 
