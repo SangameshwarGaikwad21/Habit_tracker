@@ -30,14 +30,53 @@ export const fetchChallenges = createAsyncThunk<
       );
 
       return response.data.challenges;
-
     } catch (error) {
       const err = error as AxiosError<{ message?: string }>;
 
       return rejectWithValue(
         err.response?.data?.message ||
-        err.message ||
-        "Failed to fetch challenges"
+          err.message ||
+          "Failed to fetch challenges"
+      );
+    }
+  }
+);
+
+// Start Challenge Response
+interface StartChallengeResponse {
+  success: boolean;
+  message: string;
+  userChallenge: {
+    _id: string;
+    userId: string;
+    challengeId: string;
+    startDate: string;
+    status: string;
+  };
+}
+
+// Start Challenge API
+export const startChallenge = createAsyncThunk<
+  StartChallengeResponse,
+  string,
+  { rejectValue: string }
+>(
+  "challenges/startChallenge",
+  async (challengeId, { rejectWithValue }) => {
+    try {
+      const response = await axios.post<StartChallengeResponse>(
+        "/users/user-challenges",
+        { challengeId }
+      );
+
+      return response.data;
+    } catch (error) {
+      const err = error as AxiosError<{ message?: string }>;
+
+      return rejectWithValue(
+        err.response?.data?.message ||
+          err.message ||
+          "Failed to start challenge"
       );
     }
   }
@@ -63,24 +102,39 @@ const challengesSlice = createSlice({
   extraReducers: (builder) => {
     builder
 
-      // Pending
+      // FETCH CHALLENGES
       .addCase(fetchChallenges.pending, (state) => {
         state.loading = true;
         state.error = null;
       })
 
-      // Success
       .addCase(fetchChallenges.fulfilled, (state, action) => {
         state.loading = false;
         state.challenges = action.payload;
         state.error = null;
       })
 
-      // Error
       .addCase(fetchChallenges.rejected, (state, action) => {
         state.loading = false;
         state.error =
           action.payload || "Something went wrong";
+      })
+
+      // START CHALLENGE
+      .addCase(startChallenge.pending, (state) => {
+        state.error = null;
+      })
+
+      .addCase(startChallenge.fulfilled, (state, action) => {
+        console.log(
+          "Challenge started:",
+          action.payload.userChallenge
+        );
+      })
+
+      .addCase(startChallenge.rejected, (state, action) => {
+        state.error =
+          action.payload || "Failed to start challenge";
       });
   },
 });

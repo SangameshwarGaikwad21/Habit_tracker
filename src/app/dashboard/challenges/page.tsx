@@ -1,10 +1,12 @@
 
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
-import { fetchChallenges } from "@/redux/fetures/challanges.slice";
-
+import {
+  fetchChallenges,
+  startChallenge,
+} from "@/redux/fetures/challanges.slice";
 import {
   Trophy,
   Target,
@@ -13,6 +15,7 @@ import {
   Clock,
   Sparkles,
   RefreshCw,
+  CheckCircle2,
 } from "lucide-react";
 
 export default function ChallengesPage() {
@@ -22,9 +25,48 @@ export default function ChallengesPage() {
     (state) => state.challanges
   );
 
+  // Track joined challenges in the current page
+  const [joinedIds, setJoinedIds] = useState<string[]>([]);
+  const [startingId, setStartingId] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
+  const [successMessage, setSuccessMessage] = useState("");
+
   useEffect(() => {
     dispatch(fetchChallenges());
   }, [dispatch]);
+
+  // START CHALLENGE USING REDUX TOOLKIT
+  const handleStartChallenge = async (challengeId: string) => {
+    try {
+      setStartingId(challengeId);
+      setActionError(null);
+      setSuccessMessage("");
+
+      const result = await dispatch(
+        startChallenge(challengeId)
+      ).unwrap();
+
+      setJoinedIds((prev) =>
+        prev.includes(challengeId)
+          ? prev
+          : [...prev, challengeId]
+      );
+
+      setSuccessMessage(result.message);
+
+      console.log("User Challenge:", result.userChallenge);
+
+    } catch (error) {
+      const message =
+        typeof error === "string"
+          ? error
+          : "Failed to start challenge";
+
+      setActionError(message);
+    } finally {
+      setStartingId(null);
+    }
+  };
 
   const getDifficulty = (duration: number) => {
     if (duration <= 21) return "Beginner";
@@ -100,7 +142,7 @@ export default function ChallengesPage() {
 
         <StatCard
           title="Joined Challenges"
-          value="—"
+          value={joinedIds.length}
           icon={<Target size={23} />}
           color="text-emerald-500"
         />
@@ -126,6 +168,21 @@ export default function ChallengesPage() {
             Choose a challenge and start building better habits.
           </p>
         </div>
+
+        {/* SUCCESS MESSAGE */}
+        {successMessage && (
+          <div className="mb-5 rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-3 text-sm text-emerald-600">
+            <CheckCircle2 size={17} className="mr-2 inline" />
+            {successMessage}
+          </div>
+        )}
+
+        {/* ACTION ERROR */}
+        {actionError && (
+          <div className="mb-5 rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-500">
+            {actionError}
+          </div>
+        )}
 
         {/* LOADING */}
         {loading && (
@@ -180,75 +237,108 @@ export default function ChallengesPage() {
         {!loading && !error && challenges.length > 0 && (
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
 
-            {challenges.map((challenge) => (
-              <article
-                key={challenge._id}
-                className={challengeCard}
-              >
+            {challenges.map((challenge) => {
+              const isJoined = joinedIds.includes(challenge._id);
+              const isStarting = startingId === challenge._id;
 
-                {/* CARD HEADER */}
-                <div className="mb-5 flex items-center justify-between">
+              return (
+                <article
+                  key={challenge._id}
+                  className={challengeCard}
+                >
 
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--accent)]/10 text-[var(--accent)]">
-                    <Trophy size={22} />
+                  {/* CARD HEADER */}
+                  <div className="mb-5 flex items-center justify-between">
+
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--accent)]/10 text-[var(--accent)]">
+                      <Trophy size={22} />
+                    </div>
+
+                    <span
+                      className={`rounded-full border px-3 py-1 text-xs font-semibold ${getDifficultyColor(
+                        challenge.duration
+                      )}`}
+                    >
+                      {getDifficulty(challenge.duration)}
+                    </span>
+
                   </div>
 
-                  <span
-                    className={`rounded-full border px-3 py-1 text-xs font-semibold ${getDifficultyColor(
-                      challenge.duration
-                    )}`}
-                  >
-                    {getDifficulty(challenge.duration)}
-                  </span>
+                  {/* CONTENT */}
+                  <h3 className="text-lg font-semibold transition-colors group-hover:text-[var(--accent)]">
+                    {challenge.title}
+                  </h3>
 
-                </div>
+                  <p className={`mt-2 line-clamp-2 text-sm leading-relaxed ${mutedText}`}>
+                    {challenge.description}
+                  </p>
 
-                {/* CONTENT */}
-                <h3 className="text-lg font-semibold transition-colors group-hover:text-[var(--accent)]">
-                  {challenge.title}
-                </h3>
-
-                <p className={`mt-2 line-clamp-2 text-sm leading-relaxed ${mutedText}`}>
-                  {challenge.description}
-                </p>
-
-                {/* DURATION */}
-                <div className={`mt-5 flex items-center gap-2 text-sm ${mutedText}`}>
-                  <Clock
-                    size={16}
-                    className="text-[var(--accent)]"
-                  />
-
-                  <span>
-                    {challenge.duration} Days
-                  </span>
-                </div>
-
-                {/* FOOTER */}
-                <div className="mt-5 border-t border-[var(--border-color)] pt-4">
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      console.log(
-                        "Selected challenge:",
-                        challenge.slug
-                      )
-                    }
-                    className="flex w-full items-center justify-between text-sm font-semibold text-[var(--accent)] transition hover:opacity-70"
-                  >
-                    <span>View Challenge</span>
-
-                    <ArrowRight
-                      size={18}
-                      className="transition-transform group-hover:translate-x-1"
+                  {/* DURATION */}
+                  <div className={`mt-5 flex items-center gap-2 text-sm ${mutedText}`}>
+                    <Clock
+                      size={16}
+                      className="text-[var(--accent)]"
                     />
-                  </button>
 
-                </div>
+                    <span>
+                      {challenge.duration} Days
+                    </span>
+                  </div>
 
-              </article>
-            ))}
+                  {/* FOOTER */}
+                  <div className="mt-5 border-t border-[var(--border-color)] pt-4">
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleStartChallenge(challenge._id)
+                      }
+                      disabled={isJoined || startingId !== null}
+                      className={`flex w-full items-center justify-between text-sm font-semibold transition ${
+                        isJoined
+                          ? "cursor-not-allowed text-emerald-500"
+                          : "text-[var(--accent)] hover:opacity-70 disabled:opacity-50"
+                      }`}
+                    >
+                      <span className="flex items-center gap-2">
+
+                        {isStarting ? (
+                          <>
+                            <RefreshCw
+                              size={16}
+                              className="animate-spin"
+                            />
+                            Starting...
+                          </>
+                        ) : isJoined ? (
+                          <>
+                            <CheckCircle2 size={17} />
+                            Already Joined
+                          </>
+                        ) : (
+                          "Start Challenge"
+                        )}
+
+                      </span>
+
+                      {!isStarting && (
+                        isJoined ? (
+                          <CheckCircle2 size={18} />
+                        ) : (
+                          <ArrowRight
+                            size={18}
+                            className="transition-transform group-hover:translate-x-1"
+                          />
+                        )
+                      )}
+
+                    </button>
+
+                  </div>
+
+                </article>
+              );
+            })}
 
           </div>
         )}
