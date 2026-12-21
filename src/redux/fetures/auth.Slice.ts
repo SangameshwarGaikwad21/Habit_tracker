@@ -1,6 +1,9 @@
+
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "@/lib/axios";
 import type { AxiosError } from "axios";
+
+// ==================== INTERFACES ====================
 
 interface RegisterPayload {
   username: string;
@@ -11,6 +14,18 @@ interface RegisterPayload {
 interface LoginPayload {
   email: string;
   password: string;
+}
+
+interface ForgotPasswordPayload {
+  email: string;
+}
+
+interface ResetPasswordPayload {
+  newPassword: string;
+}
+
+interface UpdateProfilePayload {
+  username: string;
 }
 
 interface RegisteredUser {
@@ -33,6 +48,17 @@ interface LoginResponse {
   email: string;
 }
 
+interface UserProfileResponse {
+  success: boolean;
+  message: string;
+  user: RegisteredUser;
+}
+
+interface AuthMessageResponse {
+  success: boolean;
+  message: string;
+}
+
 interface AuthState {
   user: RegisteredUser | null;
   isAuthenticated: boolean;
@@ -43,11 +69,7 @@ interface AuthState {
   requiresOtp: boolean;
 }
 
-interface UserProfileResponse {
-  success: boolean;
-  message: string;
-  user: RegisteredUser;
-}
+// ==================== INITIAL STATE ====================
 
 const initialState: AuthState = {
   user: null,
@@ -59,7 +81,13 @@ const initialState: AuthState = {
   requiresOtp: false,
 };
 
-export const registerUser = createAsyncThunk<RegisterResponse,RegisterPayload,{ rejectValue: string }>(
+// ==================== REGISTER USER ====================
+
+export const registerUser = createAsyncThunk<
+  RegisterResponse,
+  RegisterPayload,
+  { rejectValue: string }
+>(
   "auth/register",
   async (userData, { rejectWithValue }) => {
     try {
@@ -86,7 +114,13 @@ export const registerUser = createAsyncThunk<RegisterResponse,RegisterPayload,{ 
   }
 );
 
-export const loginUser = createAsyncThunk<LoginResponse,LoginPayload, { rejectValue: string }>(
+// ==================== LOGIN USER ====================
+
+export const loginUser = createAsyncThunk<
+  LoginResponse,
+  LoginPayload,
+  { rejectValue: string }
+>(
   "auth/login",
   async (userData, { rejectWithValue }) => {
     try {
@@ -113,11 +147,19 @@ export const loginUser = createAsyncThunk<LoginResponse,LoginPayload, { rejectVa
   }
 );
 
-export const UserProfile = createAsyncThunk<UserProfileResponse, void, { rejectValue: string }>(
+// ==================== USER PROFILE ====================
+
+export const UserProfile = createAsyncThunk<
+  UserProfileResponse,
+  void,
+  { rejectValue: string }
+>(
   "auth/userProfile",
   async (_, { rejectWithValue }) => {
     try {
-      const response = await axios.get<UserProfileResponse>("/users/profile");
+      const response = await axios.get<UserProfileResponse>(
+        "/users/profile"
+      );
 
       if (!response.data.success) {
         return rejectWithValue(
@@ -137,6 +179,139 @@ export const UserProfile = createAsyncThunk<UserProfileResponse, void, { rejectV
   }
 );
 
+// ==================== UPDATE USER PROFILE ====================
+
+export const updateUserProfile = createAsyncThunk<
+  UserProfileResponse,
+  UpdateProfilePayload,
+  { rejectValue: string }
+>(
+  "auth/updateUserProfile",
+  async (userData, { rejectWithValue }) => {
+    try {
+      const response = await axios.patch<UserProfileResponse>(
+        "/users/update-profile",
+        userData
+      );
+
+      if (!response.data.success) {
+        return rejectWithValue(
+          response.data.message || "Profile update failed."
+        );
+      }
+
+      return response.data;
+    } catch (error) {
+      const axiosError = error as AxiosError<{ message?: string }>;
+
+      return rejectWithValue(
+        axiosError.response?.data?.message ||
+          "Unable to update profile. Please try again."
+      );
+    }
+  }
+);
+
+// ==================== FORGOT PASSWORD ====================
+
+export const forgotPassword = createAsyncThunk<
+  AuthMessageResponse,
+  ForgotPasswordPayload,
+  { rejectValue: string }
+>(
+  "auth/forgotPassword",
+  async (userData, { rejectWithValue }) => {
+    try {
+      const response = await axios.post<AuthMessageResponse>(
+        "/users/forgot-password",
+        userData
+      );
+
+      if (!response.data.success) {
+        return rejectWithValue(
+          response.data.message || "Failed to send reset OTP."
+        );
+      }
+
+      return response.data;
+    } catch (error) {
+      const axiosError = error as AxiosError<{ message?: string }>;
+
+      return rejectWithValue(
+        axiosError.response?.data?.message ||
+          "Unable to send reset OTP. Please try again."
+      );
+    }
+  }
+);
+
+// ==================== RESET PASSWORD ====================
+
+export const resetPassword = createAsyncThunk<
+  AuthMessageResponse,
+  ResetPasswordPayload,
+  { rejectValue: string }
+>(
+  "auth/resetPassword",
+  async (userData, { rejectWithValue }) => {
+    try {
+      const response = await axios.post<AuthMessageResponse>(
+        "/users/reset-password",
+        userData
+      );
+
+      if (!response.data.success) {
+        return rejectWithValue(
+          response.data.message || "Password reset failed."
+        );
+      }
+
+      return response.data;
+    } catch (error) {
+      const axiosError = error as AxiosError<{ message?: string }>;
+
+      return rejectWithValue(
+        axiosError.response?.data?.message ||
+          "Unable to reset password. Please try again."
+      );
+    }
+  }
+);
+
+// ==================== LOGOUT USER ====================
+
+export const logoutUser = createAsyncThunk<
+  AuthMessageResponse,
+  void,
+  { rejectValue: string }
+>(
+  "auth/logout",
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await axios.post<AuthMessageResponse>(
+        "/users/logout"
+      );
+
+      if (!response.data.success) {
+        return rejectWithValue(
+          response.data.message || "Logout failed."
+        );
+      }
+
+      return response.data;
+    } catch (error) {
+      const axiosError = error as AxiosError<{ message?: string }>;
+
+      return rejectWithValue(
+        axiosError.response?.data?.message ||
+          "Unable to logout. Please try again."
+      );
+    }
+  }
+);
+
+// ==================== AUTH SLICE ====================
+
 const authSlice = createSlice({
   name: "auth",
   initialState,
@@ -152,10 +327,15 @@ const authSlice = createSlice({
       state.isAuthenticated = false;
       state.error = null;
       state.successMessage = null;
+      state.pendingEmail = null;
+      state.requiresOtp = false;
     },
   },
 
   extraReducers: (builder) => {
+
+    // ---------- REGISTER ----------
+
     builder.addCase(registerUser.pending, (state) => {
       state.isLoading = true;
       state.error = null;
@@ -173,6 +353,8 @@ const authSlice = createSlice({
         action.payload || "Registration failed. Please try again.";
     });
 
+    // ---------- LOGIN ----------
+
     builder.addCase(loginUser.pending, (state) => {
       state.isLoading = true;
       state.error = null;
@@ -184,8 +366,6 @@ const authSlice = createSlice({
       state.pendingEmail = action.payload.email;
       state.requiresOtp = action.payload.requiresOtp;
       state.successMessage = action.payload.message;
-
-      // Do not authenticate the user yet.
       state.isAuthenticated = false;
     });
 
@@ -196,20 +376,19 @@ const authSlice = createSlice({
         action.payload || "Login failed. Please try again.";
     });
 
-    // USER PROFILE PENDING
+    // ---------- USER PROFILE ----------
+
     builder.addCase(UserProfile.pending, (state) => {
       state.isLoading = true;
       state.error = null;
     });
 
-    // USER PROFILE SUCCESS
     builder.addCase(UserProfile.fulfilled, (state, action) => {
       state.isLoading = false;
       state.user = action.payload.user;
       state.isAuthenticated = true;
     });
 
-    // USER PROFILE FAILED
     builder.addCase(UserProfile.rejected, (state, action) => {
       state.isLoading = false;
       state.user = null;
@@ -217,9 +396,94 @@ const authSlice = createSlice({
       state.error =
         action.payload || "Failed to fetch user profile.";
     });
+
+    // ---------- UPDATE PROFILE ----------
+
+    builder.addCase(updateUserProfile.pending, (state) => {
+      state.isLoading = true;
+      state.error = null;
+      state.successMessage = null;
+    });
+
+    builder.addCase(updateUserProfile.fulfilled, (state, action) => {
+      state.isLoading = false;
+      state.user = action.payload.user;
+      state.successMessage = action.payload.message;
+    });
+
+    builder.addCase(updateUserProfile.rejected, (state, action) => {
+      state.isLoading = false;
+      state.error =
+        action.payload || "Unable to update profile.";
+    });
+
+    // ---------- FORGOT PASSWORD ----------
+
+    builder.addCase(forgotPassword.pending, (state) => {
+      state.isLoading = true;
+      state.error = null;
+      state.successMessage = null;
+    });
+
+    builder.addCase(forgotPassword.fulfilled, (state, action) => {
+      state.isLoading = false;
+      state.successMessage = action.payload.message;
+    });
+
+    builder.addCase(forgotPassword.rejected, (state, action) => {
+      state.isLoading = false;
+      state.error =
+        action.payload || "Failed to send reset OTP.";
+    });
+
+    // ---------- RESET PASSWORD ----------
+
+    builder.addCase(resetPassword.pending, (state) => {
+      state.isLoading = true;
+      state.error = null;
+      state.successMessage = null;
+    });
+
+    builder.addCase(resetPassword.fulfilled, (state, action) => {
+      state.isLoading = false;
+      state.successMessage = action.payload.message;
+    });
+
+    builder.addCase(resetPassword.rejected, (state, action) => {
+      state.isLoading = false;
+      state.error =
+        action.payload || "Password reset failed.";
+    });
+
+    // ---------- LOGOUT ----------
+
+    builder.addCase(logoutUser.pending, (state) => {
+      state.isLoading = true;
+      state.error = null;
+    });
+
+    builder.addCase(logoutUser.fulfilled, (state, action) => {
+      state.isLoading = false;
+      state.user = null;
+      state.isAuthenticated = false;
+      state.pendingEmail = null;
+      state.requiresOtp = false;
+      state.successMessage = action.payload.message;
+    });
+
+    builder.addCase(logoutUser.rejected, (state, action) => {
+      state.isLoading = false;
+      state.error =
+        action.payload || "Logout failed. Please try again.";
+    });
   },
 });
 
-export const { clearAuthMessages, logout } = authSlice.actions;
+// ==================== EXPORTS ====================
+
+export const {
+  clearAuthMessages,
+  logout,
+} = authSlice.actions;
 
 export default authSlice.reducer;
