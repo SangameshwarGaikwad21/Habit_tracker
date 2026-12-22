@@ -1,4 +1,3 @@
-
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
 // TASK TYPE
@@ -7,6 +6,7 @@ export interface Task {
   title: string;
   userId?: string;
   date: string;
+  status: "pending" | "completed";
 }
 
 // API RESPONSE TYPE
@@ -90,31 +90,38 @@ export const createTask = createAsyncThunk<
   }
 });
 
-// 3. UPDATE TASK
+// 3. UPDATE TASK TITLE OR STATUS
 export const updateTask = createAsyncThunk<
   Task,
-  { id: string; title: string },
+  {
+    id: string;
+    title?: string;
+    status?: "pending" | "completed";
+  },
   { rejectValue: string }
->("task/updateTask", async ({ id, title }, { rejectWithValue }) => {
-  try {
-    const response = await fetch(`/api/tasks/${id}`, {
-      method: "PATCH",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      credentials: "include",
-      body: JSON.stringify({ title }),
-    });
+>(
+  "task/updateTask",
+  async ({ id, ...updates }, { rejectWithValue }) => {
+    try {
+      const response = await fetch(`/api/tasks/${id}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify(updates),
+      });
 
-    const data = await handleResponse<Task>(response);
+      const data = await handleResponse<Task>(response);
 
-    return data.task;
-  } catch (error) {
-    return rejectWithValue(
-      error instanceof Error ? error.message : "Failed to update task"
-    );
+      return data.task;
+    } catch (error) {
+      return rejectWithValue(
+        error instanceof Error ? error.message : "Failed to update task"
+      );
+    }
   }
-});
+);
 
 // 4. DELETE TASK
 export const deleteTask = createAsyncThunk<
@@ -187,12 +194,9 @@ const taskSlice = createSlice({
 
       // UPDATE TASK
       .addCase(updateTask.pending, (state) => {
-        state.isLoading = true;
         state.error = null;
       })
       .addCase(updateTask.fulfilled, (state, action) => {
-        state.isLoading = false;
-
         const index = state.tasks.findIndex(
           (task) => task._id === action.payload._id
         );
@@ -202,7 +206,6 @@ const taskSlice = createSlice({
         }
       })
       .addCase(updateTask.rejected, (state, action) => {
-        state.isLoading = false;
         state.error = action.payload ?? "Failed to update task";
       })
 

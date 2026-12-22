@@ -9,65 +9,68 @@ interface RouteContext {
   params: Promise<{ id: string }>;
 }
 
+async function authenticateUser() {
+  const token = (await cookies()).get("token")?.value;
+
+  if (!token) {
+    return {
+      error: NextResponse.json(
+        { success: false, message: "Unauthorized. Please log in." },
+        { status: 401 }
+      ),
+    };
+  }
+
+  const secret = process.env.JWT_SECRET;
+
+  if (!secret) {
+    console.error("JWT_SECRET is missing");
+
+    return {
+      error: NextResponse.json(
+        { success: false, message: "Server configuration error." },
+        { status: 500 }
+      ),
+    };
+  }
+
+  try {
+    const verified = jwt.verify(token, secret);
+
+    if (
+      typeof verified === "string" ||
+      typeof verified.userId !== "string"
+    ) {
+      throw new Error("Invalid token payload");
+    }
+
+    return { userId: verified.userId };
+  } catch {
+    return {
+      error: NextResponse.json(
+        { success: false, message: "Invalid or expired session." },
+        { status: 401 }
+      ),
+    };
+  }
+}
+
+// PATCH: UPDATE TASK TITLE OR STATUS
 export async function PATCH(
   request: Request,
   { params }: RouteContext
 ) {
   try {
-    const token = (await cookies()).get("token")?.value;
+    const auth = await authenticateUser();
 
-    if (!token) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Unauthorized. Please log in.",
-        },
-        { status: 401 }
-      );
-    }
+    if ("error" in auth) return auth.error;
 
-    const secret = process.env.JWT_SECRET;
-
-    if (!secret) {
-      console.error("JWT_SECRET is missing");
-
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Server configuration error.",
-        },
-        { status: 500 }
-      );
-    }
-
-    let userId: string;
-
-    try {
-      const verified = jwt.verify(token, secret);
-
-      if ( typeof verified === "string" || typeof verified.userId !== "string") {
-        throw new Error("Invalid token payload");
-      }
-      userId = verified.userId;
-    } 
-    catch {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Invalid or expired session. Please log in again.",
-        },
-        { status: 401 }
-      );
-    }
-
+    const { userId } = auth;
     const { id } = await params;
 
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return NextResponse.json(
-        {
-          success: false,
-          message: "Invalid task ID.",
-        },
+        { success: false, message: "Invalid task ID." },
         { status: 400 }
       );
     }
@@ -76,47 +79,66 @@ export async function PATCH(
 
     const body: unknown = await request.json();
 
-    if ( typeof body !== "object" || body === null || 
-      !("title" in body) || typeof body.title !== "string" || 
-      !body.title.trim()) {
+    if (typeof body !== "object" || body === null || Array.isArray(body)) {
       return NextResponse.json(
-        {
-          success: false,
-          message: "A valid task title is required.",
-        },
+        { success: false, message: "Invalid request body." },
         { status: 400 }
       );
     }
 
-    // 7. Update only a task owned by this user
-    const updatedTask = await TaskModel.findOneAndUpdate(
-      {
-        _id: id,
-        userId,
-      },
-      {
-        $set: {
-          title: body.title.trim(),
-        },
-      },
-      {
-        new: true,
-        runValidators: true,
+    const updates: {
+      title?: string;
+      status?: "pending" | "completed";
+    } = {};
+
+    if ("title" in body) {
+      if (
+        typeof body.title !== "string" ||
+        !body.title.trim()
+      ) {
+        return NextResponse.json(
+          { success: false, message: "A valid task title is required." },
+          { status: 400 }
+        );
       }
+
+      updates.title = body.title.trim();
+    }
+
+    if ("status" in body) {
+      if (
+        body.status !== "pending" &&
+        body.status !== "completed"
+      ) {
+        return NextResponse.json(
+          { success: false, message: "Invalid task status." },
+          { status: 400 }
+        );
+      }
+
+      updates.status = body.status;
+    }
+
+    if (Object.keys(updates).length === 0) {
+      return NextResponse.json(
+        { success: false, message: "No valid updates provided." },
+        { status: 400 }
+      );
+    }
+
+    const updatedTask = await TaskModel.findOneAndUpdate(
+      { _id: id, userId },
+      { $set: updates },
+      { new: true, runValidators: true }
     );
 
-    // 8. Handle missing task or task not owned by user
     if (!updatedTask) {
       return NextResponse.json(
-        {
-          success: false,
-          message: "Task not found.",
-        },
+        { success: false, message: "Task not found." },
         { status: 404 }
       );
     }
 
-    // 9. Return updated task
     return NextResponse.json(
       {
         success: true,
@@ -129,105 +151,46 @@ export async function PATCH(
     console.error("Update task error:", error);
 
     return NextResponse.json(
-      {
-        success: false,
-        message: "Failed to update task.",
-      },
+      { success: false, message: "Failed to update task." },
       { status: 500 }
     );
   }
 }
 
-
-
-
-
+// DELETE TASK
 export async function DELETE(
   request: Request,
   { params }: RouteContext
 ) {
   try {
-    // 1. Authenticate the user
-    const token = (await cookies()).get("token")?.value;
+    const auth = await authenticateUser();
 
-    if (!token) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Unauthorized. Please log in.",
-        },
-        { status: 401 }
-      );
-    }
+    if ("error" in auth) return auth.error;
 
-    const secret = process.env.JWT_SECRET;
-
-    if (!secret) {
-      console.error("JWT_SECRET is missing");
-
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Server configuration error.",
-        },
-        { status: 500 }
-      );
-    }
-
-    // 2. Verify the JWT
-    let userId: string;
-
-    try {
-      const verified = jwt.verify(token, secret);
-      if ( typeof verified === "string" || typeof verified.userId !== "string") {
-        throw new Error("Invalid token payload");
-      }
-      userId = verified.userId;
-    } 
-    catch {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Invalid or expired session.",
-        },
-        { status: 401 }
-      );
-    }
-
-    // 3. Get and validate task ID
+    const { userId } = auth;
     const { id } = await params;
 
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return NextResponse.json(
-        {
-          success: false,
-          message: "Invalid task ID.",
-        },
+        { success: false, message: "Invalid task ID." },
         { status: 400 }
       );
     }
 
-    // 4. Connect to MongoDB
     await ConnectionTODB();
 
-    // 5. Delete only this user's task
     const deletedTask = await TaskModel.findOneAndDelete({
       _id: id,
       userId,
     });
 
-    // 6. Handle missing task
     if (!deletedTask) {
       return NextResponse.json(
-        {
-          success: false,
-          message: "Task not found.",
-        },
+        { success: false, message: "Task not found." },
         { status: 404 }
       );
     }
 
-    // 7. Return success
     return NextResponse.json(
       {
         success: true,
@@ -240,10 +203,7 @@ export async function DELETE(
     console.error("Delete task error:", error);
 
     return NextResponse.json(
-      {
-        success: false,
-        message: "Failed to delete task.",
-      },
+      { success: false, message: "Failed to delete task." },
       { status: 500 }
     );
   }
