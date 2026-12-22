@@ -130,7 +130,14 @@ export default function OverviewPage() {
   // --------------------------------------
 
   const totalTasks = tasks.length;
-  const pendingTasks = totalTasks;
+
+  const completedTasks = tasks.filter(
+    (task) => task.status === "completed"
+  ).length;
+
+  const pendingTasks = tasks.filter(
+    (task) => task.status !== "completed"
+  ).length;
 
   // --------------------------------------
   // SELECTED DATE HABITS
@@ -366,7 +373,7 @@ export default function OverviewPage() {
           <StatCard
             title="Total Tasks"
             value={totalTasks}
-            subtitle={`${pendingTasks} currently pending`}
+            subtitle={`${completedTasks} completed · ${pendingTasks} pending`}
             icon={<ListTodo size={20} />}
             color="text-purple-500"
             bg="bg-purple-500/10"
@@ -786,6 +793,132 @@ export default function OverviewPage() {
 
           </div>
 
+        </section>
+
+        {/* ALL TASKS */}
+        <section className={`${cardClass} p-5`}>
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="text-lg font-bold">All Tasks</h2>
+              <p className={`mt-1 text-xs ${mutedText}`}>
+                View every task in your workspace and its current status.
+              </p>
+            </div>
+
+            <Link
+              href="/dashboard/tasks"
+              className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2.5 text-xs font-semibold text-[var(--accent-contrast)] transition hover:opacity-85"
+            >
+              Manage tasks
+              <ArrowUpRight size={15} />
+            </Link>
+          </div>
+
+          <div className="mb-5 grid grid-cols-3 gap-2">
+            <div className={`rounded-xl ${softBackground} p-3`}>
+              <p className={`text-[11px] ${mutedText}`}>Total</p>
+              <p className="mt-1 text-xl font-bold">{totalTasks}</p>
+            </div>
+
+            <div className={`rounded-xl bg-emerald-500/10 p-3`}>
+              <p className="text-[11px] text-emerald-500">Completed</p>
+              <p className="mt-1 text-xl font-bold text-emerald-500">
+                {completedTasks}
+              </p>
+            </div>
+
+            <div className={`rounded-xl bg-amber-500/10 p-3`}>
+              <p className="text-[11px] text-amber-500">Pending</p>
+              <p className="mt-1 text-xl font-bold text-amber-500">
+                {pendingTasks}
+              </p>
+            </div>
+          </div>
+
+          {tasksLoading ? (
+            <div className={`flex items-center justify-center gap-2 py-10 text-sm ${mutedText}`}>
+              <Loader2 size={16} className="animate-spin" />
+              Loading your tasks...
+            </div>
+          ) : tasks.length === 0 ? (
+            <div className={`rounded-xl border border-dashed ${borderClass} px-4 py-10 text-center`}>
+              <ListTodo size={28} className={`mx-auto ${mutedText}`} />
+              <p className="mt-3 text-sm font-semibold">No tasks yet</p>
+              <p className={`mt-1 text-xs ${mutedText}`}>
+                Create your first task to see it here.
+              </p>
+              <Link
+                href="/dashboard/tasks"
+                className="mt-4 inline-flex text-sm font-semibold text-[var(--accent)] hover:opacity-70"
+              >
+                Create a task
+                <ArrowUpRight size={15} className="ml-1" />
+              </Link>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {tasks.map((task) => {
+                const isCompleted = task.status === "completed";
+                const taskDate = task.date ? new Date(task.date) : null;
+                const formattedTaskDate =
+                  taskDate && !Number.isNaN(taskDate.getTime())
+                    ? taskDate.toLocaleDateString("en-IN", {
+                        day: "numeric",
+                        month: "short",
+                        year: "numeric",
+                      })
+                    : "Date not available";
+
+                return (
+                  <div
+                    key={task._id}
+                    className={`flex flex-col gap-3 rounded-xl border ${borderClass} ${softBackground} p-4 sm:flex-row sm:items-center sm:justify-between`}
+                  >
+                    <div className="flex min-w-0 items-start gap-3">
+                      <div
+                        className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
+                          isCompleted
+                            ? "bg-emerald-500/10 text-emerald-500"
+                            : "bg-amber-500/10 text-amber-500"
+                        }`}
+                      >
+                        {isCompleted ? (
+                          <CheckCircle2 size={18} />
+                        ) : (
+                          <Clock3 size={18} />
+                        )}
+                      </div>
+
+                      <div className="min-w-0">
+                        <p
+                          className={`break-words text-sm font-semibold ${
+                            isCompleted
+                              ? "text-[var(--text-secondary)] line-through"
+                              : "text-[var(--text-primary)]"
+                          }`}
+                        >
+                          {task.title}
+                        </p>
+                        <p className={`mt-1 text-xs ${mutedText}`}>
+                          {formattedTaskDate}
+                        </p>
+                      </div>
+                    </div>
+
+                    <span
+                      className={`w-fit shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold ${
+                        isCompleted
+                          ? "bg-emerald-500/10 text-emerald-500"
+                          : "bg-amber-500/10 text-amber-500"
+                      }`}
+                    >
+                      {isCompleted ? "Completed" : "Pending"}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </section>
 
         {/* QUICK ACCESS */}
