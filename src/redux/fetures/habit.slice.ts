@@ -1,14 +1,8 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "@/lib/axios";
 import type { AxiosError } from "axios";
+import type { Habit, HabitState, CreateHabitPayload } from "@/types/habit";
 
-import type {
-  Habit,
-  HabitState,
-  CreateHabitPayload,
-} from "@/types/habit";
-
-// API response types
 interface HabitResponse {
   success: boolean;
   message: string;
@@ -18,7 +12,8 @@ interface HabitResponse {
 
 interface UpdateHabitPayload {
   id: string;
-  title: string;
+  title?: string;
+  status?: "pending" | "completed";
 }
 
 interface DeleteHabitPayload {
@@ -40,22 +35,14 @@ const initialState: HabitState = {
   successMessage: null,
 };
 
-// Common error handler
 const getErrorMessage = (
   error: unknown,
   fallback: string
 ): string => {
   const axiosError = error as AxiosError<{ message?: string }>;
 
-  return (
-    axiosError.response?.data?.message || fallback
-  );
+  return axiosError.response?.data?.message || fallback;
 };
-
-// ==================================
-// 1. CREATE HABIT
-// POST /api/habit/add-habit
-// ==================================
 
 export const createHabit = createAsyncThunk<
   HabitResponse,
@@ -85,11 +72,6 @@ export const createHabit = createAsyncThunk<
   }
 );
 
-// ==================================
-// 2. FETCH ALL HABITS
-// GET /api/habit/show-habit
-// ==================================
-
 export const fetchHabits = createAsyncThunk<
   Habit[],
   void,
@@ -102,7 +84,10 @@ export const fetchHabits = createAsyncThunk<
         "/habit/show-habit"
       );
 
-      if (!response.data.success || !Array.isArray(response.data.task)) {
+      if (
+        !response.data.success ||
+        !Array.isArray(response.data.task)
+      ) {
         return rejectWithValue(
           response.data.message || "Failed to fetch habits."
         );
@@ -117,22 +102,17 @@ export const fetchHabits = createAsyncThunk<
   }
 );
 
-// ==================================
-// 3. UPDATE HABIT
-// PATCH /api/habit/:id
-// ==================================
-
 export const updateHabit = createAsyncThunk<
   HabitResponse,
   UpdateHabitPayload,
   { rejectValue: string }
 >(
   "habit/updateHabit",
-  async ({ id, title }, { rejectWithValue }) => {
+  async ({ id, ...updates }, { rejectWithValue }) => {
     try {
       const response = await axios.patch<HabitResponse>(
         `/habit/${id}`,
-        { title }
+        updates
       );
 
       if (!response.data.success || !response.data.task) {
@@ -149,11 +129,6 @@ export const updateHabit = createAsyncThunk<
     }
   }
 );
-
-// ==================================
-// 4. DELETE HABIT
-// DELETE /api/habit/:id
-// ==================================
 
 export const deleteHabit = createAsyncThunk<
   DeleteHabitResponse,
@@ -185,65 +160,52 @@ export const deleteHabit = createAsyncThunk<
   }
 );
 
-// ==================================
-// HABIT SLICE
-// ==================================
-
 const habitSlice = createSlice({
   name: "habit",
   initialState,
-
   reducers: {
     clearHabitMessages: (state) => {
       state.error = null;
       state.successMessage = null;
     },
   },
-
   extraReducers: (builder) => {
     builder
-
-      // CREATE
       .addCase(createHabit.pending, (state) => {
         state.isLoading = true;
         state.error = null;
         state.successMessage = null;
       })
-
       .addCase(createHabit.fulfilled, (state, action) => {
         state.isLoading = false;
         state.habits.unshift(action.payload.habit!);
         state.successMessage = action.payload.message;
       })
-
       .addCase(createHabit.rejected, (state, action) => {
         state.isLoading = false;
-        state.error = action.payload || "Failed to create habit.";
+        state.error =
+          action.payload || "Failed to create habit.";
       })
 
-      // FETCH
       .addCase(fetchHabits.pending, (state) => {
         state.isFetching = true;
         state.error = null;
       })
-
       .addCase(fetchHabits.fulfilled, (state, action) => {
         state.isFetching = false;
         state.habits = action.payload;
       })
-
       .addCase(fetchHabits.rejected, (state, action) => {
         state.isFetching = false;
-        state.error = action.payload || "Failed to fetch habits.";
+        state.error =
+          action.payload || "Failed to fetch habits.";
       })
 
-      // UPDATE
       .addCase(updateHabit.pending, (state) => {
         state.isUpdating = true;
         state.error = null;
         state.successMessage = null;
       })
-
       .addCase(updateHabit.fulfilled, (state, action) => {
         state.isUpdating = false;
 
@@ -261,19 +223,17 @@ const habitSlice = createSlice({
 
         state.successMessage = action.payload.message;
       })
-
       .addCase(updateHabit.rejected, (state, action) => {
         state.isUpdating = false;
-        state.error = action.payload || "Failed to update habit.";
+        state.error =
+          action.payload || "Failed to update habit.";
       })
 
-      // DELETE
       .addCase(deleteHabit.pending, (state, action) => {
         state.deletingHabitId = action.meta.arg.id;
         state.error = null;
         state.successMessage = null;
       })
-
       .addCase(deleteHabit.fulfilled, (state, action) => {
         state.deletingHabitId = null;
 
@@ -283,10 +243,10 @@ const habitSlice = createSlice({
 
         state.successMessage = action.payload.message;
       })
-
       .addCase(deleteHabit.rejected, (state, action) => {
         state.deletingHabitId = null;
-        state.error = action.payload || "Failed to delete habit.";
+        state.error =
+          action.payload || "Failed to delete habit.";
       });
   },
 });

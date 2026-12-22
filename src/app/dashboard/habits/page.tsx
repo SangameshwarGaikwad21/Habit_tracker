@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -29,6 +28,7 @@ export default function HabitsPage() {
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editingTitle, setEditingTitle] = useState("");
+  const [updatingHabitId, setUpdatingHabitId] = useState<string | null>(null);
 
   useEffect(() => {
     dispatch(fetchHabits());
@@ -79,6 +79,29 @@ export default function HabitsPage() {
       setEditingTitle("");
     } catch (err) {
       console.error("Failed to update habit:", err);
+    }
+  };
+
+  const handleToggleHabit = async (
+    id: string,
+    currentStatus: "pending" | "completed"
+  ) => {
+    const newStatus =
+      currentStatus === "completed" ? "pending" : "completed";
+
+    setUpdatingHabitId(id);
+
+    try {
+      await dispatch(
+        updateHabit({
+          id,
+          status: newStatus,
+        })
+      ).unwrap();
+    } catch (err) {
+      console.error("Failed to update habit status:", err);
+    } finally {
+      setUpdatingHabitId(null);
     }
   };
 
@@ -356,6 +379,25 @@ export default function HabitsPage() {
                           </span>
                         </div>
                       </div>
+
+                      {/* COMPLETE / UNDO BUTTON */}
+                      <button
+                        onClick={() =>
+                          handleToggleHabit(habit._id, habit.status)
+                        }
+                        disabled={updatingHabitId === habit._id}
+                        className={`mt-4 w-full rounded-xl px-4 py-3 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                          habit.status === "completed"
+                            ? "border border-[var(--border-color)] bg-[var(--input-bg)] text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                            : "bg-[var(--accent)] text-[var(--accent-contrast)] hover:opacity-85"
+                        }`}
+                      >
+                        {updatingHabitId === habit._id
+                          ? "Updating..."
+                          : habit.status === "completed"
+                            ? "Undo Completion"
+                            : "✓ Mark as Done"}
+                      </button>
 
                       <div className="mt-5 flex justify-end gap-3 border-t border-[var(--border-color)] pt-4">
                         <button

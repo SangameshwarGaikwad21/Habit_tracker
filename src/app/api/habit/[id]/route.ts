@@ -1,73 +1,56 @@
-import { ConnectionTODB } from "@/config/Db";
-import { NextResponse } from "next/server";
+
+import { NextResponse, NextRequest } from "next/server";
 import mongoose from "mongoose";
 import { cookies } from "next/headers";
 import jwt from "jsonwebtoken";
 import HabitModel from "@/models/habit.models";
+import { ConnectionTODB } from "@/config/Db";
 
 interface RouteContext {
   params: Promise<{ id: string }>;
 }
 
+interface JwtPayload {
+  userId: string;
+}
+
 export async function PATCH(
-  request: Request,
-  { params }: RouteContext
+  request: NextRequest,
+  context: RouteContext
 ) {
   try {
     const token = (await cookies()).get("token")?.value;
 
     if (!token) {
       return NextResponse.json(
-        {
-          success: false,
-          message: "Unauthorized. Please log in.",
-        },
+        { success: false, message: "Unauthorized" },
         { status: 401 }
       );
     }
 
-    const secret = process.env.JWT_SECRET;
+    const JWT_SECRET = process.env.JWT_SECRET;
 
-    if (!secret) {
-      console.error("JWT_SECRET is missing");
-
+    if (!JWT_SECRET) {
       return NextResponse.json(
-        {
-          success: false,
-          message: "Server configuration error.",
-        },
+        { success: false, message: "JWT secret is missing" },
         { status: 500 }
       );
     }
 
-    let userId: string;
+    const verified = jwt.verify(token, JWT_SECRET) as JwtPayload;
 
-    try {
-      const verified = jwt.verify(token, secret);
-
-      if ( typeof verified === "string" || typeof verified.userId !== "string") {
-        throw new Error("Invalid token payload");
-      }
-      userId = verified.userId;
-    } 
-    catch {
+    if (!verified.userId || typeof verified.userId !== "string") {
       return NextResponse.json(
-        {
-          success: false,
-          message: "Invalid or expired session. Please log in again.",
-        },
+        { success: false, message: "Invalid token" },
         { status: 401 }
       );
     }
 
-    const { id } = await params;
+    const { id } = await context.params;
 
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return NextResponse.json(
-        {
-          success: false,
-          message: "Invalid Habit ID.",
-        },
+        { success: false, message: "Invalid habit ID" },
         { status: 400 }
       );
     }
@@ -76,28 +59,58 @@ export async function PATCH(
 
     const body: unknown = await request.json();
 
-    if ( typeof body !== "object" || body === null || 
-      !("title" in body) || typeof body.title !== "string" || 
-      !body.title.trim()) {
+    if (!body || typeof body !== "object") {
       return NextResponse.json(
-        {
-          success: false,
-          message: "A valid habit title is required.",
-        },
+        { success: false, message: "Invalid request body" },
         { status: 400 }
       );
     }
 
-    // 7. Update only a task owned by this user
+    const updates: {
+      title?: string;
+      status?: "pending" | "completed";
+    } = {};
+
+    if ("title" in body) {
+      const title = (body as { title?: unknown }).title;
+
+      if (typeof title !== "string" || !title.trim()) {
+        return NextResponse.json(
+          { success: false, message: "Habit title is required" },
+          { status: 400 }
+        );
+      }
+
+      updates.title = title.trim();
+    }
+
+    if ("status" in body) {
+      const status = (body as { status?: unknown }).status;
+
+      if (status !== "pending" && status !== "completed") {
+        return NextResponse.json(
+          { success: false, message: "Invalid habit status" },
+          { status: 400 }
+        );
+      }
+
+      updates.status = status;
+    }
+
+    if (Object.keys(updates).length === 0) {
+      return NextResponse.json(
+        { success: false, message: "No valid updates provided" },
+        { status: 400 }
+      );
+    }
+
     const updatedHabit = await HabitModel.findOneAndUpdate(
       {
         _id: id,
-        userId,
+        userId: verified.userId,
       },
       {
-        $set: {
-          title: body.title.trim(),
-        },
+        $set: updates,
       },
       {
         new: true,
@@ -105,145 +118,93 @@ export async function PATCH(
       }
     );
 
-    // 8. Handle missing task or task not owned by user
     if (!updatedHabit) {
       return NextResponse.json(
-        {
-          success: false,
-          message: "Habit not found.",
-        },
+        { success: false, message: "Habit not found" },
         { status: 404 }
       );
     }
 
-    // 9. Return updated task
-    return NextResponse.json(
-      {
-        success: true,
-        message: "Habit updated successfully!",
-        task: updatedHabit,
-      },
-      { status: 200 }
-    );
+    return NextResponse.json({
+      success: true,
+      message: "Habit updated successfully!",
+      task: updatedHabit,
+    });
   } catch (error) {
     console.error("Update habit error:", error);
 
     return NextResponse.json(
-      {
-        success: false,
-        message: "Failed to update habit.",
-      },
+      { success: false, message: "Failed to update habit" },
       { status: 500 }
     );
   }
 }
 
-
-
-
-
 export async function DELETE(
-  request: Request,
-  { params }: RouteContext
+  request: NextRequest,
+  context: RouteContext
 ) {
   try {
-    // 1. Authenticate the user
     const token = (await cookies()).get("token")?.value;
 
     if (!token) {
       return NextResponse.json(
-        {
-          success: false,
-          message: "Unauthorized. Please log in.",
-        },
+        { success: false, message: "Unauthorized" },
         { status: 401 }
       );
     }
 
-    const secret = process.env.JWT_SECRET;
+    const JWT_SECRET = process.env.JWT_SECRET;
 
-    if (!secret) {
-      console.error("JWT_SECRET is missing");
-
+    if (!JWT_SECRET) {
       return NextResponse.json(
-        {
-          success: false,
-          message: "Server configuration error.",
-        },
+        { success: false, message: "JWT secret is missing" },
         { status: 500 }
       );
     }
 
-    // 2. Verify the JWT
-    let userId: string;
+    const verified = jwt.verify(token, JWT_SECRET) as JwtPayload;
 
-    try {
-      const verified = jwt.verify(token, secret);
-      if ( typeof verified === "string" || typeof verified.userId !== "string") {
-        throw new Error("Invalid token payload");
-      }
-      userId = verified.userId;
-    } 
-    catch {
+    if (!verified.userId || typeof verified.userId !== "string") {
       return NextResponse.json(
-        {
-          success: false,
-          message: "Invalid or expired session.",
-        },
+        { success: false, message: "Invalid token" },
         { status: 401 }
       );
     }
 
-    // 3. Get and validate task ID
-    const { id } = await params;
+    const { id } = await context.params;
 
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return NextResponse.json(
-        {
-          success: false,
-          message: "Invalid Habit ID.",
-        },
+        { success: false, message: "Invalid habit ID" },
         { status: 400 }
       );
     }
 
-    // 4. Connect to MongoDB
     await ConnectionTODB();
 
-    // 5. Delete only this user's task
     const deletedHabit = await HabitModel.findOneAndDelete({
       _id: id,
-      userId,
+      userId: verified.userId,
     });
 
-    // 6. Handle missing task
     if (!deletedHabit) {
       return NextResponse.json(
-        {
-          success: false,
-          message: "Habit not found.",
-        },
+        { success: false, message: "Habit not found" },
         { status: 404 }
       );
     }
 
-    // 7. Return success
-    return NextResponse.json(
-      {
-        success: true,
-        message: "habit deleted successfully!",
-        task: deletedHabit,
-      },
-      { status: 200 }
-    );
+    return NextResponse.json({
+      success: true,
+      message: "Habit deleted successfully!",
+      task: deletedHabit,
+    });
   } catch (error) {
     console.error("Delete habit error:", error);
 
     return NextResponse.json(
-      {
-        success: false,
-        message: "Failed to delete habit.",
-      },
+      { success: false, message: "Failed to delete habit" },
       { status: 500 }
     );
   }
