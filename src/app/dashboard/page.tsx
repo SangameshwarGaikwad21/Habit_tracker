@@ -77,15 +77,34 @@ export default function OverviewPage() {
   } = useAppSelector((state) => state.task);
 
   // CALENDAR STATE
-  const today = useMemo(() => new Date(), []);
+// CALENDAR STATE
+const [today, setToday] = useState<Date>(
+  new Date(2000, 0, 1)
+);
 
-  const [currentMonth, setCurrentMonth] = useState(
-    new Date(today.getFullYear(), today.getMonth(), 1)
+const [currentMonth, setCurrentMonth] = useState<Date>(
+  new Date(2000, 0, 1)
+);
+
+const [selectedDate, setSelectedDate] = useState<string>(
+  getDateKey(new Date(2000, 0, 1))
+);
+
+useEffect(() => {
+  const currentDate = new Date();
+
+  setToday(currentDate);
+
+  setCurrentMonth(
+    new Date(
+      currentDate.getFullYear(),
+      currentDate.getMonth(),
+      1
+    )
   );
 
-  const [selectedDate, setSelectedDate] = useState(
-    getDateKey(today)
-  );
+  setSelectedDate(getDateKey(currentDate));
+}, []);
 
   // FETCH DATA
   useEffect(() => {

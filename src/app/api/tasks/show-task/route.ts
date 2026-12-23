@@ -1,18 +1,16 @@
+
+import { NextRequest, NextResponse } from "next/server";
+
 import TaskModel from "@/models/task.models";
 import { ConnectionTODB } from "@/config/Db";
-import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
-import jwt from "jsonwebtoken";
+import { getCurrentUser } from "@/lib/get-current-user";
 
-interface RouteContext {
-  params: Promise<{ id: string }>;
-}
-
-export async function GET(request: Request) {
+export async function GET(request: NextRequest) {
   try {
-    const token = (await cookies()).get("token")?.value;
+    const token = request.cookies.get("token")?.value;
+    const user = await getCurrentUser(token);
 
-    if (!token) {
+    if (!user) {
       return NextResponse.json(
         {
           success: false,
@@ -22,53 +20,11 @@ export async function GET(request: Request) {
       );
     }
 
-    const secret = process.env.JWT_SECRET;
-
-    if (!secret) {
-      console.error("JWT_SECRET is missing");
-
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Server configuration error.",
-        },
-        { status: 500 }
-      );
-    }
-
-    let userId: string;
-
-    try {
-      const verified = jwt.verify(token, secret);
-
-      if ( typeof verified === "string" || typeof verified.userId !== "string") {
-        throw new Error("Invalid token payload");
-      }
-      userId = verified.userId;
-    } 
-    catch {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Invalid or expired session. Please log in again.",
-        },
-        { status: 401 }
-      );
-    }
-
     await ConnectionTODB();
 
-    const showTask = await TaskModel.find({userId});
-
-    if (!showTask) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Task is not added found.",
-        },
-        { status: 404 }
-      );
-    }
+    const showTask = await TaskModel.find({
+      userId: user._id,
+    });
 
     return NextResponse.json(
       {
@@ -79,12 +35,12 @@ export async function GET(request: Request) {
       { status: 200 }
     );
   } catch (error) {
-    console.error("Update task error:", error);
+    console.error("Fetch task error:", error);
 
     return NextResponse.json(
       {
         success: false,
-        message: "Failed to update task.",
+        message: "Failed to fetch tasks.",
       },
       { status: 500 }
     );

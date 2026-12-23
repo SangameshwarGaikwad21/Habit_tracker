@@ -1,17 +1,16 @@
 
+import { NextRequest, NextResponse } from "next/server";
+
 import { ConnectionTODB } from "@/config/Db";
-import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
-import jwt from "jsonwebtoken";
-import mongoose from "mongoose";
+import { getCurrentUser } from "@/lib/get-current-user";
 import RoutineModel from "@/models/routine.models";
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
-    // 1. Get token from cookie
-    const token = (await cookies()).get("token")?.value;
+    const token = request.cookies.get("token")?.value;
+    const user = await getCurrentUser(token);
 
-    if (!token) {
+    if (!user) {
       return NextResponse.json(
         {
           success: false,
@@ -21,51 +20,11 @@ export async function GET() {
       );
     }
 
-    // 2. Check JWT secret
-    const secret = process.env.JWT_SECRET;
-
-    if (!secret) {
-      console.error("JWT_SECRET is missing");
-
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Server configuration error.",
-        },
-        { status: 500 }
-      );
-    }
-
-    // 3. Verify token and extract userId
-    let userId: string;
-
-    try {
-      const verified = jwt.verify(token, secret);
-
-      if (
-        typeof verified === "string" ||
-        typeof verified.userId !== "string" ||
-        !mongoose.isValidObjectId(verified.userId)
-      ) {
-        throw new Error("Invalid token payload");
-      }
-
-      userId = verified.userId;
-    } catch {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Invalid or expired session. Please log in again.",
-        },
-        { status: 401 }
-      );
-    }
-
-    // 4. Connect to MongoDB
     await ConnectionTODB();
 
-    // 5. Find this user's timetable
-    const showRoutine = await RoutineModel.findOne({ userId }).lean();
+    const showRoutine = await RoutineModel.findOne({
+      userId: user._id,
+    }).lean();
 
     if (!showRoutine) {
       return NextResponse.json(
@@ -77,7 +36,6 @@ export async function GET() {
       );
     }
 
-    // 6. Return the routine
     return NextResponse.json(
       {
         success: true,

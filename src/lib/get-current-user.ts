@@ -1,4 +1,4 @@
-import { cookies } from "next/headers";
+
 import jwt from "jsonwebtoken";
 
 import User from "@/models/user.models";
@@ -8,29 +8,24 @@ interface TokenPayload {
   userId: string;
 }
 
-export async function getCurrentUser() {
+export async function getCurrentUser(token?: string) {
   try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get("token")?.value;
+    if (!token) return null;
 
-    if (!token) {
-      return null;
+    const secret = process.env.JWT_SECRET;
+
+    if (!secret) {
+      throw new Error("JWT_SECRET is missing");
     }
 
-    const decoded = jwt.verify(
-      token,
-      process.env.JWT_SECRET!
-    ) as TokenPayload;
+    const decoded = jwt.verify(token, secret) as TokenPayload;
 
-    if (!decoded.userId) {
-      return null;
-    }
+    if (!decoded.userId) return null;
 
     await ConnectionTODB();
 
-    const user = await User.findById(decoded.userId)
-    .select(
-        "-password -loginOtpHash -loginOtpExpiry -verificationToken -verificationTokenExpiry -forgotPasswordToken -forgotPasswordExpiry"
+    const user = await User.findById(decoded.userId).select(
+      "-password -loginOtpHash -loginOtpExpiry -verificationToken -verificationTokenExpiry -forgotPasswordToken -forgotPasswordExpiry"
     );
 
     return user;

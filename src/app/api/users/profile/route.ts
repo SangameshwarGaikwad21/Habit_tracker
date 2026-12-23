@@ -1,9 +1,11 @@
-import { NextResponse } from "next/server";
+
+import { NextRequest, NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/get-current-user";
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
-    const user = await getCurrentUser();
+    const token = request.cookies.get("token")?.value;
+    const user = await getCurrentUser(token);
 
     if (!user) {
       return NextResponse.json(

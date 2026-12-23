@@ -1,11 +1,42 @@
+
+import { connection } from "next/server";
+import { cookies } from "next/headers";
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
+
 import { getCurrentUser } from "@/lib/get-current-user";
 import HabitModel from "@/models/habit.models";
 import TaskModel from "@/models/task.models";
 
-export default async function AnalyticsPage() {
-  const user = await getCurrentUser();
-  if (!user) redirect("/login");
+export default function AnalyticsPage() {
+  return (
+    <Suspense fallback={<AnalyticsLoading />}>
+      <AnalyticsContent />
+    </Suspense>
+  );
+}
+
+function AnalyticsLoading() {
+  return (
+    <main className="min-h-screen bg-[var(--page-bg)] p-5 text-[var(--text-primary)]">
+      Loading analytics...
+    </main>
+  );
+}
+
+async function AnalyticsContent() {
+  // Make this component request-dependent before reading cookies.
+  await connection();
+
+  const cookieStore = await cookies();
+  const token = cookieStore.get("token")?.value;
+
+  // Pass the authentication token to the helper.
+  const user = await getCurrentUser(token);
+
+  if (!user) {
+    redirect("/login");
+  }
 
   const [habits, tasks] = await Promise.all([
     HabitModel.find({ userId: user._id }).select("status").lean(),
@@ -18,6 +49,7 @@ export default async function AnalyticsPage() {
   ];
 
   const totalItems = habits.length + tasks.length;
+
   const totalCompleted = [...habits, ...tasks].filter(
     (item) => item.status === "completed"
   ).length;
@@ -34,7 +66,7 @@ export default async function AnalyticsPage() {
   return (
     <main className="min-h-screen w-full min-w-0 overflow-x-hidden bg-[var(--page-bg)] px-3 py-5 text-[var(--text-primary)] transition-colors duration-300 sm:px-5 sm:py-6 lg:px-8 lg:py-8">
       <div className="mx-auto w-full max-w-7xl space-y-5 sm:space-y-7 lg:space-y-8">
-        {/* Header */}
+
         <header className="space-y-2">
           <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent)] sm:text-sm">
             Personal Growth
@@ -47,7 +79,6 @@ export default async function AnalyticsPage() {
           </p>
         </header>
 
-        {/* Overall Completion */}
         <section className={`${cardClass} p-4 sm:p-6 lg:p-8`}>
           <div className="flex flex-col gap-5 min-[480px]:flex-row min-[480px]:items-center min-[480px]:justify-between sm:gap-7">
             <div className="min-w-0 space-y-2 sm:space-y-3">
@@ -62,7 +93,6 @@ export default async function AnalyticsPage() {
               </p>
             </div>
 
-            {/* Circular Progress */}
             <div
               className="flex h-24 w-24 shrink-0 items-center justify-center self-center rounded-full sm:h-28 sm:w-28"
               style={{
@@ -79,7 +109,6 @@ export default async function AnalyticsPage() {
             </div>
           </div>
 
-          {/* Progress Bar */}
           <div className={`mt-6 h-2.5 w-full overflow-hidden rounded-full sm:mt-8 ${softBackground}`}>
             <div
               className="h-full rounded-full bg-[var(--accent)] transition-all duration-500"
@@ -88,7 +117,6 @@ export default async function AnalyticsPage() {
           </div>
         </section>
 
-        {/* Statistics Cards */}
         <section className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:gap-4 lg:grid-cols-3">
           <div className={`${cardClass} p-4 sm:p-6 hover:border-[var(--accent)]`}>
             <div className="flex items-center justify-between gap-3">
@@ -97,7 +125,9 @@ export default async function AnalyticsPage() {
                 ↗
               </div>
             </div>
-            <h3 className="mt-4 text-3xl font-bold sm:mt-5 sm:text-4xl">{habits.length}</h3>
+            <h3 className="mt-4 text-3xl font-bold sm:mt-5 sm:text-4xl">
+              {habits.length}
+            </h3>
           </div>
 
           <div className={`${cardClass} p-4 sm:p-6 hover:border-[var(--accent)]`}>
@@ -107,7 +137,9 @@ export default async function AnalyticsPage() {
                 ✓
               </div>
             </div>
-            <h3 className="mt-4 text-3xl font-bold sm:mt-5 sm:text-4xl">{tasks.length}</h3>
+            <h3 className="mt-4 text-3xl font-bold sm:mt-5 sm:text-4xl">
+              {tasks.length}
+            </h3>
           </div>
 
           <div className={`${cardClass} p-4 sm:p-6 hover:border-[var(--accent)] min-[420px]:col-span-2 lg:col-span-1`}>
@@ -123,10 +155,11 @@ export default async function AnalyticsPage() {
           </div>
         </section>
 
-        {/* Performance Breakdown */}
         <section className="space-y-4 sm:space-y-5">
           <div>
-            <h2 className="text-xl font-bold sm:text-2xl">Performance Breakdown</h2>
+            <h2 className="text-xl font-bold sm:text-2xl">
+              Performance Breakdown
+            </h2>
             <p className={`mt-2 text-sm ${mutedText}`}>
               Check your habit and task completion separately.
             </p>
@@ -137,6 +170,7 @@ export default async function AnalyticsPage() {
               const done = items.filter(
                 (item) => item.status === "completed"
               ).length;
+
               const percent = items.length
                 ? Math.round((done / items.length) * 100)
                 : 0;
@@ -146,32 +180,37 @@ export default async function AnalyticsPage() {
                   key={name}
                   className={`${cardClass} min-w-0 space-y-5 p-4 hover:border-[var(--accent)] sm:space-y-6 sm:p-6`}
                 >
-                  {/* Card Header */}
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-3 sm:gap-4">
                       <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${softBackground} text-xl font-bold text-[var(--accent)] sm:h-14 sm:w-14 sm:text-2xl`}>
                         {icon}
                       </div>
+
                       <div className="min-w-0">
-                        <h3 className="text-base font-semibold sm:text-lg">{name}</h3>
+                        <h3 className="text-base font-semibold sm:text-lg">
+                          {name}
+                        </h3>
                         <p className={`text-xs sm:text-sm ${mutedText}`}>
                           {items.length} total
                         </p>
                       </div>
                     </div>
+
                     <span className="text-2xl font-bold text-[var(--accent)] sm:text-3xl">
                       {percent}%
                     </span>
                   </div>
 
-                  {/* Progress */}
                   <div className="space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-                      <span className={mutedText}>Completion Progress</span>
+                      <span className={mutedText}>
+                        Completion Progress
+                      </span>
                       <span className="font-semibold text-[var(--text-primary)]">
                         {done}/{items.length}
                       </span>
                     </div>
+
                     <div className={`h-2.5 w-full overflow-hidden rounded-full ${softBackground}`}>
                       <div
                         className="h-full rounded-full bg-[var(--accent)] transition-all duration-500"
@@ -180,7 +219,6 @@ export default async function AnalyticsPage() {
                     </div>
                   </div>
 
-                  {/* Footer */}
                   <div className="border-t border-[var(--border-color)] pt-4 sm:pt-5">
                     {items.length ? (
                       <p className={`text-sm ${mutedText}`}>
