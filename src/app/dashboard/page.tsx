@@ -299,12 +299,12 @@ export default function OverviewPage() {
   // --------------------------------------
 
   return (
-    <main className="h-full min-h-0 overflow-y-auto bg-[var(--page-bg)] p-4 text-[var(--text-primary)] transition-colors duration-300 md:p-6 lg:p-8">
+    <main className="min-h-full w-full min-w-0 overflow-x-hidden bg-[var(--page-bg)] text-[var(--text-primary)] transition-colors duration-300">
 
-      <div className="mx-auto max-w-7xl space-y-6">
+      <div className="mx-auto w-full max-w-7xl space-y-4 sm:space-y-6">
 
         {/* HEADER */}
-        <header className="flex flex-wrap items-center justify-between gap-4">
+        <header className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
 
           <div>
             <div className="mb-2 flex items-center gap-2 text-sm text-[var(--accent)]">
@@ -312,7 +312,7 @@ export default function OverviewPage() {
               {formatDate(today)}
             </div>
 
-            <h1 className="text-2xl font-bold md:text-3xl">
+            <h1 className="break-words text-2xl font-bold sm:text-3xl">
               Good day, {firstName}! 👋
             </h1>
 
@@ -321,7 +321,7 @@ export default function OverviewPage() {
             </p>
           </div>
 
-          <div className={`flex items-center gap-2 rounded-xl border ${borderClass} ${softBackground} px-4 py-3`}>
+          <div className={`flex w-full max-w-full items-center gap-2 rounded-xl border ${borderClass} ${softBackground} px-3 py-2.5 text-xs sm:w-auto sm:px-4 sm:py-3 sm:text-sm`}>
             <Sparkles size={18} className="text-[var(--accent)]" />
             <span className={`text-sm ${mutedText}`}>
               Your productivity space
@@ -346,7 +346,7 @@ export default function OverviewPage() {
         )}
 
         {/* STATISTICS */}
-        <section className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+        <section className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 xl:grid-cols-4">
 
           <StatCard
             title="Total Habits"
@@ -387,17 +387,17 @@ export default function OverviewPage() {
         </section>
 
         {/* ALL HABITS */}
-        <section className={`${cardClass} p-5`}>
+        <section className={`${cardClass} min-w-0 p-4 sm:p-5`}>
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-lg font-bold">All Habits</h2>
               <p className={`mt-1 text-xs ${mutedText}`}>View every habit in your workspace and its current status.</p>
             </div>
-            <Link href="/dashboard/habits" className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2.5 text-xs font-semibold text-[var(--accent-contrast)] transition hover:opacity-85">
+            <Link href="/dashboard/habits" className="inline-flex w-fit shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-3 py-2.5 text-xs font-semibold text-[var(--accent-contrast)] transition hover:opacity-85 sm:px-4">
               Manage habits <ArrowUpRight size={15} />
             </Link>
           </div>
-          <div className="mb-5 grid grid-cols-3 gap-2">
+          <div className="mb-5 grid grid-cols-3 gap-2 sm:gap-3">
             <div className={`rounded-xl ${softBackground} p-3`}>
               <p className={`text-[11px] ${mutedText}`}>Total</p><p className="mt-1 text-xl font-bold">{totalHabits}</p>
             </div>
@@ -445,7 +445,7 @@ export default function OverviewPage() {
         </section>
 
         {/* ALL TASKS */}
-        <section className={`${cardClass} p-5`}>
+        <section className={`${cardClass} min-w-0 p-4 sm:p-5`}>
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-lg font-bold">All Tasks</h2>
@@ -456,14 +456,14 @@ export default function OverviewPage() {
 
             <Link
               href="/dashboard/tasks"
-              className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2.5 text-xs font-semibold text-[var(--accent-contrast)] transition hover:opacity-85"
+              className="inline-flex w-fit shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-3 py-2.5 text-xs font-semibold text-[var(--accent-contrast)] transition hover:opacity-85 sm:px-4"
             >
               Manage tasks
               <ArrowUpRight size={15} />
             </Link>
           </div>
 
-          <div className="mb-5 grid grid-cols-3 gap-2">
+          <div className="mb-5 grid grid-cols-3 gap-2 sm:gap-3">
             <div className={`rounded-xl ${softBackground} p-3`}>
               <p className={`text-[11px] ${mutedText}`}>Total</p>
               <p className="mt-1 text-xl font-bold">{totalTasks}</p>
@@ -571,7 +571,7 @@ export default function OverviewPage() {
         </section>
 
         {/* TASK PROGRESS */}
-        <section className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <section className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-3">
 
           {/* TASK COMPLETION PROGRESS */}
           <div className={`${cardClass} p-5 lg:col-span-2`}>
@@ -585,9 +585,9 @@ export default function OverviewPage() {
               <TrendingUp className="text-[var(--accent)]" size={21} />
             </div>
 
-            <div className="mt-7 flex items-end justify-between gap-3">
+            <div className="mt-6 flex flex-wrap items-end justify-between gap-3 sm:mt-7">
               <div>
-                <h3 className="text-4xl font-bold">{taskProgress}%</h3>
+                <h3 className="text-3xl font-bold sm:text-4xl">{taskProgress}%</h3>
                 <p className={`mt-2 text-xs ${mutedText}`}>Completion ratio</p>
               </div>
               <span className="text-sm font-medium text-[var(--accent)]">
@@ -623,7 +623,7 @@ export default function OverviewPage() {
           </div>
 
           {/* TASK SUMMARY */}
-          <div className={`${cardClass} p-5`}>
+          <div className={`${cardClass} min-w-0 p-4 sm:p-5`}>
             <h2 className="text-lg font-bold">Task summary</h2>
             <p className={`mt-1 text-xs ${mutedText}`}>Your current task status.</p>
 
@@ -663,7 +663,7 @@ export default function OverviewPage() {
         </section>
 
         {/* DAILY PROGRESS */}
-        <section className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <section className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-3">
 
           {/* HABIT PROGRESS */}
           <div className={`${cardClass} p-5 lg:col-span-2`}>
@@ -682,10 +682,10 @@ export default function OverviewPage() {
               <TrendingUp className="text-[var(--accent)]" size={21} />
             </div>
 
-            <div className="mt-7 flex items-end justify-between gap-3">
+            <div className="mt-6 flex flex-wrap items-end justify-between gap-3 sm:mt-7">
 
               <div>
-                <h3 className="text-4xl font-bold">
+                <h3 className="text-3xl font-bold sm:text-4xl">
                   {habitProgress}%
                 </h3>
 
@@ -729,7 +729,7 @@ export default function OverviewPage() {
           </div>
 
           {/* HABIT SUMMARY */}
-          <div className={`${cardClass} p-5`}>
+          <div className={`${cardClass} min-w-0 p-4 sm:p-5`}>
 
             <h2 className="text-lg font-bold">
               Habit summary
@@ -802,10 +802,10 @@ export default function OverviewPage() {
         </section>
 
         {/* CALENDAR AND WEEKLY DATA */}
-        <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <section className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-2">
 
           {/* CALENDAR */}
-          <div className={`${cardClass} p-5`}>
+          <div className={`${cardClass} min-w-0 p-4 sm:p-5`}>
 
             <div className="flex items-center justify-between">
               <div>
@@ -867,7 +867,7 @@ export default function OverviewPage() {
 
             </div>
 
-            <div className="mt-5 grid grid-cols-7 gap-1">
+            <div className="mt-5 grid grid-cols-7 gap-1 sm:gap-1.5">
 
               {weekdays.map((day) => (
                 <div
@@ -915,7 +915,7 @@ export default function OverviewPage() {
                     aria-pressed={isSelected(day)}
                     className={`
                       relative flex aspect-square flex-col items-center justify-center
-                      rounded-xl text-xs font-medium transition
+                      rounded-lg text-[11px] font-medium transition sm:rounded-xl sm:text-xs
                       ${
                         isSelected(day)
                           ? "bg-[var(--accent)] text-[var(--accent-contrast)]"
@@ -1010,7 +1010,7 @@ export default function OverviewPage() {
           </div>
 
           {/* WEEKLY ACTIVITY */}
-          <div className={`${cardClass} p-5`}>
+          <div className={`${cardClass} min-w-0 p-4 sm:p-5`}>
 
             <div className="flex items-center justify-between">
               <div>
@@ -1026,19 +1026,19 @@ export default function OverviewPage() {
               <TrendingUp className="text-emerald-500" size={21} />
             </div>
 
-            <div className="mt-7 flex h-48 items-end justify-between gap-3">
+            <div className="mt-7 flex h-44 items-end justify-between gap-1.5 sm:h-48 sm:gap-3">
 
               {weeklyData.map((item) => (
                 <div
                   key={item.day}
-                  className="flex h-full flex-1 flex-col items-center justify-end gap-3"
+                  className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-2 sm:gap-3"
                 >
 
                   <span className={`text-[10px] ${mutedText}`}>
                     {item.percentage}%
                   </span>
 
-                  <div className={`flex h-32 w-full items-end overflow-hidden rounded-lg ${softBackground}`}>
+                  <div className={`flex h-28 w-full items-end overflow-hidden rounded-lg sm:h-32 ${softBackground}`}>
                     <div
                       className="w-full rounded-lg bg-gradient-to-t from-sky-600 to-emerald-400 transition-all"
                       style={{
@@ -1122,11 +1122,11 @@ export default function OverviewPage() {
         </section>
 
         {/* FOOTER */}
-        <div className={`${cardClass} bg-gradient-to-r from-emerald-500/10 to-[var(--card-bg)] p-5`}>
+        <div className={`${cardClass} bg-gradient-to-r from-emerald-500/10 to-[var(--card-bg)] p-4 sm:p-5`}>
 
-          <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
 
-            <div className="flex items-center gap-3">
+            <div className="flex min-w-0 items-start gap-3 sm:items-center">
               <Sparkles size={22} className="text-emerald-500" />
 
               <div>
@@ -1181,7 +1181,7 @@ function StatCard({
 
       <div className="flex items-center justify-between gap-2">
 
-        <p className="text-xs font-medium text-[var(--text-secondary)]">
+        <p className="min-w-0 break-words text-xs font-medium text-[var(--text-secondary)]">
           {title}
         </p>
 

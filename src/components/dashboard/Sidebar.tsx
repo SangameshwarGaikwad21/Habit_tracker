@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -21,47 +21,25 @@ import {
   Leaf,
   Target,
   Loader2,
+  Menu,
+  X,
 } from "lucide-react";
 
 const navigation = [
   {
     title: "WORKSPACE",
     items: [
-      {
-        name: "Overview",
-        href: "/dashboard",
-        icon: LayoutDashboard,
-      },
-      {
-        name: "My Habits",
-        href: "/dashboard/habits",
-        icon: CheckCircle2,
-      },
-      {
-        name: "My Routine",
-        href: "/dashboard/routine",
-        icon: CalendarDays,
-      },
-      {
-        name: "My Tasks",
-        href: "/dashboard/tasks",
-        icon: ListTodo,
-      },
+      { name: "Overview", href: "/dashboard", icon: LayoutDashboard },
+      { name: "My Habits", href: "/dashboard/habits", icon: CheckCircle2 },
+      { name: "My Routine", href: "/dashboard/routine", icon: CalendarDays },
+      { name: "My Tasks", href: "/dashboard/tasks", icon: ListTodo },
     ],
   },
   {
     title: "YOUR GROWTH",
     items: [
-      {
-        name: "Challenges",
-        href: "/dashboard/challenges",
-        icon: Trophy,
-      },
-      {
-        name: "Analytics",
-        href: "/dashboard/analytics",
-        icon: ChartNoAxesCombined,
-      },
+      { name: "Challenges", href: "/dashboard/challenges", icon: Trophy },
+      { name: "Analytics", href: "/dashboard/analytics", icon: ChartNoAxesCombined },
     ],
   },
 ];
@@ -70,45 +48,62 @@ export function Sidebar() {
   const pathname = usePathname();
   const dispatch = useAppDispatch();
 
-  // AUTH STATE
+  const [isOpen, setIsOpen] = useState(false);
+
   const { user, isLoading } = useAppSelector(
     (state) => state.auth
   );
 
-  // FETCH USER PROFILE
   useEffect(() => {
     if (!user && !isLoading) {
       dispatch(UserProfile());
     }
   }, [dispatch, user, isLoading]);
 
-  // ACTIVE NAVIGATION
+  // Close drawer after navigation
+  useEffect(() => {
+    setIsOpen(false);
+  }, [pathname]);
+
+  // Close drawer with Escape and prevent background scrolling
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener("keydown", handleEscape);
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.removeEventListener("keydown", handleEscape);
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
+
   const isActive = (href: string) => {
     return href === "/dashboard"
       ? pathname === href
-      : pathname === href ||
-          pathname.startsWith(`${href}/`);
+      : pathname === href || pathname.startsWith(`${href}/`);
   };
 
-  // USER INITIAL
-  const userInitial = user?.username?.charAt(0)?.toUpperCase() || "U";
+  const userInitial =
+    user?.username?.charAt(0)?.toUpperCase() || "U";
 
-  return (
-    <aside
-      className="sticky top-0 flex h-screen w-[260px] shrink-0 flex-col overflow-hidden border-r p-5"
-      style={{
-        backgroundColor: "var(--section-bg)",
-        borderColor: "var(--border-color)",
-        color: "var(--text-primary)",
-      }}
-    >
+  // Shared sidebar content
+  const sidebarContent = (
+    <>
       {/* BRAND */}
       <Link
         href="/dashboard"
+        onClick={() => setIsOpen(false)}
         className="mb-10 flex shrink-0 items-center gap-3 px-1"
       >
         <div
-          className="flex h-11 w-11 items-center justify-center rounded-2xl shadow-sm"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl shadow-sm"
           style={{
             backgroundColor: "var(--accent)",
             color: "var(--accent-contrast)",
@@ -132,7 +127,7 @@ export function Sidebar() {
       </Link>
 
       {/* NAVIGATION */}
-      <nav className="flex-1 space-y-8 overflow-y-auto">
+      <nav className="min-h-0 flex-1 space-y-8 overflow-y-auto overscroll-contain">
         {navigation.map((group) => (
           <div key={group.title}>
             <p
@@ -151,9 +146,8 @@ export function Sidebar() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      aria-current={
-                        active ? "page" : undefined
-                      }
+                      onClick={() => setIsOpen(false)}
+                      aria-current={active ? "page" : undefined}
                       className={`
                         group flex items-center justify-between
                         rounded-xl px-3 py-3 text-[13px]
@@ -168,7 +162,6 @@ export function Sidebar() {
                         backgroundColor: active
                           ? "var(--accent)"
                           : "transparent",
-
                         color: active
                           ? "var(--accent-contrast)"
                           : "var(--text-secondary)",
@@ -180,15 +173,11 @@ export function Sidebar() {
                           strokeWidth={active ? 2.4 : 1.8}
                           className="transition-transform duration-200 group-hover:scale-110"
                         />
-
                         {item.name}
                       </span>
 
                       {active && (
-                        <ChevronRight
-                          size={16}
-                          strokeWidth={2.5}
-                        />
+                        <ChevronRight size={16} strokeWidth={2.5} />
                       )}
                     </Link>
                   </li>
@@ -240,17 +229,15 @@ export function Sidebar() {
       {/* SETTINGS */}
       <Link
         href="/dashboard/settings"
+        onClick={() => setIsOpen(false)}
         aria-current={
-          isActive("/dashboard/settings")
-            ? "page"
-            : undefined
+          isActive("/dashboard/settings") ? "page" : undefined
         }
         className="mb-4 flex shrink-0 items-center gap-3 rounded-xl px-3 py-3 text-[13px] font-semibold transition-colors hover:bg-black/[0.04] dark:hover:bg-white/[0.05]"
         style={{
           backgroundColor: isActive("/dashboard/settings")
             ? "var(--accent)"
             : "transparent",
-
           color: isActive("/dashboard/settings")
             ? "var(--accent-contrast)"
             : "var(--text-secondary)",
@@ -260,14 +247,11 @@ export function Sidebar() {
         Settings
       </Link>
 
-      {/* AUTHENTICATED USER PROFILE */}
+      {/* USER PROFILE */}
       <div
         className="flex shrink-0 items-center gap-3 border-t px-1 pt-5"
-        style={{
-          borderColor: "var(--border-color)",
-        }}
+        style={{ borderColor: "var(--border-color)" }}
       >
-        {/* USER AVATAR */}
         <div
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold"
           style={{
@@ -282,7 +266,6 @@ export function Sidebar() {
           )}
         </div>
 
-        {/* USER DETAILS */}
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-bold">
             {user?.username || "Loading profile..."}
@@ -290,14 +273,104 @@ export function Sidebar() {
 
           <p
             className="truncate text-xs"
-            style={{
-              color: "var(--text-secondary)",
-            }}
+            style={{ color: "var(--text-secondary)" }}
           >
             {user?.email || "Personal account"}
           </p>
         </div>
       </div>
-    </aside>
+    </>
+  );
+
+  return (
+    <>
+      {/* MOBILE TOP BAR */}
+      <header
+        className="sticky top-0 z-40 flex h-16 w-full items-center justify-between border-b px-4 lg:hidden"
+        style={{
+          backgroundColor: "var(--section-bg)",
+          borderColor: "var(--border-color)",
+          color: "var(--text-primary)",
+        }}
+      >
+        <Link
+          href="/dashboard"
+          className="flex items-center gap-2.5"
+        >
+          <div
+            className="flex h-9 w-9 items-center justify-center rounded-xl"
+            style={{
+              backgroundColor: "var(--accent)",
+              color: "var(--accent-contrast)",
+            }}
+          >
+            <Leaf size={20} />
+          </div>
+
+          <span className="text-lg font-bold">
+            HabitFlow
+          </span>
+        </Link>
+
+        <button
+          type="button"
+          onClick={() => setIsOpen(!isOpen)}
+          aria-label={isOpen ? "Close navigation" : "Open navigation"}
+          aria-expanded={isOpen}
+          className="flex h-10 w-10 items-center justify-center rounded-xl transition-colors hover:bg-black/5 dark:hover:bg-white/10"
+          style={{ color: "var(--text-primary)" }}
+        >
+          {isOpen ? <X size={23} /> : <Menu size={23} />}
+        </button>
+      </header>
+
+      {/* MOBILE OVERLAY */}
+      {isOpen && (
+        <button
+          type="button"
+          aria-label="Close navigation menu"
+          onClick={() => setIsOpen(false)}
+          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-[2px] lg:hidden"
+        />
+      )}
+
+      {/* SIDEBAR / MOBILE DRAWER */}
+      <aside
+        id="dashboard-sidebar"
+        aria-label="Main navigation"
+        className={`
+          fixed inset-y-0 left-0 z-50
+          flex h-dvh w-[280px] max-w-[85vw] shrink-0
+          flex-col overflow-hidden border-r p-5
+          transition-transform duration-300 ease-in-out
+          lg:sticky lg:top-0 lg:z-auto lg:h-screen
+          lg:w-[260px] lg:max-w-none lg:translate-x-0
+          ${
+            isOpen
+              ? "translate-x-0"
+              : "-translate-x-full"
+          }
+        `}
+        style={{
+          backgroundColor: "var(--section-bg)",
+          borderColor: "var(--border-color)",
+          color: "var(--text-primary)",
+        }}
+      >
+        {/* MOBILE CLOSE BUTTON */}
+        <div className="mb-5 flex justify-end lg:hidden">
+          <button
+            type="button"
+            onClick={() => setIsOpen(false)}
+            aria-label="Close sidebar"
+            className="rounded-lg p-2 hover:bg-black/5 dark:hover:bg-white/10"
+          >
+            <X size={20} />
+          </button>
+        </div>
+
+        {sidebarContent}
+      </aside>
+    </>
   );
 }
