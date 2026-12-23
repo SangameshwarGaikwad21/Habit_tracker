@@ -32,27 +32,29 @@ export default async function AnalyticsPage() {
   const softBackground = "bg-[var(--input-bg)]";
 
   return (
-    <main className="min-h-screen w-full bg-[var(--page-bg)] px-4 py-8 text-[var(--text-primary)] transition-colors duration-300 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl space-y-8">
+    <main className="min-h-screen w-full min-w-0 overflow-x-hidden bg-[var(--page-bg)] px-3 py-5 text-[var(--text-primary)] transition-colors duration-300 sm:px-5 sm:py-6 lg:px-8 lg:py-8">
+      <div className="mx-auto w-full max-w-7xl space-y-5 sm:space-y-7 lg:space-y-8">
         {/* Header */}
         <header className="space-y-2">
-          <p className="text-sm font-semibold uppercase tracking-wide text-[var(--accent)]">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent)] sm:text-sm">
             Personal Growth
           </p>
-          <h1 className="text-3xl font-bold tracking-tight">Analytics</h1>
-          <p className={`text-base ${mutedText}`}>
+          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+            Analytics
+          </h1>
+          <p className={`max-w-2xl text-sm leading-relaxed sm:text-base ${mutedText}`}>
             Track your progress and see how consistently you are building better habits.
           </p>
         </header>
 
         {/* Overall Completion */}
-        <section className={`${cardClass} p-6 sm:p-8`}>
-          <div className="flex flex-col justify-between gap-7 sm:flex-row sm:items-center">
-            <div className="space-y-3">
+        <section className={`${cardClass} p-4 sm:p-6 lg:p-8`}>
+          <div className="flex flex-col gap-5 min-[480px]:flex-row min-[480px]:items-center min-[480px]:justify-between sm:gap-7">
+            <div className="min-w-0 space-y-2 sm:space-y-3">
               <p className={`text-sm font-medium ${mutedText}`}>
                 Overall Completion
               </p>
-              <h2 className="text-5xl font-bold tracking-tight">
+              <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">
                 {overallPercent}%
               </h2>
               <p className={`text-sm ${mutedText}`}>
@@ -62,15 +64,15 @@ export default async function AnalyticsPage() {
 
             {/* Circular Progress */}
             <div
-              className="flex h-28 w-28 shrink-0 items-center justify-center self-center rounded-full"
+              className="flex h-24 w-24 shrink-0 items-center justify-center self-center rounded-full sm:h-28 sm:w-28"
               style={{
                 background: `conic-gradient(var(--accent) ${overallPercent * 3.6}deg, var(--input-bg) 0deg)`,
               }}
               role="img"
               aria-label={`${overallPercent}% overall completion`}
             >
-              <div className="flex h-[88px] w-[88px] items-center justify-center rounded-full bg-[var(--card-bg)]">
-                <span className="text-2xl font-bold text-[var(--accent)]">
+              <div className="flex h-[76px] w-[76px] items-center justify-center rounded-full bg-[var(--card-bg)] sm:h-[88px] sm:w-[88px]">
+                <span className="text-xl font-bold text-[var(--accent)] sm:text-2xl">
                   {overallPercent}%
                 </span>
               </div>
@@ -78,7 +80,7 @@ export default async function AnalyticsPage() {
           </div>
 
           {/* Progress Bar */}
-          <div className={`mt-8 h-2.5 w-full overflow-hidden rounded-full ${softBackground}`}>
+          <div className={`mt-6 h-2.5 w-full overflow-hidden rounded-full sm:mt-8 ${softBackground}`}>
             <div
               className="h-full rounded-full bg-[var(--accent)] transition-all duration-500"
               style={{ width: `${overallPercent}%` }}
@@ -87,50 +89,50 @@ export default async function AnalyticsPage() {
         </section>
 
         {/* Statistics Cards */}
-        <section className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <div className={`${cardClass} p-6 hover:border-[var(--accent)]`}>
-            <div className="flex items-center justify-between">
+        <section className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+          <div className={`${cardClass} p-4 sm:p-6 hover:border-[var(--accent)]`}>
+            <div className="flex items-center justify-between gap-3">
               <p className={`text-sm ${mutedText}`}>Total Habits</p>
-              <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${softBackground} text-xl text-[var(--accent)]`}>
+              <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${softBackground} text-xl text-[var(--accent)] sm:h-10 sm:w-10`}>
                 ↗
               </div>
             </div>
-            <h3 className="mt-5 text-4xl font-bold">{habits.length}</h3>
+            <h3 className="mt-4 text-3xl font-bold sm:mt-5 sm:text-4xl">{habits.length}</h3>
           </div>
 
-          <div className={`${cardClass} p-6 hover:border-[var(--accent)]`}>
-            <div className="flex items-center justify-between">
+          <div className={`${cardClass} p-4 sm:p-6 hover:border-[var(--accent)]`}>
+            <div className="flex items-center justify-between gap-3">
               <p className={`text-sm ${mutedText}`}>Total Tasks</p>
-              <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${softBackground} text-xl text-[var(--accent)]`}>
+              <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${softBackground} text-xl text-[var(--accent)] sm:h-10 sm:w-10`}>
                 ✓
               </div>
             </div>
-            <h3 className="mt-5 text-4xl font-bold">{tasks.length}</h3>
+            <h3 className="mt-4 text-3xl font-bold sm:mt-5 sm:text-4xl">{tasks.length}</h3>
           </div>
 
-          <div className={`${cardClass} p-6 hover:border-[var(--accent)] sm:col-span-2 lg:col-span-1`}>
-            <div className="flex items-center justify-between">
+          <div className={`${cardClass} p-4 sm:p-6 hover:border-[var(--accent)] min-[420px]:col-span-2 lg:col-span-1`}>
+            <div className="flex items-center justify-between gap-3">
               <p className={`text-sm ${mutedText}`}>Completed Activities</p>
-              <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${softBackground} text-xl text-[var(--accent)]`}>
+              <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${softBackground} text-xl text-[var(--accent)] sm:h-10 sm:w-10`}>
                 ✓
               </div>
             </div>
-            <h3 className="mt-5 text-4xl font-bold text-[var(--accent)]">
+            <h3 className="mt-4 text-3xl font-bold text-[var(--accent)] sm:mt-5 sm:text-4xl">
               {totalCompleted}
             </h3>
           </div>
         </section>
 
         {/* Performance Breakdown */}
-        <section className="space-y-5">
+        <section className="space-y-4 sm:space-y-5">
           <div>
-            <h2 className="text-2xl font-bold">Performance Breakdown</h2>
+            <h2 className="text-xl font-bold sm:text-2xl">Performance Breakdown</h2>
             <p className={`mt-2 text-sm ${mutedText}`}>
               Check your habit and task completion separately.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:gap-5 lg:grid-cols-2">
             {groups.map(({ name, items, icon }) => {
               const done = items.filter(
                 (item) => item.status === "completed"
@@ -142,29 +144,29 @@ export default async function AnalyticsPage() {
               return (
                 <article
                   key={name}
-                  className={`${cardClass} space-y-6 p-6 hover:border-[var(--accent)]`}
+                  className={`${cardClass} min-w-0 space-y-5 p-4 hover:border-[var(--accent)] sm:space-y-6 sm:p-6`}
                 >
                   {/* Card Header */}
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-4">
-                      <div className={`flex h-14 w-14 items-center justify-center rounded-xl ${softBackground} text-2xl font-bold text-[var(--accent)]`}>
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+                      <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${softBackground} text-xl font-bold text-[var(--accent)] sm:h-14 sm:w-14 sm:text-2xl`}>
                         {icon}
                       </div>
-                      <div>
-                        <h3 className="text-lg font-semibold">{name}</h3>
-                        <p className={`text-sm ${mutedText}`}>
+                      <div className="min-w-0">
+                        <h3 className="text-base font-semibold sm:text-lg">{name}</h3>
+                        <p className={`text-xs sm:text-sm ${mutedText}`}>
                           {items.length} total
                         </p>
                       </div>
                     </div>
-                    <span className="text-3xl font-bold text-[var(--accent)]">
+                    <span className="text-2xl font-bold text-[var(--accent)] sm:text-3xl">
                       {percent}%
                     </span>
                   </div>
 
                   {/* Progress */}
                   <div className="space-y-3">
-                    <div className="flex items-center justify-between text-sm">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
                       <span className={mutedText}>Completion Progress</span>
                       <span className="font-semibold text-[var(--text-primary)]">
                         {done}/{items.length}
@@ -179,7 +181,7 @@ export default async function AnalyticsPage() {
                   </div>
 
                   {/* Footer */}
-                  <div className="border-t border-[var(--border-color)] pt-5">
+                  <div className="border-t border-[var(--border-color)] pt-4 sm:pt-5">
                     {items.length ? (
                       <p className={`text-sm ${mutedText}`}>
                         <span className="font-semibold text-[var(--text-primary)]">
@@ -188,7 +190,7 @@ export default async function AnalyticsPage() {
                         of {items.length} {name.toLowerCase()} completed
                       </p>
                     ) : (
-                      <p className={`text-sm ${mutedText}`}>
+                      <p className={`text-sm leading-relaxed ${mutedText}`}>
                         No {name.toLowerCase()} yet. Add one to see your progress.
                       </p>
                     )}

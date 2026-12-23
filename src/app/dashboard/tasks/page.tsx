@@ -132,12 +132,12 @@ export default function TasksPage() {
   const pendingTasks = totalTasks - completedTasks;
 
   return (
-    <main className="flex h-full min-h-0 flex-col overflow-hidden bg-[var(--page-bg)] p-4 text-[var(--text-primary)] transition-colors duration-300 md:p-6">
+    <main className="flex min-h-full w-full min-w-0 flex-col overflow-x-hidden bg-[var(--page-bg)] p-3 text-[var(--text-primary)] transition-colors duration-300 sm:p-4 lg:p-6">
 
-      <div className="mx-auto flex h-full min-h-0 w-full max-w-7xl flex-col">
+      <div className="mx-auto flex min-h-full w-full max-w-7xl flex-col">
 
         {/* HEADER */}
-        <header className="mb-5 flex shrink-0 items-center justify-between gap-4">
+        <header className="mb-5 flex shrink-0 flex-wrap items-center justify-between gap-3">
 
           <div>
             <div className="mb-1 flex items-center gap-2">
@@ -174,7 +174,7 @@ export default function TasksPage() {
         </header>
 
         {/* STATISTICS */}
-        <section className="mb-5 grid shrink-0 grid-cols-3 gap-3">
+        <section className="mb-5 grid shrink-0 grid-cols-1 gap-3 min-[420px]:grid-cols-3">
 
           {/* TOTAL */}
           <div className={`${cardClass} p-3 md:p-4`}>
@@ -295,7 +295,7 @@ export default function TasksPage() {
         )}
 
         {/* TASK LIST */}
-        <section className={`${cardClass} flex min-h-0 flex-1 flex-col overflow-hidden p-4 md:p-5`}>
+        <section className={`${cardClass} flex min-h-0 flex-col p-3 sm:p-4 lg:flex-1 lg:overflow-hidden lg:p-5`}>
 
           {/* TASK HEADER */}
           <div className="mb-4 flex shrink-0 items-center justify-between gap-3">
@@ -317,7 +317,7 @@ export default function TasksPage() {
           </div>
 
           {/* SCROLLABLE AREA */}
-          <div className="min-h-0 flex-1 overflow-y-auto pr-2 [scrollbar-width:thin]">
+          <div className="min-h-0 flex-1 overflow-y-visible pr-0 lg:overflow-y-auto lg:pr-2 [scrollbar-width:thin]">
 
             {/* LOADING */}
             {isLoading && tasks.length === 0 ? (
@@ -477,7 +477,7 @@ export default function TasksPage() {
                           <div className="my-4 border-t border-[var(--border-color)]" />
 
                           {/* TASK STATUS */}
-                          <div className="flex flex-wrap items-center justify-between gap-3">
+                          <div className="flex flex-col items-start justify-between gap-3 min-[480px]:flex-row min-[480px]:items-center">
 
                             <span className={`text-xs ${mutedText}`}>
                               Task status
@@ -519,7 +519,7 @@ export default function TasksPage() {
                           <div className="my-4 border-t border-[var(--border-color)]" />
 
                           {/* ACTION BUTTONS */}
-                          <div className="flex justify-end gap-2">
+                          <div className="flex flex-wrap justify-end gap-2">
 
                             <button
                               type="button"

@@ -129,8 +129,8 @@ export default function HabitsPage() {
     "rounded-xl bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[var(--accent-contrast)] transition hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-50";
 
   return (
-    <main className="min-h-screen bg-[var(--page-bg)] p-5 text-[var(--text-primary)] sm:p-8">
-      <div className="mx-auto max-w-7xl space-y-8">
+    <main className="min-h-screen w-full min-w-0 overflow-x-hidden bg-[var(--page-bg)] p-3 text-[var(--text-primary)] sm:p-5 lg:p-8">
+      <div className="mx-auto w-full max-w-7xl space-y-5 sm:space-y-7 lg:space-y-8">
 
         {/* HEADER */}
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
@@ -139,7 +139,7 @@ export default function HabitsPage() {
               HABIT MANAGEMENT
             </p>
 
-            <h1 className="mt-2 text-3xl font-bold tracking-tight">
+            <h1 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
               My Habits
             </h1>
 
@@ -154,14 +154,14 @@ export default function HabitsPage() {
               setShowForm(!showForm);
               setEditingId(null);
             }}
-            className={primaryButton}
+            className={`${primaryButton} w-full sm:w-auto`}
           >
             + Add New Habit
           </button>
         </div>
 
         {/* STATISTICS */}
-        <section className="grid gap-5 sm:grid-cols-3">
+        <section className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-3 sm:gap-5">
           <StatCard title="Total Habits" value={habits.length} icon="◈" />
           <StatCard title="Completed" value={completed} icon="✓" />
           <StatCard title="Pending" value={pending} icon="◷" />
@@ -188,7 +188,7 @@ export default function HabitsPage() {
 
         {/* ADD HABIT FORM */}
         {showForm && (
-          <section className={`${cardClass} p-6`}>
+          <section className={`${cardClass} p-4 sm:p-6`}>
             <h2 className="text-lg font-semibold">
               Create a New Habit
             </h2>
@@ -220,7 +220,7 @@ export default function HabitsPage() {
                 <button
                   type="submit"
                   disabled={isLoading || !title.trim()}
-                  className={primaryButton}
+                  className={`${primaryButton} w-full sm:w-auto`}
                 >
                   {isLoading ? "Creating..." : "Create Habit"}
                 </button>
@@ -243,7 +243,7 @@ export default function HabitsPage() {
 
         {/* HABIT LIST */}
         <section>
-          <div className="mb-5 flex items-center justify-between">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-xl font-semibold">All Habits</h2>
               <p className="mt-1 text-sm text-[var(--text-secondary)]">
@@ -399,7 +399,7 @@ export default function HabitsPage() {
                             : "✓ Mark as Done"}
                       </button>
 
-                      <div className="mt-5 flex justify-end gap-3 border-t border-[var(--border-color)] pt-4">
+                      <div className="mt-5 flex flex-wrap justify-end gap-2 border-t border-[var(--border-color)] pt-4">
                         <button
                           onClick={() =>
                             handleEdit(habit._id, habit.title)
@@ -441,7 +441,7 @@ function StatCard({
   icon: string;
 }) {
   return (
-    <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] p-5 transition hover:border-[var(--accent)]/40">
+    <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] p-4 transition hover:border-[var(--accent)]/40 sm:p-5">
       <div className="flex items-center justify-between">
         <p className="text-sm text-[var(--text-secondary)]">{title}</p>
         <span className="text-2xl text-[var(--accent)]">{icon}</span>

@@ -119,17 +119,17 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-7 text-[var(--text-primary)]">
+    <div className="mx-auto w-full min-w-0 max-w-5xl space-y-5 px-0 text-[var(--text-primary)] sm:space-y-7">
 
       {/* HEADER */}
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-col items-start justify-between gap-4 min-[480px]:flex-row min-[480px]:items-center">
         <div className="flex items-center gap-3">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--accent)]/20 bg-[var(--accent)]/10">
             <Settings className="h-6 w-6 text-[var(--accent)]" />
           </div>
 
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">
+            <h1 className="text-xl font-bold tracking-tight sm:text-2xl">
               Account Settings
             </h1>
 
@@ -140,7 +140,7 @@ export default function SettingsPage() {
         </div>
 
         {/* THEME TOGGLE */}
-        <div className="flex shrink-0 items-center gap-1">
+        <div className="flex shrink-0 items-center gap-1 self-end min-[480px]:self-auto">
           <button
             type="button"
             onClick={() => setTheme("light")}
@@ -218,7 +218,7 @@ export default function SettingsPage() {
       {user && (
         <>
           {/* PROFILE INFORMATION */}
-          <section className="rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] p-5 shadow-sm transition-colors duration-300 sm:p-7">
+          <section className="rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] p-4 shadow-sm transition-colors duration-300 sm:p-6 lg:p-7">
 
             <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
               <div>
@@ -245,7 +245,7 @@ export default function SettingsPage() {
             </div>
 
             {/* USER AVATAR */}
-            <div className="mb-8 flex items-center gap-4">
+            <div className="mb-6 flex items-center gap-3 sm:mb-8 sm:gap-4">
               <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-[var(--accent)]/20 bg-[var(--accent)]/10 text-2xl font-bold text-[var(--accent)]">
                 {user.username?.charAt(0).toUpperCase()}
               </div>
@@ -360,7 +360,7 @@ export default function SettingsPage() {
           </section>
 
           {/* ACCOUNT SECURITY */}
-          <section className="rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] p-5 shadow-sm transition-colors duration-300 sm:p-7">
+          <section className="rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] p-4 shadow-sm transition-colors duration-300 sm:p-6 lg:p-7">
 
             <div className="mb-6">
               <h2 className="text-lg font-semibold">
@@ -400,7 +400,7 @@ export default function SettingsPage() {
           </section>
 
           {/* ACCOUNT INFORMATION */}
-          <section className="rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] p-5 shadow-sm transition-colors duration-300 sm:p-7">
+          <section className="rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] p-4 shadow-sm transition-colors duration-300 sm:p-6 lg:p-7">
 
             <h2 className="mb-6 text-lg font-semibold">
               Account Information
@@ -408,7 +408,7 @@ export default function SettingsPage() {
 
             <div className="space-y-5 text-sm">
 
-              <div className="flex items-center justify-between gap-4 border-b border-[var(--border-color)] pb-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-color)] pb-4">
                 <span className="text-[var(--text-secondary)]">
                   Account status
                 </span>
@@ -428,7 +428,7 @@ export default function SettingsPage() {
                 </span>
               </div>
 
-              <div className="flex items-center justify-between gap-4">
+              <div className="flex flex-col items-start justify-between gap-4 min-[480px]:flex-row min-[480px]:items-center">
                 <span className="text-[var(--text-secondary)]">
                   Verification
                 </span>
@@ -447,7 +447,7 @@ export default function SettingsPage() {
           </section>
 
           {/* LOGOUT */}
-          <section className="rounded-2xl border border-red-500/20 bg-[var(--card-bg)] p-5 shadow-sm transition-colors duration-300 sm:p-7">
+          <section className="rounded-2xl border border-red-500/20 bg-[var(--card-bg)] p-4 shadow-sm transition-colors duration-300 sm:p-6 lg:p-7">
 
             <div>
               <h2 className="font-semibold">

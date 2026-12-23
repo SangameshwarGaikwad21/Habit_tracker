@@ -88,7 +88,7 @@ export default function ChallengesPage() {
 
   // Common theme classes
   const cardClass =
-    "rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] p-6 transition-colors duration-300";
+    "rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] p-4 transition-colors duration-300 sm:p-6";
 
   const challengeCard =
     "group rounded-xl border border-[var(--border-color)] bg-[var(--input-bg)] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)]";
@@ -96,7 +96,7 @@ export default function ChallengesPage() {
   const mutedText = "text-[var(--text-secondary)]";
 
   return (
-    <main className="min-h-screen bg-[var(--page-bg)] p-5 text-[var(--text-primary)] transition-colors duration-300 md:p-8">
+    <main className="min-h-screen w-full min-w-0 overflow-x-hidden bg-[var(--page-bg)] p-3 text-[var(--text-primary)] transition-colors duration-300 sm:p-5 lg:p-8">
 
       {/* HEADER */}
       <header className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
@@ -106,7 +106,7 @@ export default function ChallengesPage() {
             PERSONAL GROWTH
           </p>
 
-          <h1 className="text-3xl font-bold">
+          <h1 className="text-2xl font-bold sm:text-3xl">
             My Challenges
           </h1>
 
@@ -119,7 +119,7 @@ export default function ChallengesPage() {
           type="button"
           onClick={() => dispatch(fetchChallenges())}
           disabled={loading}
-          className="flex items-center gap-2 text-[var(--accent)] transition hover:opacity-70 disabled:opacity-50"
+          className="flex min-h-10 items-center gap-2 self-start text-sm text-[var(--accent)] transition hover:opacity-70 disabled:opacity-50 sm:self-auto"
         >
           <RefreshCw
             size={17}
@@ -131,7 +131,7 @@ export default function ChallengesPage() {
       </header>
 
       {/* STATISTICS */}
-      <section className="mb-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="mb-10 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
 
         <StatCard
           title="Available Challenges"
@@ -363,7 +363,7 @@ function StatCard({
   color: string;
 }) {
   return (
-    <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] p-6 transition-colors duration-300">
+    <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] p-4 transition-colors duration-300 sm:p-6">
 
       <div className="mb-5 flex items-center justify-between">
 
@@ -377,7 +377,7 @@ function StatCard({
 
       </div>
 
-      <h3 className="text-3xl font-bold text-[var(--text-primary)]">
+      <h3 className="text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
         {value}
       </h3>
 
