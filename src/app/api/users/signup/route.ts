@@ -3,6 +3,7 @@ import User from "@/models/user.models";
 import { ConnectionTODB } from "@/config/Db";
 import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
 
 export async function POST(request: NextRequest) {
   try {
@@ -11,7 +12,14 @@ export async function POST(request: NextRequest) {
     const { username, email, password } = await request.json();
 
     // 1. Validate required fields
-    if (!username || !email || !password) {
+    if (
+      !username ||
+      !email ||
+      !password ||
+      typeof username !== "string" ||
+      typeof email !== "string" ||
+      typeof password !== "string"
+    ) {
       return NextResponse.json(
         {
           success: false,
@@ -21,21 +29,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // 2. Validate input types
-    if (
-      typeof username !== "string" ||
-      typeof email !== "string" ||
-      typeof password !== "string"
-    ) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Invalid input.",
-        },
-        { status: 400 }
-      );
-    }
-
+    // 2. Normalize input
     const normalizedUsername = username.trim();
     const normalizedEmail = email.trim().toLowerCase();
 
@@ -59,7 +53,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // 3. Check if user already exists
+    // 3. Check existing user
     const existingUser = await User.findOne({
       email: normalizedEmail,
     });
@@ -85,13 +79,31 @@ export async function POST(request: NextRequest) {
       isVerified: true,
     });
 
-    // 6. Return safe user information
-    return NextResponse.json(
+    // 6. Get JWT secret
+    const jwtSecret = process.env.JWT_SECRET;
+
+    if (!jwtSecret) {
+      throw new Error("JWT_SECRET is not configured.");
+    }
+
+    // 7. Generate JWT token
+    const token = jwt.sign(
+      {
+        userId: savedUser._id.toString(),
+      },
+      jwtSecret,
+      {
+        expiresIn: "7d",
+      }
+    );
+
+    // 8. Create response
+    const response = NextResponse.json(
       {
         success: true,
         message: "User registered successfully.",
         user: {
-          id: savedUser._id,
+          id: savedUser._id.toString(),
           username: savedUser.username,
           email: savedUser.email,
           isVerified: savedUser.isVerified,
@@ -99,6 +111,18 @@ export async function POST(request: NextRequest) {
       },
       { status: 201 }
     );
+
+    // 9. Set authentication cookie
+    response.cookies.set("token", token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
+      maxAge: 7 * 24 * 60 * 60,
+    });
+
+    return response;
+
   } catch (error: unknown) {
     console.error("Registration error:", error);
 
