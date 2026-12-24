@@ -699,7 +699,7 @@ function Footer() {
           ]} />
         </div>
         <div className="muted-text mt-12 flex flex-col gap-3 border-t border-[var(--line)] pt-6 text-xs sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Habitflow. All rights reserved.</p>
+          <p>© 2026 Habitflow. All rights reserved.</p>
           <p>Build habits. Find your flow.</p>
         </div>
       </div>
