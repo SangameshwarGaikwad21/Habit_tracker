@@ -2,6 +2,7 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "@/lib/axios";
 import type { AxiosError } from "axios";
+import { toast } from "sonner";
 
 // ==================== INTERFACES ====================
 
@@ -97,19 +98,26 @@ export const registerUser = createAsyncThunk<
       );
 
       if (!response.data.success) {
-        return rejectWithValue(
-          response.data.message || "Registration failed."
-        );
+        const message =
+          response.data.message || "Registration failed.";
+
+        toast.error(message);
+        return rejectWithValue(message);
       }
+
+      toast.success("Account created successfully!");
 
       return response.data;
     } catch (error) {
       const axiosError = error as AxiosError<{ message?: string }>;
 
-      return rejectWithValue(
+      const message =
         axiosError.response?.data?.message ||
-          "Something went wrong. Please try again."
-      );
+        "Unable to create your account. Please try again.";
+
+      toast.error(message);
+
+      return rejectWithValue(message);
     }
   }
 );
@@ -130,19 +138,25 @@ export const loginUser = createAsyncThunk<
       );
 
       if (!response.data.success) {
-        return rejectWithValue(
-          response.data.message || "Login failed."
-        );
+        const message = response.data.message || "Login failed.";
+
+        toast.error(message);
+        return rejectWithValue(message);
       }
+
+      toast.success("Login Successfully");
 
       return response.data;
     } catch (error) {
       const axiosError = error as AxiosError<{ message?: string }>;
 
-      return rejectWithValue(
+      const message =
         axiosError.response?.data?.message ||
-          "Invalid email or password. Please try again."
-      );
+        "Invalid email or password. Please try again.";
+
+      toast.error(message);
+
+      return rejectWithValue(message);
     }
   }
 );
@@ -173,7 +187,7 @@ export const UserProfile = createAsyncThunk<
 
       return rejectWithValue(
         axiosError.response?.data?.message ||
-          "Something went wrong. Please try again."
+          "Unable to fetch your profile. Please try again."
       );
     }
   }
@@ -195,19 +209,26 @@ export const updateUserProfile = createAsyncThunk<
       );
 
       if (!response.data.success) {
-        return rejectWithValue(
-          response.data.message || "Profile update failed."
-        );
+        const message =
+          response.data.message || "Profile update failed.";
+
+        toast.error(message);
+        return rejectWithValue(message);
       }
+
+      toast.success("Profile updated successfully!");
 
       return response.data;
     } catch (error) {
       const axiosError = error as AxiosError<{ message?: string }>;
 
-      return rejectWithValue(
+      const message =
         axiosError.response?.data?.message ||
-          "Unable to update profile. Please try again."
-      );
+        "Unable to update your profile. Please try again.";
+
+      toast.error(message);
+
+      return rejectWithValue(message);
     }
   }
 );
@@ -228,19 +249,26 @@ export const forgotPassword = createAsyncThunk<
       );
 
       if (!response.data.success) {
-        return rejectWithValue(
-          response.data.message || "Failed to send reset OTP."
-        );
+        const message =
+          response.data.message || "Failed to send reset OTP.";
+
+        toast.error(message);
+        return rejectWithValue(message);
       }
+
+      toast.success("Password reset OTP sent!");
 
       return response.data;
     } catch (error) {
       const axiosError = error as AxiosError<{ message?: string }>;
 
-      return rejectWithValue(
+      const message =
         axiosError.response?.data?.message ||
-          "Unable to send reset OTP. Please try again."
-      );
+        "Unable to send reset OTP. Please try again.";
+
+      toast.error(message);
+
+      return rejectWithValue(message);
     }
   }
 );
@@ -261,19 +289,26 @@ export const resetPassword = createAsyncThunk<
       );
 
       if (!response.data.success) {
-        return rejectWithValue(
-          response.data.message || "Password reset failed."
-        );
+        const message =
+          response.data.message || "Password reset failed.";
+
+        toast.error(message);
+        return rejectWithValue(message);
       }
+
+      toast.success("Password reset successfully!");
 
       return response.data;
     } catch (error) {
       const axiosError = error as AxiosError<{ message?: string }>;
 
-      return rejectWithValue(
+      const message =
         axiosError.response?.data?.message ||
-          "Unable to reset password. Please try again."
-      );
+        "Unable to reset your password. Please try again.";
+
+      toast.error(message);
+
+      return rejectWithValue(message);
     }
   }
 );
@@ -293,19 +328,26 @@ export const logoutUser = createAsyncThunk<
       );
 
       if (!response.data.success) {
-        return rejectWithValue(
-          response.data.message || "Logout failed."
-        );
+        const message =
+          response.data.message || "Logout failed.";
+
+        toast.error(message);
+        return rejectWithValue(message);
       }
+
+      toast.success("Logged out successfully!");
 
       return response.data;
     } catch (error) {
       const axiosError = error as AxiosError<{ message?: string }>;
 
-      return rejectWithValue(
+      const message =
         axiosError.response?.data?.message ||
-          "Unable to logout. Please try again."
-      );
+        "Unable to logout. Please try again.";
+
+      toast.error(message);
+
+      return rejectWithValue(message);
     }
   }
 );

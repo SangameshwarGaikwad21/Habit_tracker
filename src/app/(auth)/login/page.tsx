@@ -26,7 +26,7 @@ export default function LoginPage() {
   const router = useRouter();
   const dispatch = useAppDispatch();
 
-  const { isLoading, error } = useAppSelector(
+  const { isLoading, } = useAppSelector(
     (state) => state.auth
   );
 
@@ -49,7 +49,7 @@ export default function LoginPage() {
   };
 
   // Handle login
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+ const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
   event.preventDefault();
 
   if (!formData.email.trim() || !formData.password) {
@@ -229,17 +229,6 @@ export default function LoginPage() {
                 Forgot password?
               </Link>
             </div>
-
-            {/* API Error */}
-            {error && (
-              <p
-                className="rounded-lg bg-red-500/10 p-3 text-sm text-red-500"
-                role="alert"
-              >
-                {error}
-              </p>
-            )}
-
             {/* Submit Button */}
             <button
               type="submit"

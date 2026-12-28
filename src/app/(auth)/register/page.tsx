@@ -8,6 +8,7 @@ import { motion } from "framer-motion";
 
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { registerUser } from "@/redux/fetures/auth.Slice";
+import { toast } from "sonner";
 
 const perks = [
   { icon: "✓", label: "Build consistent habits" },
@@ -52,15 +53,15 @@ export default function RegisterPage() {
     setValidationError("");
 
     if (!formData.username.trim() || !formData.email.trim() || !formData.password) {
-      setValidationError("Please fill in all required fields.");
+      toast.error("Please fill in all required fields.")
       return;
     }
     if (formData.password !== formData.confirmPassword) {
-      setValidationError("Passwords do not match.");
+      toast.error("Passwords do not match.");
       return;
     }
     if (formData.password.length < 8) {
-      setValidationError("Password must be at least 8 characters.");
+      toast.error("Password must be at least 8 characters.");
       return;
     }
 

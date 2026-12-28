@@ -196,24 +196,6 @@ export default function SettingsPage() {
         </div>
       )}
 
-      {/* SUCCESS MESSAGE */}
-      {successMessage && (
-        <div className="flex items-center justify-between gap-3 rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-4 text-sm text-emerald-400">
-          <div className="flex items-center gap-2">
-            <CheckCircle2 className="h-5 w-5" />
-            <span>{successMessage}</span>
-          </div>
-
-          <button
-            onClick={() => dispatch(clearAuthMessages())}
-            aria-label="Dismiss success message"
-            className="rounded-lg p-1 transition hover:bg-emerald-500/10"
-          >
-            <X className="h-4 w-4" />
-          </button>
-        </div>
-      )}
-
       {/* PROFILE */}
       {user && (
         <>
