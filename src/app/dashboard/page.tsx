@@ -117,13 +117,13 @@ useEffect(() => {
   // --------------------------------------
 
   const cardClass =
-    "rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] transition-colors duration-300";
+    "rounded-2xl border border-[#F2DED3] bg-white shadow-[0_4px_20px_rgba(201,107,80,0.04)] transition-colors duration-300";
 
-  const mutedText = "text-[var(--text-secondary)]";
+  const mutedText = "text-[#918078]";
 
-  const softBackground = "bg-[var(--input-bg)]";
+  const softBackground = "bg-[#FFF1E9]";
 
-  const borderClass = "border-[var(--border-color)]";
+  const borderClass = "border-[#F2DED3]";
 
   // --------------------------------------
   // REAL HABIT STATISTICS
@@ -318,7 +318,7 @@ useEffect(() => {
   // --------------------------------------
 
   return (
-    <main className="min-h-full w-full min-w-0 overflow-x-hidden bg-[var(--page-bg)] text-[var(--text-primary)] transition-colors duration-300">
+    <main className="min-h-full w-full min-w-0 overflow-x-hidden bg-[#FFF7F1] text-[#40332F] transition-colors duration-300">
 
       <div className="mx-auto w-full max-w-7xl space-y-4 sm:space-y-6">
 
@@ -326,7 +326,7 @@ useEffect(() => {
         <header className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
 
           <div>
-            <div className="mb-2 flex items-center gap-2 text-sm text-[var(--accent)]">
+            <div className="mb-2 flex items-center gap-2 text-sm text-[#C96B50]">
               <Sun size={16} />
               {formatDate(today)}
             </div>
@@ -341,7 +341,7 @@ useEffect(() => {
           </div>
 
           <div className={`flex w-full max-w-full items-center gap-2 rounded-xl border ${borderClass} ${softBackground} px-3 py-2.5 text-xs sm:w-auto sm:px-4 sm:py-3 sm:text-sm`}>
-            <Sparkles size={18} className="text-[var(--accent)]" />
+            <Sparkles size={18} className="text-[#C96B50]" />
             <span className={`text-sm ${mutedText}`}>
               Your productivity space
             </span>
@@ -351,7 +351,7 @@ useEffect(() => {
 
         {/* ERROR */}
         {hasError && (
-          <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-500">
+          <div className="rounded-xl border border-[#E9B5A8] bg-[#FFF0EC] p-3 text-sm text-[#C65B4A]">
             {habitError || taskError}
           </div>
         )}
@@ -372,8 +372,8 @@ useEffect(() => {
             value={totalHabits}
             subtitle="Your tracked habits"
             icon={<Target size={20} />}
-            color="text-sky-500"
-            bg="bg-sky-500/10"
+            color="text-[#C96B50]"
+            bg="bg-[#FFE0D0]"
           />
 
           <StatCard
@@ -381,8 +381,8 @@ useEffect(() => {
             value={completedHabits}
             subtitle="Currently completed"
             icon={<CheckCircle2 size={20} />}
-            color="text-emerald-500"
-            bg="bg-emerald-500/10"
+            color="text-[#6EAA7B]"
+            bg="bg-[#E5F2E5]"
           />
 
           <StatCard
@@ -390,8 +390,8 @@ useEffect(() => {
             value={pendingHabits}
             subtitle="Waiting for completion"
             icon={<Clock3 size={20} />}
-            color="text-amber-500"
-            bg="bg-amber-500/10"
+            color="text-[#C58B36]"
+            bg="bg-[#FFF0D5]"
           />
 
           <StatCard
@@ -399,8 +399,8 @@ useEffect(() => {
             value={totalTasks}
             subtitle={`${completedTasks} completed · ${pendingTasks} pending`}
             icon={<ListTodo size={20} />}
-            color="text-purple-500"
-            bg="bg-purple-500/10"
+            color="text-[#C96B50]"
+            bg="bg-[#FCE5D7]"
           />
 
         </section>
@@ -412,7 +412,7 @@ useEffect(() => {
               <h2 className="text-lg font-bold">All Habits</h2>
               <p className={`mt-1 text-xs ${mutedText}`}>View every habit in your workspace and its current status.</p>
             </div>
-            <Link href="/dashboard/habits" className="inline-flex w-fit shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-3 py-2.5 text-xs font-semibold text-[var(--accent-contrast)] transition hover:opacity-85 sm:px-4">
+            <Link href="/dashboard/habits" className="inline-flex w-fit shrink-0 items-center justify-center gap-2 rounded-xl bg-[#F08068] px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-[#DE7059] sm:px-4">
               Manage habits <ArrowUpRight size={15} />
             </Link>
           </div>
@@ -420,11 +420,11 @@ useEffect(() => {
             <div className={`rounded-xl ${softBackground} p-3`}>
               <p className={`text-[11px] ${mutedText}`}>Total</p><p className="mt-1 text-xl font-bold">{totalHabits}</p>
             </div>
-            <div className="rounded-xl bg-emerald-500/10 p-3">
-              <p className="text-[11px] text-emerald-500">Completed</p><p className="mt-1 text-xl font-bold text-emerald-500">{completedHabits}</p>
+            <div className="rounded-xl bg-[#E5F2E5] p-3">
+              <p className="text-[11px] text-[#6EAA7B]">Completed</p><p className="mt-1 text-xl font-bold text-[#6EAA7B]">{completedHabits}</p>
             </div>
-            <div className="rounded-xl bg-amber-500/10 p-3">
-              <p className="text-[11px] text-amber-500">Pending</p><p className="mt-1 text-xl font-bold text-amber-500">{pendingHabits}</p>
+            <div className="rounded-xl bg-[#FFF0D5] p-3">
+              <p className="text-[11px] text-[#C58B36]">Pending</p><p className="mt-1 text-xl font-bold text-[#C58B36]">{pendingHabits}</p>
             </div>
           </div>
           {habitsLoading ? (
@@ -434,7 +434,7 @@ useEffect(() => {
               <Target size={28} className={`mx-auto ${mutedText}`} />
               <p className="mt-3 text-sm font-semibold">No habits yet</p>
               <p className={`mt-1 text-xs ${mutedText}`}>Create your first habit to see it here.</p>
-              <Link href="/dashboard/habits" className="mt-4 inline-flex text-sm font-semibold text-[var(--accent)] hover:opacity-70">Create a habit <ArrowUpRight size={15} className="ml-1" /></Link>
+              <Link href="/dashboard/habits" className="mt-4 inline-flex text-sm font-semibold text-[#C96B50] hover:text-[#DE7059]">Create a habit <ArrowUpRight size={15} className="ml-1" /></Link>
             </div>
           ) : (
             <div className="space-y-3">
@@ -447,15 +447,15 @@ useEffect(() => {
                 return (
                   <div key={habit._id} className={`flex flex-col gap-3 rounded-xl border ${borderClass} ${softBackground} p-4 sm:flex-row sm:items-center sm:justify-between`}>
                     <div className="flex min-w-0 items-start gap-3">
-                      <div className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${isCompleted ? "bg-emerald-500/10 text-emerald-500" : "bg-amber-500/10 text-amber-500"}`}>
+                      <div className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${isCompleted ? "bg-[#E5F2E5] text-[#6EAA7B]" : "bg-[#FFF0D5] text-[#C58B36]"}`}>
                         {isCompleted ? <CheckCircle2 size={18} /> : <Clock3 size={18} />}
                       </div>
                       <div className="min-w-0">
-                        <p className={`break-words text-sm font-semibold ${isCompleted ? "text-[var(--text-secondary)] line-through" : "text-[var(--text-primary)]"}`}>{habit.title}</p>
+                        <p className={`break-words text-sm font-semibold ${isCompleted ? "text-[#918078] line-through" : "text-[#40332F]"}`}>{habit.title}</p>
                         <p className={`mt-1 text-xs ${mutedText}`}>{formattedHabitDate}</p>
                       </div>
                     </div>
-                    <span className={`w-fit shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold ${isCompleted ? "bg-emerald-500/10 text-emerald-500" : "bg-amber-500/10 text-amber-500"}`}>{isCompleted ? "Completed" : "Pending"}</span>
+                    <span className={`w-fit shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold ${isCompleted ? "bg-[#E5F2E5] text-[#6EAA7B]" : "bg-[#FFF0D5] text-[#C58B36]"}`}>{isCompleted ? "Completed" : "Pending"}</span>
                   </div>
                 );
               })}
@@ -475,7 +475,7 @@ useEffect(() => {
 
             <Link
               href="/dashboard/tasks"
-              className="inline-flex w-fit shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-3 py-2.5 text-xs font-semibold text-[var(--accent-contrast)] transition hover:opacity-85 sm:px-4"
+              className="inline-flex w-fit shrink-0 items-center justify-center gap-2 rounded-xl bg-[#F08068] px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-[#DE7059] sm:px-4"
             >
               Manage tasks
               <ArrowUpRight size={15} />
@@ -488,16 +488,16 @@ useEffect(() => {
               <p className="mt-1 text-xl font-bold">{totalTasks}</p>
             </div>
 
-            <div className={`rounded-xl bg-emerald-500/10 p-3`}>
-              <p className="text-[11px] text-emerald-500">Completed</p>
-              <p className="mt-1 text-xl font-bold text-emerald-500">
+            <div className={`rounded-xl bg-[#E5F2E5] p-3`}>
+              <p className="text-[11px] text-[#6EAA7B]">Completed</p>
+              <p className="mt-1 text-xl font-bold text-[#6EAA7B]">
                 {completedTasks}
               </p>
             </div>
 
-            <div className={`rounded-xl bg-amber-500/10 p-3`}>
-              <p className="text-[11px] text-amber-500">Pending</p>
-              <p className="mt-1 text-xl font-bold text-amber-500">
+            <div className={`rounded-xl bg-[#FFF0D5] p-3`}>
+              <p className="text-[11px] text-[#C58B36]">Pending</p>
+              <p className="mt-1 text-xl font-bold text-[#C58B36]">
                 {pendingTasks}
               </p>
             </div>
@@ -517,7 +517,7 @@ useEffect(() => {
               </p>
               <Link
                 href="/dashboard/tasks"
-                className="mt-4 inline-flex text-sm font-semibold text-[var(--accent)] hover:opacity-70"
+                className="mt-4 inline-flex text-sm font-semibold text-[#C96B50] hover:text-[#DE7059]"
               >
                 Create a task
                 <ArrowUpRight size={15} className="ml-1" />
@@ -546,8 +546,8 @@ useEffect(() => {
                       <div
                         className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
                           isCompleted
-                            ? "bg-emerald-500/10 text-emerald-500"
-                            : "bg-amber-500/10 text-amber-500"
+                            ? "bg-[#E5F2E5] text-[#6EAA7B]"
+                            : "bg-[#FFF0D5] text-[#C58B36]"
                         }`}
                       >
                         {isCompleted ? (
@@ -561,8 +561,8 @@ useEffect(() => {
                         <p
                           className={`break-words text-sm font-semibold ${
                             isCompleted
-                              ? "text-[var(--text-secondary)] line-through"
-                              : "text-[var(--text-primary)]"
+                              ? "text-[#918078] line-through"
+                              : "text-[#40332F]"
                           }`}
                         >
                           {task.title}
@@ -576,8 +576,8 @@ useEffect(() => {
                     <span
                       className={`w-fit shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold ${
                         isCompleted
-                          ? "bg-emerald-500/10 text-emerald-500"
-                          : "bg-amber-500/10 text-amber-500"
+                          ? "bg-[#E5F2E5] text-[#6EAA7B]"
+                          : "bg-[#FFF0D5] text-[#C58B36]"
                       }`}
                     >
                       {isCompleted ? "Completed" : "Pending"}
@@ -601,7 +601,7 @@ useEffect(() => {
                   Based on your currently stored task statuses.
                 </p>
               </div>
-              <TrendingUp className="text-[var(--accent)]" size={21} />
+              <TrendingUp className="text-[#C96B50]" size={21} />
             </div>
 
             <div className="mt-6 flex flex-wrap items-end justify-between gap-3 sm:mt-7">
@@ -609,14 +609,14 @@ useEffect(() => {
                 <h3 className="text-3xl font-bold sm:text-4xl">{taskProgress}%</h3>
                 <p className={`mt-2 text-xs ${mutedText}`}>Completion ratio</p>
               </div>
-              <span className="text-sm font-medium text-[var(--accent)]">
+              <span className="text-sm font-medium text-[#C96B50]">
                 {completedTasks} / {totalTasks} tasks
               </span>
             </div>
 
             <div className={`mt-5 h-3 overflow-hidden rounded-full ${softBackground}`}>
               <div
-                className="h-full rounded-full bg-gradient-to-r from-sky-500 to-emerald-400 transition-all duration-500"
+                className="h-full rounded-full bg-gradient-to-r from-[#F5A18A] to-[#F5B29B] transition-all duration-500"
                 style={{ width: `${taskProgress}%` }}
               />
             </div>
@@ -634,7 +634,7 @@ useEffect(() => {
 
             <Link
               href="/dashboard/tasks"
-              className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent)] hover:opacity-70"
+              className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#C96B50] hover:text-[#DE7059]"
             >
               Manage tasks
               <ArrowUpRight size={16} />
@@ -650,11 +650,11 @@ useEffect(() => {
               <div>
                 <div className="mb-2 flex justify-between text-sm">
                   <span className={mutedText}>Completed</span>
-                  <span className="font-semibold text-emerald-500">{completedTasks}</span>
+                  <span className="font-semibold text-[#6EAA7B]">{completedTasks}</span>
                 </div>
                 <div className={`h-2 overflow-hidden rounded-full ${softBackground}`}>
                   <div
-                    className="h-full bg-emerald-500 transition-all duration-500"
+                    className="h-full bg-[#6EAA7B] transition-all duration-500"
                     style={{ width: `${taskProgress}%` }}
                   />
                 </div>
@@ -663,11 +663,11 @@ useEffect(() => {
               <div>
                 <div className="mb-2 flex justify-between text-sm">
                   <span className={mutedText}>Pending</span>
-                  <span className="font-semibold text-amber-500">{pendingTasks}</span>
+                  <span className="font-semibold text-[#C58B36]">{pendingTasks}</span>
                 </div>
                 <div className={`h-2 overflow-hidden rounded-full ${softBackground}`}>
                   <div
-                    className="h-full bg-amber-500 transition-all duration-500"
+                    className="h-full bg-[#E6AC50] transition-all duration-500"
                     style={{ width: `${totalTasks ? (pendingTasks / totalTasks) * 100 : 0}%` }}
                   />
                 </div>
@@ -698,7 +698,7 @@ useEffect(() => {
                 </p>
               </div>
 
-              <TrendingUp className="text-[var(--accent)]" size={21} />
+              <TrendingUp className="text-[#C96B50]" size={21} />
             </div>
 
             <div className="mt-6 flex flex-wrap items-end justify-between gap-3 sm:mt-7">
@@ -713,7 +713,7 @@ useEffect(() => {
                 </p>
               </div>
 
-              <span className="text-sm font-medium text-[var(--accent)]">
+              <span className="text-sm font-medium text-[#C96B50]">
                 {completedHabits} / {totalHabits} habits
               </span>
 
@@ -721,7 +721,7 @@ useEffect(() => {
 
             <div className={`mt-5 h-3 overflow-hidden rounded-full ${softBackground}`}>
               <div
-                className="h-full rounded-full bg-gradient-to-r from-sky-500 to-emerald-400 transition-all duration-500"
+                className="h-full rounded-full bg-gradient-to-r from-[#F5A18A] to-[#F5B29B] transition-all duration-500"
                 style={{ width: `${habitProgress}%` }}
               />
             </div>
@@ -739,7 +739,7 @@ useEffect(() => {
 
             <Link
               href="/dashboard/habits"
-              className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent)] hover:opacity-70"
+              className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#C96B50] hover:text-[#DE7059]"
             >
               Manage habits
               <ArrowUpRight size={16} />
@@ -763,14 +763,14 @@ useEffect(() => {
               <div>
                 <div className="mb-2 flex justify-between text-sm">
                   <span className={mutedText}>Completed</span>
-                  <span className="font-semibold text-emerald-500">
+                  <span className="font-semibold text-[#6EAA7B]">
                     {completedHabits}
                   </span>
                 </div>
 
                 <div className={`h-2 overflow-hidden rounded-full ${softBackground}`}>
                   <div
-                    className="h-full bg-emerald-500"
+                    className="h-full bg-[#6EAA7B]"
                     style={{
                       width: `${
                         totalHabits
@@ -785,14 +785,14 @@ useEffect(() => {
               <div>
                 <div className="mb-2 flex justify-between text-sm">
                   <span className={mutedText}>Pending</span>
-                  <span className="font-semibold text-amber-500">
+                  <span className="font-semibold text-[#C58B36]">
                     {pendingHabits}
                   </span>
                 </div>
 
                 <div className={`h-2 overflow-hidden rounded-full ${softBackground}`}>
                   <div
-                    className="h-full bg-amber-500"
+                    className="h-full bg-[#E6AC50]"
                     style={{
                       width: `${
                         totalHabits
@@ -837,7 +837,7 @@ useEffect(() => {
                 </p>
               </div>
 
-              <CalendarDays className="text-[var(--accent)]" size={21} />
+              <CalendarDays className="text-[#C96B50]" size={21} />
             </div>
 
             <div className="mt-6 flex items-center justify-between">
@@ -854,7 +854,7 @@ useEffect(() => {
                 <button
                   type="button"
                   onClick={goToPreviousMonth}
-                  className={`rounded-lg border ${borderClass} p-2 transition hover:bg-[var(--input-bg)]`}
+                  className={`rounded-lg border ${borderClass} p-2 transition hover:bg-[#FFF1E9]`}
                   aria-label="Previous month"
                 >
                   <ChevronLeft size={17} />
@@ -868,7 +868,7 @@ useEffect(() => {
                     );
                     setSelectedDate(getDateKey(today));
                   }}
-                  className={`rounded-lg border ${borderClass} px-3 text-xs transition hover:bg-[var(--input-bg)]`}
+                  className={`rounded-lg border ${borderClass} px-3 text-xs transition hover:bg-[#FFF1E9]`}
                 >
                   Today
                 </button>
@@ -876,7 +876,7 @@ useEffect(() => {
                 <button
                   type="button"
                   onClick={goToNextMonth}
-                  className={`rounded-lg border ${borderClass} p-2 transition hover:bg-[var(--input-bg)]`}
+                  className={`rounded-lg border ${borderClass} p-2 transition hover:bg-[#FFF1E9]`}
                   aria-label="Next month"
                 >
                   <ChevronRight size={17} />
@@ -937,10 +937,10 @@ useEffect(() => {
                       rounded-lg text-[11px] font-medium transition sm:rounded-xl sm:text-xs
                       ${
                         isSelected(day)
-                          ? "bg-[var(--accent)] text-[var(--accent-contrast)]"
+                          ? "bg-[#F08068] text-white"
                           : isToday(day)
-                            ? "border border-[var(--accent)] text-[var(--accent)]"
-                            : `text-[var(--text-primary)] hover:bg-[var(--input-bg)]`
+                            ? "border border-[#F08068] text-[#C96B50]"
+                            : `text-[#40332F] hover:bg-[#FFF1E9]`
                       }
                     `}
                   >
@@ -950,8 +950,8 @@ useEffect(() => {
                       <span
                         className={`absolute bottom-1 h-1 w-1 rounded-full ${
                           allCompleted
-                            ? "bg-emerald-500"
-                            : "bg-amber-500"
+                            ? "bg-[#6EAA7B]"
+                            : "bg-[#E6AC50]"
                         }`}
                       />
                     )}
@@ -981,14 +981,14 @@ useEffect(() => {
                         Completion
                       </span>
 
-                      <span className="font-semibold text-[var(--accent)]">
+                      <span className="font-semibold text-[#C96B50]">
                         {selectedProgress}%
                       </span>
                     </div>
 
                     <div className={`h-2 overflow-hidden rounded-full ${softBackground}`}>
                       <div
-                        className="h-full rounded-full bg-emerald-500"
+                        className="h-full rounded-full bg-[#6EAA7B]"
                         style={{
                           width: `${selectedProgress}%`,
                         }}
@@ -1011,8 +1011,8 @@ useEffect(() => {
                         <span
                           className={
                             habit.status === "completed"
-                              ? "shrink-0 text-xs text-emerald-500"
-                              : "shrink-0 text-xs text-amber-500"
+                              ? "shrink-0 text-xs text-[#6EAA7B]"
+                              : "shrink-0 text-xs text-[#C58B36]"
                           }
                         >
                           {habit.status}
@@ -1042,7 +1042,7 @@ useEffect(() => {
                 </p>
               </div>
 
-              <TrendingUp className="text-emerald-500" size={21} />
+              <TrendingUp className="text-[#6EAA7B]" size={21} />
             </div>
 
             <div className="mt-7 flex h-44 items-end justify-between gap-1.5 sm:h-48 sm:gap-3">
@@ -1059,7 +1059,7 @@ useEffect(() => {
 
                   <div className={`flex h-28 w-full items-end overflow-hidden rounded-lg sm:h-32 ${softBackground}`}>
                     <div
-                      className="w-full rounded-lg bg-gradient-to-t from-sky-600 to-emerald-400 transition-all"
+                      className="w-full rounded-lg bg-gradient-to-t from-[#DE7059] to-[#F5B29B] transition-all"
                       style={{
                         height: `${item.percentage}%`,
                       }}
@@ -1081,7 +1081,7 @@ useEffect(() => {
                 Weekly average of available records
               </p>
 
-              <p className="mt-1 text-2xl font-bold text-emerald-500">
+              <p className="mt-1 text-2xl font-bold text-[#6EAA7B]">
                 {weeklyAverage}%
               </p>
 
@@ -1109,7 +1109,7 @@ useEffect(() => {
               title="My Habits"
               description="Build and track your habits."
               icon={<CheckCircle2 size={20} />}
-              color="text-emerald-500"
+              color="text-[#6EAA7B]"
             />
 
             <QuickCard
@@ -1117,7 +1117,7 @@ useEffect(() => {
               title="My Routine"
               description="Organize your daily schedule."
               icon={<Clock3 size={20} />}
-              color="text-sky-500"
+              color="text-[#C96B50]"
             />
 
             <QuickCard
@@ -1125,7 +1125,7 @@ useEffect(() => {
               title="My Tasks"
               description="Plan and manage your tasks."
               icon={<ListTodo size={20} />}
-              color="text-purple-500"
+              color="text-[#C96B50]"
             />
 
             <QuickCard
@@ -1133,7 +1133,7 @@ useEffect(() => {
               title="Challenges"
               description="Push yourself and grow stronger."
               icon={<Trophy size={20} />}
-              color="text-orange-500"
+              color="text-[#C58B36]"
             />
 
           </div>
@@ -1141,12 +1141,12 @@ useEffect(() => {
         </section>
 
         {/* FOOTER */}
-        <div className={`${cardClass} bg-gradient-to-r from-emerald-500/10 to-[var(--card-bg)] p-4 sm:p-5`}>
+        <div className={`${cardClass} bg-gradient-to-r from-[#FFE0D0] to-white p-4 sm:p-5`}>
 
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
 
             <div className="flex min-w-0 items-start gap-3 sm:items-center">
-              <Sparkles size={22} className="text-emerald-500" />
+              <Sparkles size={22} className="text-[#C96B50]" />
 
               <div>
                 <h3 className="font-semibold">
@@ -1161,7 +1161,7 @@ useEffect(() => {
 
             <Link
               href="/dashboard/habits"
-              className="rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-bold text-[#071a12] transition hover:bg-emerald-400"
+              className="rounded-xl bg-[#F08068] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#DE7059]"
             >
               View habits
             </Link>
@@ -1196,11 +1196,11 @@ function StatCard({
   bg: string;
 }) {
   return (
-    <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] p-4 transition-colors duration-300 md:p-5">
+    <div className="rounded-2xl border border-[#F2DED3] bg-white p-4 transition-colors duration-300 md:p-5">
 
       <div className="flex items-center justify-between gap-2">
 
-        <p className="min-w-0 break-words text-xs font-medium text-[var(--text-secondary)]">
+        <p className="min-w-0 break-words text-xs font-medium text-[#918078]">
           {title}
         </p>
 
@@ -1214,7 +1214,7 @@ function StatCard({
         {value}
       </h2>
 
-      <p className="mt-1 text-xs text-[var(--text-secondary)]">
+      <p className="mt-1 text-xs text-[#918078]">
         {subtitle}
       </p>
 
@@ -1242,18 +1242,18 @@ function QuickCard({
   return (
     <Link
       href={href}
-      className="group rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] p-4 transition duration-300 hover:-translate-y-1 hover:border-[var(--accent)]"
+      className="group rounded-2xl border border-[#F2DED3] bg-white p-4 transition duration-300 hover:-translate-y-1 hover:border-[#F08068]"
     >
 
       <div className="flex items-center justify-between">
 
-        <div className={`rounded-xl bg-[var(--input-bg)] p-3 ${color}`}>
+        <div className={`rounded-xl bg-[#FFF1E9] p-3 ${color}`}>
           {icon}
         </div>
 
         <ArrowUpRight
           size={18}
-          className="text-[var(--text-secondary)] transition group-hover:text-[var(--accent)]"
+          className="text-[#918078] transition group-hover:text-[#C96B50]"
         />
 
       </div>
@@ -1262,7 +1262,7 @@ function QuickCard({
         {title}
       </h3>
 
-      <p className="mt-1 text-xs text-[var(--text-secondary)]">
+      <p className="mt-1 text-xs text-[#918078]">
         {description}
       </p>
 

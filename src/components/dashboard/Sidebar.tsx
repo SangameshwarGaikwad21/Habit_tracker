@@ -93,7 +93,6 @@ export function Sidebar() {
   const userInitial =
     user?.username?.charAt(0)?.toUpperCase() || "U";
 
-  // Shared sidebar content
   const sidebarContent = (
     <>
       {/* BRAND */}
@@ -102,25 +101,16 @@ export function Sidebar() {
         onClick={() => setIsOpen(false)}
         className="mb-10 flex shrink-0 items-center gap-3 px-1"
       >
-        <div
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl shadow-sm"
-          style={{
-            backgroundColor: "var(--accent)",
-            color: "var(--accent-contrast)",
-          }}
-        >
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#F08068] text-white shadow-sm shadow-[#F08068]/20">
           <Leaf size={23} strokeWidth={2.2} />
         </div>
 
         <div>
-          <h1 className="text-xl font-bold tracking-tight">
+          <h1 className="text-xl font-bold tracking-tight text-[#40332F]">
             HabitFlow
           </h1>
 
-          <p
-            className="text-xs font-medium"
-            style={{ color: "var(--text-secondary)" }}
-          >
+          <p className="text-xs font-medium text-[#918078]">
             Build better every day.
           </p>
         </div>
@@ -130,10 +120,7 @@ export function Sidebar() {
       <nav className="min-h-0 flex-1 space-y-8 overflow-y-auto overscroll-contain">
         {navigation.map((group) => (
           <div key={group.title}>
-            <p
-              className="mb-3 px-3 text-[10px] font-bold tracking-[0.16em]"
-              style={{ color: "var(--text-secondary)" }}
-            >
+            <p className="mb-3 px-3 text-[10px] font-bold tracking-[0.16em] text-[#A58D82]">
               {group.title}
             </p>
 
@@ -154,18 +141,10 @@ export function Sidebar() {
                         font-semibold transition-all duration-200
                         ${
                           active
-                            ? "shadow-sm"
-                            : "hover:bg-black/[0.04] dark:hover:bg-white/[0.05]"
+                            ? "bg-[#F08068] text-white shadow-sm shadow-[#F08068]/20"
+                            : "text-[#78675F] hover:bg-[#FFE0D0] hover:text-[#C96B50]"
                         }
                       `}
-                      style={{
-                        backgroundColor: active
-                          ? "var(--accent)"
-                          : "transparent",
-                        color: active
-                          ? "var(--accent-contrast)"
-                          : "var(--text-secondary)",
-                      }}
                     >
                       <span className="flex items-center gap-3">
                         <Icon
@@ -189,38 +168,20 @@ export function Sidebar() {
       </nav>
 
       {/* MOTIVATION CARD */}
-      <div
-        className="mb-5 mt-5 shrink-0 rounded-2xl border p-4"
-        style={{
-          backgroundColor: "var(--background)",
-          borderColor: "var(--border-color)",
-        }}
-      >
-        <div
-          className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl"
-          style={{
-            backgroundColor: "var(--accent)",
-            color: "var(--accent-contrast)",
-          }}
-        >
+      <div className="mb-5 mt-5 shrink-0 rounded-2xl border border-[#F2DED3] bg-[#FFF7F1] p-4">
+        <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFE0D0] text-[#C96B50]">
           <Target size={19} />
         </div>
 
-        <p className="text-sm font-bold">
+        <p className="text-sm font-bold text-[#40332F]">
           Small steps. Big changes.
         </p>
 
-        <p
-          className="mt-1 text-xs leading-relaxed"
-          style={{ color: "var(--text-secondary)" }}
-        >
+        <p className="mt-1 text-xs leading-relaxed text-[#918078]">
           Stay consistent. Your future self will thank you.
         </p>
 
-        <div
-          className="mt-3 flex items-center gap-1.5 text-xs font-semibold"
-          style={{ color: "var(--accent)" }}
-        >
+        <div className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-[#C96B50]">
           <Sparkles size={13} />
           Keep growing
         </div>
@@ -233,32 +194,23 @@ export function Sidebar() {
         aria-current={
           isActive("/dashboard/settings") ? "page" : undefined
         }
-        className="mb-4 flex shrink-0 items-center gap-3 rounded-xl px-3 py-3 text-[13px] font-semibold transition-colors hover:bg-black/[0.04] dark:hover:bg-white/[0.05]"
-        style={{
-          backgroundColor: isActive("/dashboard/settings")
-            ? "var(--accent)"
-            : "transparent",
-          color: isActive("/dashboard/settings")
-            ? "var(--accent-contrast)"
-            : "var(--text-secondary)",
-        }}
+        className={`
+          mb-4 flex shrink-0 items-center gap-3 rounded-xl
+          px-3 py-3 text-[13px] font-semibold transition-all
+          ${
+            isActive("/dashboard/settings")
+              ? "bg-[#F08068] text-white"
+              : "text-[#78675F] hover:bg-[#FFE0D0] hover:text-[#C96B50]"
+          }
+        `}
       >
         <Settings size={19} strokeWidth={1.8} />
         Settings
       </Link>
 
       {/* USER PROFILE */}
-      <div
-        className="flex shrink-0 items-center gap-3 border-t px-1 pt-5"
-        style={{ borderColor: "var(--border-color)" }}
-      >
-        <div
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold"
-          style={{
-            backgroundColor: "var(--accent)",
-            color: "var(--accent-contrast)",
-          }}
-        >
+      <div className="flex shrink-0 items-center gap-3 border-t border-[#F2DED3] px-1 pt-5">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F08068] text-sm font-bold text-white">
           {isLoading && !user ? (
             <Loader2 size={18} className="animate-spin" />
           ) : (
@@ -267,14 +219,11 @@ export function Sidebar() {
         </div>
 
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-bold">
+          <p className="truncate text-sm font-bold text-[#40332F]">
             {user?.username || "Loading profile..."}
           </p>
 
-          <p
-            className="truncate text-xs"
-            style={{ color: "var(--text-secondary)" }}
-          >
+          <p className="truncate text-xs text-[#918078]">
             {user?.email || "Personal account"}
           </p>
         </div>
@@ -285,25 +234,12 @@ export function Sidebar() {
   return (
     <>
       {/* MOBILE TOP BAR */}
-      <header
-        className="sticky top-0 z-40 flex h-16 w-full items-center justify-between border-b px-4 lg:hidden"
-        style={{
-          backgroundColor: "var(--section-bg)",
-          borderColor: "var(--border-color)",
-          color: "var(--text-primary)",
-        }}
-      >
+      <header className="sticky top-0 z-40 flex h-16 w-full items-center justify-between border-b border-[#F2DED3] bg-[#FFF7F1] px-4 text-[#40332F] lg:hidden">
         <Link
           href="/dashboard"
           className="flex items-center gap-2.5"
         >
-          <div
-            className="flex h-9 w-9 items-center justify-center rounded-xl"
-            style={{
-              backgroundColor: "var(--accent)",
-              color: "var(--accent-contrast)",
-            }}
-          >
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F08068] text-white">
             <Leaf size={20} />
           </div>
 
@@ -317,8 +253,7 @@ export function Sidebar() {
           onClick={() => setIsOpen(!isOpen)}
           aria-label={isOpen ? "Close navigation" : "Open navigation"}
           aria-expanded={isOpen}
-          className="flex h-10 w-10 items-center justify-center rounded-xl transition-colors hover:bg-black/5 dark:hover:bg-white/10"
-          style={{ color: "var(--text-primary)" }}
+          className="flex h-10 w-10 items-center justify-center rounded-xl text-[#40332F] transition-colors hover:bg-[#FFE0D0]"
         >
           {isOpen ? <X size={23} /> : <Menu size={23} />}
         </button>
@@ -330,7 +265,7 @@ export function Sidebar() {
           type="button"
           aria-label="Close navigation menu"
           onClick={() => setIsOpen(false)}
-          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-[2px] lg:hidden"
+          className="fixed inset-0 z-40 bg-[#40332F]/30 backdrop-blur-[2px] lg:hidden"
         />
       )}
 
@@ -341,7 +276,7 @@ export function Sidebar() {
         className={`
           fixed inset-y-0 left-0 z-50
           flex h-dvh w-[280px] max-w-[85vw] shrink-0
-          flex-col overflow-hidden border-r p-5
+          flex-col overflow-hidden border-r border-[#F2DED3] bg-[#FFE9DC] p-5
           transition-transform duration-300 ease-in-out
           lg:sticky lg:top-0 lg:z-auto lg:h-screen
           lg:w-[260px] lg:max-w-none lg:translate-x-0
@@ -351,11 +286,6 @@ export function Sidebar() {
               : "-translate-x-full"
           }
         `}
-        style={{
-          backgroundColor: "var(--section-bg)",
-          borderColor: "var(--border-color)",
-          color: "var(--text-primary)",
-        }}
       >
         {/* MOBILE CLOSE BUTTON */}
         <div className="mb-5 flex justify-end lg:hidden">
@@ -363,7 +293,7 @@ export function Sidebar() {
             type="button"
             onClick={() => setIsOpen(false)}
             aria-label="Close sidebar"
-            className="rounded-lg p-2 hover:bg-black/5 dark:hover:bg-white/10"
+            className="rounded-lg p-2 text-[#40332F] hover:bg-[#FFE0D0]"
           >
             <X size={20} />
           </button>
