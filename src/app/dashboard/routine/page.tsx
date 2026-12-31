@@ -74,13 +74,13 @@ export default function RoutinePage() {
   }, [routine, isHydrated]);
 
   const cardClass =
-    "rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] p-6";
+    "rounded-2xl border border-[#F2DED3] bg-[#FFFFFF] p-6";
 
   const inputClass =
-    "w-full rounded-xl border border-[var(--border-color)] bg-[var(--input-bg)] px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition placeholder:text-[var(--text-secondary)] focus:border-[var(--accent)]";
+    "w-full rounded-xl border border-[#F2DED3] bg-[#FFFCF9] px-4 py-3 text-sm text-[#40332F] outline-none transition placeholder:text-[#918078] focus:border-[#F08068]";
 
   const primaryButton =
-    "w-full rounded-xl bg-[var(--accent)] py-3 font-semibold text-[var(--accent-contrast)] transition hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-50";
+    "w-full rounded-xl bg-[#F08068] py-3 font-semibold text-[#FFFFFF] transition hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-50";
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement>
@@ -188,8 +188,8 @@ export default function RoutinePage() {
 
   if (!isHydrated) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[var(--page-bg)] text-[var(--text-primary)]">
-        <p className="text-sm text-[var(--text-secondary)]">
+      <main className="flex min-h-screen items-center justify-center bg-[#FFF7F1] text-[#40332F]">
+        <p className="text-sm text-[#918078]">
           Loading your routine...
         </p>
       </main>
@@ -197,13 +197,13 @@ export default function RoutinePage() {
   }
 
   return (
-  <main className="flex h-[calc(100dvh-0px)] min-h-0 flex-col overflow-hidden bg-[var(--page-bg)] p-4 text-[var(--text-primary)] sm:p-6 lg:p-8">
-    <div className="mx-auto flex h-full min-h-0 w-full max-w-6xl flex-col gap-5">
+  <main className="min-h-full w-full bg-[#FFF7F1] p-4 text-[#40332F] sm:p-6 lg:p-8">
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-5">
 
       {/* HEADER */}
       <div className="flex shrink-0 flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <p className="text-sm font-medium text-[var(--accent)]">
+          <p className="text-sm font-medium text-[#F08068]">
             DAILY PLANNER
           </p>
 
@@ -211,7 +211,7 @@ export default function RoutinePage() {
             My Routine
           </h1>
 
-          <p className="mt-2 text-sm text-[var(--text-secondary)]">
+          <p className="mt-2 text-sm text-[#918078]">
             Create and manage your daily activities.
           </p>
         </div>
@@ -220,7 +220,7 @@ export default function RoutinePage() {
           type="button"
           onClick={handleSaveRoutine}
           disabled={isLoading || routine.length === 0}
-          className="inline-flex w-auto shrink-0 items-center justify-center rounded-xl bg-[var(--accent)] px-6 py-3 font-semibold text-[var(--accent-contrast)] transition hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex w-auto shrink-0 items-center justify-center rounded-xl bg-[#F08068] px-6 py-3 font-semibold text-[#FFFFFF] transition hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isLoading ? "Saving..." : "Save Routine"}
         </button>
@@ -228,7 +228,7 @@ export default function RoutinePage() {
 
       {/* TOTAL ACTIVITIES */}
       <div className={`${cardClass} shrink-0`}>
-        <p className="text-sm text-[var(--text-secondary)]">
+        <p className="text-sm text-[#918078]">
           Total Routine Activities
         </p>
 
@@ -239,13 +239,13 @@ export default function RoutinePage() {
 
       {/* MESSAGES */}
       {(formError || error || successMessage) && (
-        <div className="shrink-0 rounded-xl border border-[var(--border-color)] p-3 text-sm">
+        <div className="shrink-0 rounded-xl border border-[#F2DED3] p-3 text-sm">
           {formError || error || successMessage}
         </div>
       )}
 
       {/* MAIN CONTENT */}
-      <div className="grid min-h-0 flex-1 grid-cols-1 gap-5 overflow-hidden lg:grid-cols-[350px_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(280px,350px)_minmax(0,1fr)]">
 
         {/* ADD ROUTINE FORM */}
         <section className={`${cardClass} h-fit`}>
@@ -253,7 +253,7 @@ export default function RoutinePage() {
             {editingIndex !== null ? "Edit Activity" : "Add Routine"}
           </h2>
 
-          <p className="mt-2 text-sm text-[var(--text-secondary)]">
+          <p className="mt-2 text-sm text-[#918078]">
             Add an activity and choose its duration.
           </p>
 
@@ -309,7 +309,7 @@ export default function RoutinePage() {
               <button
                 type="button"
                 onClick={resetForm}
-                className="w-full rounded-xl border border-[var(--border-color)] py-3 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                className="w-full rounded-xl border border-[#F2DED3] py-3 text-sm text-[#918078] hover:text-[#40332F]"
               >
                 Cancel
               </button>
@@ -318,24 +318,24 @@ export default function RoutinePage() {
         </section>
 
         {/* ROUTINE LIST - INTERNAL SCROLL */}
-        <section className={`${cardClass} flex min-h-0 flex-col overflow-hidden`}>
+        <section className={`${cardClass} flex min-h-[360px] flex-col overflow-hidden`}>
           <div className="mb-5 flex shrink-0 items-center justify-between">
             <div>
               <h2 className="text-xl font-semibold">
                 My Daily Activities
               </h2>
 
-              <p className="mt-1 text-sm text-[var(--text-secondary)]">
+              <p className="mt-1 text-sm text-[#918078]">
                 Your personal daily schedule.
               </p>
             </div>
 
-            <span className="rounded-lg bg-[var(--accent)]/10 px-3 py-2 text-xs text-[var(--accent)]">
+            <span className="rounded-lg bg-[#F08068]/10 px-3 py-2 text-xs text-[#F08068]">
               {routine.length} Activities
             </span>
           </div>
 
-          <div className="min-h-0 flex-1 space-y-3 overflow-y-auto pr-2">
+          <div className="max-h-[640px] min-h-0 flex-1 space-y-3 overflow-y-auto pr-2">
             {routine.length === 0 ? (
               <div className="flex min-h-64 flex-col items-center justify-center text-center">
                 <span className="text-5xl">📋</span>
@@ -344,7 +344,7 @@ export default function RoutinePage() {
                   No Routine Added
                 </h3>
 
-                <p className="mt-2 text-sm text-[var(--text-secondary)]">
+                <p className="mt-2 text-sm text-[#918078]">
                   Start by adding your first daily activity.
                 </p>
               </div>
@@ -352,10 +352,10 @@ export default function RoutinePage() {
               routine.map((item, index) => (
                 <div
                   key={index}
-                  className="flex flex-col justify-between gap-4 rounded-xl border border-[var(--border-color)] bg-[var(--input-bg)] p-4 sm:flex-row sm:items-center"
+                  className="flex flex-col justify-between gap-4 rounded-xl border border-[#F2DED3] bg-[#FFFCF9] p-4 sm:flex-row sm:items-center"
                 >
                   <div className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--accent)]/10 text-lg text-[var(--accent)]">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#F08068]/10 text-lg text-[#F08068]">
                       🕒
                     </span>
 
@@ -364,7 +364,7 @@ export default function RoutinePage() {
                         {item.title}
                       </p>
 
-                      <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                      <p className="mt-1 text-xs text-[#918078]">
                         {formatTime(item.startTime)} – {formatTime(item.endTime)}
                       </p>
                     </div>
@@ -373,14 +373,14 @@ export default function RoutinePage() {
                   <div className="flex shrink-0 gap-2">
                     <button
                       onClick={() => handleEdit(index)}
-                      className="rounded-lg border border-[var(--border-color)] px-3 py-2 text-xs text-[var(--accent)] hover:bg-[var(--accent)]/10"
+                      className="rounded-lg border border-[#F2DED3] px-3 py-2 text-xs text-[#F08068] hover:bg-[#F08068]/10"
                     >
                       Edit
                     </button>
 
                     <button
                       onClick={() => handleDelete(index)}
-                      className="rounded-lg border border-red-500/20 px-3 py-2 text-xs text-red-500 hover:bg-red-500/10"
+                      className="rounded-lg border border-[#D95C5C]/20 px-3 py-2 text-xs text-[#D95C5C] hover:bg-[#D95C5C]/10"
                     >
                       Delete
                     </button>

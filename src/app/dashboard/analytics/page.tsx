@@ -18,7 +18,7 @@ export default function AnalyticsPage() {
 
 function AnalyticsLoading() {
   return (
-    <main className="min-h-screen bg-[var(--page-bg)] p-5 text-[var(--text-primary)]">
+    <main className="min-h-full bg-[#FFF7F1] p-5 text-[#40332F]">
       Loading analytics...
     </main>
   );
@@ -59,16 +59,16 @@ async function AnalyticsContent() {
     : 0;
 
   const cardClass =
-    "rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] transition-colors duration-300";
-  const mutedText = "text-[var(--text-secondary)]";
-  const softBackground = "bg-[var(--input-bg)]";
+    "rounded-2xl border border-[#F2DED3] bg-[#FFFFFF] transition-colors duration-300";
+  const mutedText = "text-[#918078]";
+  const softBackground = "bg-[#FFFCF9]";
 
   return (
-    <main className="min-h-screen w-full min-w-0 overflow-x-hidden bg-[var(--page-bg)] px-3 py-5 text-[var(--text-primary)] transition-colors duration-300 sm:px-5 sm:py-6 lg:px-8 lg:py-8">
+    <main className="min-h-full w-full min-w-0 overflow-x-hidden bg-[#FFF7F1] px-3 py-5 text-[#40332F] transition-colors duration-300 sm:px-5 sm:py-6 lg:px-8 lg:py-8">
       <div className="mx-auto w-full max-w-7xl space-y-5 sm:space-y-7 lg:space-y-8">
 
         <header className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent)] sm:text-sm">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[#F08068] sm:text-sm">
             Personal Growth
           </p>
           <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
@@ -96,13 +96,13 @@ async function AnalyticsContent() {
             <div
               className="flex h-24 w-24 shrink-0 items-center justify-center self-center rounded-full sm:h-28 sm:w-28"
               style={{
-                background: `conic-gradient(var(--accent) ${overallPercent * 3.6}deg, var(--input-bg) 0deg)`,
+                background: `conic-gradient(#F08068 ${overallPercent * 3.6}deg, #FFFCF9 0deg)`,
               }}
               role="img"
               aria-label={`${overallPercent}% overall completion`}
             >
-              <div className="flex h-[76px] w-[76px] items-center justify-center rounded-full bg-[var(--card-bg)] sm:h-[88px] sm:w-[88px]">
-                <span className="text-xl font-bold text-[var(--accent)] sm:text-2xl">
+              <div className="flex h-[76px] w-[76px] items-center justify-center rounded-full bg-[#FFFFFF] sm:h-[88px] sm:w-[88px]">
+                <span className="text-xl font-bold text-[#F08068] sm:text-2xl">
                   {overallPercent}%
                 </span>
               </div>
@@ -111,17 +111,17 @@ async function AnalyticsContent() {
 
           <div className={`mt-6 h-2.5 w-full overflow-hidden rounded-full sm:mt-8 ${softBackground}`}>
             <div
-              className="h-full rounded-full bg-[var(--accent)] transition-all duration-500"
+              className="h-full rounded-full bg-[#F08068] transition-all duration-500"
               style={{ width: `${overallPercent}%` }}
             />
           </div>
         </section>
 
         <section className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-          <div className={`${cardClass} p-4 sm:p-6 hover:border-[var(--accent)]`}>
+          <div className={`${cardClass} p-4 sm:p-6 hover:border-[#F08068]`}>
             <div className="flex items-center justify-between gap-3">
               <p className={`text-sm ${mutedText}`}>Total Habits</p>
-              <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${softBackground} text-xl text-[var(--accent)] sm:h-10 sm:w-10`}>
+              <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${softBackground} text-xl text-[#F08068] sm:h-10 sm:w-10`}>
                 ↗
               </div>
             </div>
@@ -130,10 +130,10 @@ async function AnalyticsContent() {
             </h3>
           </div>
 
-          <div className={`${cardClass} p-4 sm:p-6 hover:border-[var(--accent)]`}>
+          <div className={`${cardClass} p-4 sm:p-6 hover:border-[#F08068]`}>
             <div className="flex items-center justify-between gap-3">
               <p className={`text-sm ${mutedText}`}>Total Tasks</p>
-              <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${softBackground} text-xl text-[var(--accent)] sm:h-10 sm:w-10`}>
+              <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${softBackground} text-xl text-[#F08068] sm:h-10 sm:w-10`}>
                 ✓
               </div>
             </div>
@@ -142,14 +142,14 @@ async function AnalyticsContent() {
             </h3>
           </div>
 
-          <div className={`${cardClass} p-4 sm:p-6 hover:border-[var(--accent)] min-[420px]:col-span-2 lg:col-span-1`}>
+          <div className={`${cardClass} p-4 sm:p-6 hover:border-[#F08068] min-[420px]:col-span-2 lg:col-span-1`}>
             <div className="flex items-center justify-between gap-3">
               <p className={`text-sm ${mutedText}`}>Completed Activities</p>
-              <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${softBackground} text-xl text-[var(--accent)] sm:h-10 sm:w-10`}>
+              <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${softBackground} text-xl text-[#F08068] sm:h-10 sm:w-10`}>
                 ✓
               </div>
             </div>
-            <h3 className="mt-4 text-3xl font-bold text-[var(--accent)] sm:mt-5 sm:text-4xl">
+            <h3 className="mt-4 text-3xl font-bold text-[#F08068] sm:mt-5 sm:text-4xl">
               {totalCompleted}
             </h3>
           </div>
@@ -178,11 +178,11 @@ async function AnalyticsContent() {
               return (
                 <article
                   key={name}
-                  className={`${cardClass} min-w-0 space-y-5 p-4 hover:border-[var(--accent)] sm:space-y-6 sm:p-6`}
+                  className={`${cardClass} min-w-0 space-y-5 p-4 hover:border-[#F08068] sm:space-y-6 sm:p-6`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-3 sm:gap-4">
-                      <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${softBackground} text-xl font-bold text-[var(--accent)] sm:h-14 sm:w-14 sm:text-2xl`}>
+                      <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${softBackground} text-xl font-bold text-[#F08068] sm:h-14 sm:w-14 sm:text-2xl`}>
                         {icon}
                       </div>
 
@@ -196,7 +196,7 @@ async function AnalyticsContent() {
                       </div>
                     </div>
 
-                    <span className="text-2xl font-bold text-[var(--accent)] sm:text-3xl">
+                    <span className="text-2xl font-bold text-[#F08068] sm:text-3xl">
                       {percent}%
                     </span>
                   </div>
@@ -206,23 +206,23 @@ async function AnalyticsContent() {
                       <span className={mutedText}>
                         Completion Progress
                       </span>
-                      <span className="font-semibold text-[var(--text-primary)]">
+                      <span className="font-semibold text-[#40332F]">
                         {done}/{items.length}
                       </span>
                     </div>
 
                     <div className={`h-2.5 w-full overflow-hidden rounded-full ${softBackground}`}>
                       <div
-                        className="h-full rounded-full bg-[var(--accent)] transition-all duration-500"
+                        className="h-full rounded-full bg-[#F08068] transition-all duration-500"
                         style={{ width: `${percent}%` }}
                       />
                     </div>
                   </div>
 
-                  <div className="border-t border-[var(--border-color)] pt-4 sm:pt-5">
+                  <div className="border-t border-[#F2DED3] pt-4 sm:pt-5">
                     {items.length ? (
                       <p className={`text-sm ${mutedText}`}>
-                        <span className="font-semibold text-[var(--text-primary)]">
+                        <span className="font-semibold text-[#40332F]">
                           {done}
                         </span>{" "}
                         of {items.length} {name.toLowerCase()} completed

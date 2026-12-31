@@ -38,12 +38,12 @@ export default function TasksPage() {
 
   // THEME CLASSES
   const cardClass =
-    "rounded-xl border border-[var(--border-color)] bg-[var(--card-bg)] transition-colors duration-300";
+    "rounded-xl border border-[#F2DED3] bg-[#FFFFFF] transition-colors duration-300";
 
-  const mutedText = "text-[var(--text-secondary)]";
+  const mutedText = "text-[#918078]";
 
   const inputClass =
-    "min-w-0 rounded-xl border border-[var(--border-color)] bg-[var(--input-bg)] px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition placeholder:text-[var(--text-secondary)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/10";
+    "min-w-0 rounded-xl border border-[#F2DED3] bg-[#FFFCF9] px-4 py-3 text-sm text-[#40332F] outline-none transition placeholder:text-[#918078] focus:border-[#F08068] focus:ring-2 focus:ring-[#F08068]/10";
 
   // FETCH TASKS
   useEffect(() => {
@@ -132,7 +132,7 @@ export default function TasksPage() {
   const pendingTasks = totalTasks - completedTasks;
 
   return (
-    <main className="flex min-h-full w-full min-w-0 flex-col overflow-x-hidden bg-[var(--page-bg)] p-3 text-[var(--text-primary)] transition-colors duration-300 sm:p-4 lg:p-6">
+    <main className="flex min-h-full w-full min-w-0 flex-col overflow-x-hidden bg-[#FFF7F1] p-3 text-[#40332F] transition-colors duration-300 sm:p-4 lg:p-6">
 
       <div className="mx-auto flex min-h-full w-full max-w-7xl flex-col">
 
@@ -143,10 +143,10 @@ export default function TasksPage() {
             <div className="mb-1 flex items-center gap-2">
               <ListTodo
                 size={15}
-                className="text-[var(--accent)]"
+                className="text-[#F08068]"
               />
 
-              <p className="text-xs font-bold tracking-[0.15em] text-[var(--accent)]">
+              <p className="text-xs font-bold tracking-[0.15em] text-[#F08068]">
                 TASK MANAGEMENT
               </p>
             </div>
@@ -160,10 +160,10 @@ export default function TasksPage() {
             </p>
           </div>
 
-          <div className="hidden items-center gap-2 rounded-xl border border-[var(--border-color)] bg-[var(--card-bg)] px-4 py-3 sm:flex">
+          <div className="hidden items-center gap-2 rounded-xl border border-[#F2DED3] bg-[#FFFFFF] px-4 py-3 sm:flex">
             <Sparkles
               size={17}
-              className="text-[var(--accent)]"
+              className="text-[#F08068]"
             />
 
             <span className={`text-sm font-medium ${mutedText}`}>
@@ -185,7 +185,7 @@ export default function TasksPage() {
 
               <ClipboardList
                 size={19}
-                className="shrink-0 text-sky-500"
+                className="shrink-0 text-[#F08068]"
               />
             </div>
 
@@ -207,7 +207,7 @@ export default function TasksPage() {
 
               <CheckCircle2
                 size={19}
-                className="shrink-0 text-emerald-500"
+                className="shrink-0 text-[#6EAA7B]"
               />
             </div>
 
@@ -229,7 +229,7 @@ export default function TasksPage() {
 
               <Clock3
                 size={19}
-                className="shrink-0 text-amber-500"
+                className="shrink-0 text-[#C58B36]"
               />
             </div>
 
@@ -273,7 +273,7 @@ export default function TasksPage() {
             <button
               type="submit"
               disabled={!title.trim() || isLoading}
-              className="flex items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[var(--accent-contrast)] transition hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex items-center justify-center gap-2 rounded-xl bg-[#F08068] px-5 py-3 text-sm font-semibold text-[#FFFFFF] transition hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isLoading ? (
                 <Loader2 size={17} className="animate-spin" />
@@ -289,7 +289,7 @@ export default function TasksPage() {
 
         {/* ERROR MESSAGE */}
         {error && (
-          <div className="mb-4 shrink-0 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-500">
+          <div className="mb-4 shrink-0 rounded-xl border border-[#D95C5C]/30 bg-[#D95C5C]/10 p-3 text-sm text-[#D95C5C]">
             {error}
           </div>
         )}
@@ -310,7 +310,7 @@ export default function TasksPage() {
               </p>
             </div>
 
-            <span className="shrink-0 rounded-lg border border-[var(--border-color)] bg-[var(--input-bg)] px-3 py-2 text-xs font-medium text-[var(--accent)]">
+            <span className="shrink-0 rounded-lg border border-[#F2DED3] bg-[#FFFCF9] px-3 py-2 text-xs font-medium text-[#F08068]">
               {totalTasks} Tasks
             </span>
 
@@ -326,7 +326,7 @@ export default function TasksPage() {
                 <div className="text-center">
                   <Loader2
                     size={30}
-                    className="mx-auto animate-spin text-[var(--accent)]"
+                    className="mx-auto animate-spin text-[#F08068]"
                   />
 
                   <p className={`mt-3 text-sm ${mutedText}`}>
@@ -340,10 +340,10 @@ export default function TasksPage() {
               /* EMPTY STATE */
               <div className="flex min-h-60 flex-col items-center justify-center text-center">
 
-                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--input-bg)]">
+                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#FFFCF9]">
                   <ClipboardList
                     size={30}
-                    className="text-[var(--accent)]"
+                    className="text-[#F08068]"
                   />
                 </div>
 
@@ -370,7 +370,7 @@ export default function TasksPage() {
                   return (
                     <div
                       key={task._id}
-                      className="rounded-xl border border-[var(--border-color)] bg-[var(--input-bg)] p-4 transition duration-200 hover:border-[var(--accent)]/50"
+                      className="rounded-xl border border-[#F2DED3] bg-[#FFFCF9] p-4 transition duration-200 hover:border-[#F08068]/50"
                     >
 
                       {editId === task._id ? (
@@ -397,7 +397,7 @@ export default function TasksPage() {
                                 handleUpdateTask(task._id)
                               }
                               disabled={!editTitle.trim() || isLoading}
-                              className="flex items-center justify-center rounded-lg bg-[var(--accent)] p-3 text-[var(--accent-contrast)] transition hover:opacity-80 disabled:opacity-50"
+                              className="flex items-center justify-center rounded-lg bg-[#F08068] p-3 text-[#FFFFFF] transition hover:opacity-80 disabled:opacity-50"
                               aria-label="Save changes"
                             >
                               <Check size={18} />
@@ -409,7 +409,7 @@ export default function TasksPage() {
                                 setEditId(null);
                                 setEditTitle("");
                               }}
-                              className="flex items-center justify-center rounded-lg border border-[var(--border-color)] p-3 text-[var(--text-secondary)] transition hover:bg-[var(--card-bg)]"
+                              className="flex items-center justify-center rounded-lg border border-[#F2DED3] p-3 text-[#918078] transition hover:bg-[#FFFFFF]"
                               aria-label="Cancel editing"
                             >
                               <X size={18} />
@@ -428,10 +428,10 @@ export default function TasksPage() {
 
                             <div className="flex min-w-0 items-center gap-3">
 
-                              <div className="shrink-0 rounded-xl bg-[var(--card-bg)] p-3">
+                              <div className="shrink-0 rounded-xl bg-[#FFFFFF] p-3">
                                 <ClipboardList
                                   size={20}
-                                  className="text-[var(--accent)]"
+                                  className="text-[#F08068]"
                                 />
                               </div>
 
@@ -439,7 +439,7 @@ export default function TasksPage() {
 
                                 <h3 className={`break-words text-sm font-semibold ${
                                   isCompleted
-                                    ? "text-[var(--text-secondary)] line-through"
+                                    ? "text-[#918078] line-through"
                                     : ""
                                 }`}>
                                   {task.title}
@@ -464,8 +464,8 @@ export default function TasksPage() {
                             <span
                               className={`shrink-0 rounded-full border px-3 py-1 text-[11px] font-medium ${
                                 isCompleted
-                                  ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-500"
-                                  : "border-amber-500/20 bg-amber-500/10 text-amber-500"
+                                  ? "border-[#6EAA7B]/20 bg-[#6EAA7B]/10 text-[#6EAA7B]"
+                                  : "border-[#E6AC50]/25 bg-[#E6AC50]/10 text-[#C58B36]"
                               }`}
                             >
                               {isCompleted ? "Completed" : "Pending"}
@@ -474,7 +474,7 @@ export default function TasksPage() {
                           </div>
 
                           {/* DIVIDER */}
-                          <div className="my-4 border-t border-[var(--border-color)]" />
+                          <div className="my-4 border-t border-[#F2DED3]" />
 
                           {/* TASK STATUS */}
                           <div className="flex flex-col items-start justify-between gap-3 min-[480px]:flex-row min-[480px]:items-center">
@@ -491,8 +491,8 @@ export default function TasksPage() {
                               disabled={isUpdating}
                               className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-semibold transition-all disabled:cursor-not-allowed disabled:opacity-50 ${
                                 isCompleted
-                                  ? "border-amber-500/20 bg-amber-500/10 text-amber-500 hover:bg-amber-500/20"
-                                  : "border-emerald-500/20 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20"
+                                  ? "border-[#E6AC50]/25 bg-[#E6AC50]/10 text-[#C58B36] hover:bg-amber-500/20"
+                                  : "border-[#6EAA7B]/20 bg-[#6EAA7B]/10 text-[#6EAA7B] hover:bg-emerald-500/20"
                               }`}
                             >
                               {isUpdating ? (
@@ -516,7 +516,7 @@ export default function TasksPage() {
                           </div>
 
                           {/* DIVIDER */}
-                          <div className="my-4 border-t border-[var(--border-color)]" />
+                          <div className="my-4 border-t border-[#F2DED3]" />
 
                           {/* ACTION BUTTONS */}
                           <div className="flex flex-wrap justify-end gap-2">
@@ -527,7 +527,7 @@ export default function TasksPage() {
                                 setEditId(task._id);
                                 setEditTitle(task.title);
                               }}
-                              className="flex items-center gap-2 rounded-lg border border-[var(--border-color)] px-3 py-2 text-xs font-medium text-[var(--accent)] transition hover:bg-[var(--accent)]/10"
+                              className="flex items-center gap-2 rounded-lg border border-[#F2DED3] px-3 py-2 text-xs font-medium text-[#F08068] transition hover:bg-[#F08068]/10"
                             >
                               <Pencil size={14} />
                               Edit
@@ -538,7 +538,7 @@ export default function TasksPage() {
                               onClick={() =>
                                 handleDeleteTask(task._id)
                               }
-                              className="flex items-center gap-2 rounded-lg border border-red-500/20 px-3 py-2 text-xs font-medium text-red-500 transition hover:bg-red-500/10"
+                              className="flex items-center gap-2 rounded-lg border border-[#D95C5C]/20 px-3 py-2 text-xs font-medium text-[#D95C5C] transition hover:bg-[#D95C5C]/10"
                             >
                               <Trash2 size={14} />
                               Delete

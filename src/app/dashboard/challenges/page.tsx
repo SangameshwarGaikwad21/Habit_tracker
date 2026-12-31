@@ -76,33 +76,33 @@ export default function ChallengesPage() {
 
   const getDifficultyColor = (duration: number) => {
     if (duration <= 21) {
-      return "bg-emerald-500/10 text-emerald-600 border-emerald-500/20";
+      return "bg-[#6EAA7B]/10 text-[#5B9468] border-[#6EAA7B]/20";
     }
 
     if (duration <= 75) {
-      return "bg-amber-500/10 text-amber-600 border-amber-500/20";
+      return "bg-[#E6AC50]/10 text-[#C58B36] border-[#E6AC50]/25";
     }
 
-    return "bg-purple-500/10 text-purple-600 border-purple-500/20";
+    return "bg-[#FCE5D7] text-[#C96B50] border-[#F2DED3]";
   };
 
   // Common theme classes
   const cardClass =
-    "rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] p-4 transition-colors duration-300 sm:p-6";
+    "rounded-2xl border border-[#F2DED3] bg-[#FFFFFF] p-4 transition-colors duration-300 sm:p-6";
 
   const challengeCard =
-    "group rounded-xl border border-[var(--border-color)] bg-[var(--input-bg)] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)]";
+    "group rounded-xl border border-[#F2DED3] bg-[#FFFCF9] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#F08068]";
 
-  const mutedText = "text-[var(--text-secondary)]";
+  const mutedText = "text-[#918078]";
 
   return (
-    <main className="min-h-screen w-full min-w-0 overflow-x-hidden bg-[var(--page-bg)] p-3 text-[var(--text-primary)] transition-colors duration-300 sm:p-5 lg:p-8">
+    <main className="min-h-full w-full min-w-0 overflow-x-hidden bg-[#FFF7F1] p-3 text-[#40332F] transition-colors duration-300 sm:p-5 lg:p-8">
 
       {/* HEADER */}
       <header className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
 
         <div>
-          <p className="mb-2 text-sm font-semibold text-[var(--accent)]">
+          <p className="mb-2 text-sm font-semibold text-[#F08068]">
             PERSONAL GROWTH
           </p>
 
@@ -119,7 +119,7 @@ export default function ChallengesPage() {
           type="button"
           onClick={() => dispatch(fetchChallenges())}
           disabled={loading}
-          className="flex min-h-10 items-center gap-2 self-start text-sm text-[var(--accent)] transition hover:opacity-70 disabled:opacity-50 sm:self-auto"
+          className="flex min-h-10 items-center gap-2 self-start text-sm text-[#F08068] transition hover:opacity-70 disabled:opacity-50 sm:self-auto"
         >
           <RefreshCw
             size={17}
@@ -137,21 +137,21 @@ export default function ChallengesPage() {
           title="Available Challenges"
           value={challenges.length}
           icon={<Trophy size={23} />}
-          color="text-sky-500"
+          color="text-[#F08068]"
         />
 
         <StatCard
           title="Joined Challenges"
           value={joinedIds.length}
           icon={<Target size={23} />}
-          color="text-emerald-500"
+          color="text-[#6EAA7B]"
         />
 
         <StatCard
           title="Completed Challenges"
           value="—"
           icon={<Medal size={23} />}
-          color="text-amber-500"
+          color="text-[#C58B36]"
         />
 
       </section>
@@ -171,7 +171,7 @@ export default function ChallengesPage() {
 
         {/* SUCCESS MESSAGE */}
         {successMessage && (
-          <div className="mb-5 rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-3 text-sm text-emerald-600">
+          <div className="mb-5 rounded-xl border border-[#6EAA7B]/20 bg-[#6EAA7B]/10 p-3 text-sm text-[#5B9468]">
             <CheckCircle2 size={17} className="mr-2 inline" />
             {successMessage}
           </div>
@@ -179,7 +179,7 @@ export default function ChallengesPage() {
 
         {/* ACTION ERROR */}
         {actionError && (
-          <div className="mb-5 rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-500">
+          <div className="mb-5 rounded-xl border border-[#D95C5C]/20 bg-[#D95C5C]/10 p-3 text-sm text-[#D95C5C]">
             {actionError}
           </div>
         )}
@@ -190,7 +190,7 @@ export default function ChallengesPage() {
             {[1, 2, 3].map((item) => (
               <div
                 key={item}
-                className="h-52 animate-pulse rounded-xl bg-[var(--input-bg)]"
+                className="h-52 animate-pulse rounded-xl bg-[#FFFCF9]"
               />
             ))}
           </div>
@@ -206,7 +206,7 @@ export default function ChallengesPage() {
             <button
               type="button"
               onClick={() => dispatch(fetchChallenges())}
-              className="rounded-lg bg-[var(--accent)] px-5 py-2 font-semibold text-[var(--accent-contrast)] transition hover:opacity-80"
+              className="rounded-lg bg-[#F08068] px-5 py-2 font-semibold text-[#FFFFFF] transition hover:opacity-80"
             >
               Try Again
             </button>
@@ -219,7 +219,7 @@ export default function ChallengesPage() {
 
             <Sparkles
               size={40}
-              className="mx-auto mb-4 text-[var(--accent)]"
+              className="mx-auto mb-4 text-[#F08068]"
             />
 
             <h3 className="text-lg font-semibold">
@@ -250,7 +250,7 @@ export default function ChallengesPage() {
                   {/* CARD HEADER */}
                   <div className="mb-5 flex items-center justify-between">
 
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--accent)]/10 text-[var(--accent)]">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F08068]/10 text-[#F08068]">
                       <Trophy size={22} />
                     </div>
 
@@ -265,7 +265,7 @@ export default function ChallengesPage() {
                   </div>
 
                   {/* CONTENT */}
-                  <h3 className="text-lg font-semibold transition-colors group-hover:text-[var(--accent)]">
+                  <h3 className="text-lg font-semibold transition-colors group-hover:text-[#F08068]">
                     {challenge.title}
                   </h3>
 
@@ -277,7 +277,7 @@ export default function ChallengesPage() {
                   <div className={`mt-5 flex items-center gap-2 text-sm ${mutedText}`}>
                     <Clock
                       size={16}
-                      className="text-[var(--accent)]"
+                      className="text-[#F08068]"
                     />
 
                     <span>
@@ -286,7 +286,7 @@ export default function ChallengesPage() {
                   </div>
 
                   {/* FOOTER */}
-                  <div className="mt-5 border-t border-[var(--border-color)] pt-4">
+                  <div className="mt-5 border-t border-[#F2DED3] pt-4">
 
                     <button
                       type="button"
@@ -296,8 +296,8 @@ export default function ChallengesPage() {
                       disabled={isJoined || startingId !== null}
                       className={`flex w-full items-center justify-between text-sm font-semibold transition ${
                         isJoined
-                          ? "cursor-not-allowed text-emerald-500"
-                          : "text-[var(--accent)] hover:opacity-70 disabled:opacity-50"
+                          ? "cursor-not-allowed text-[#6EAA7B]"
+                          : "text-[#F08068] hover:opacity-70 disabled:opacity-50"
                       }`}
                     >
                       <span className="flex items-center gap-2">
@@ -363,11 +363,11 @@ function StatCard({
   color: string;
 }) {
   return (
-    <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] p-4 transition-colors duration-300 sm:p-6">
+    <div className="rounded-2xl border border-[#F2DED3] bg-[#FFFFFF] p-4 transition-colors duration-300 sm:p-6">
 
       <div className="mb-5 flex items-center justify-between">
 
-        <p className="text-sm text-[var(--text-secondary)]">
+        <p className="text-sm text-[#918078]">
           {title}
         </p>
 
@@ -377,7 +377,7 @@ function StatCard({
 
       </div>
 
-      <h3 className="text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
+      <h3 className="text-2xl font-bold text-[#40332F] sm:text-3xl">
         {value}
       </h3>
 

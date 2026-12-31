@@ -120,22 +120,22 @@ export default function HabitsPage() {
   };
 
   const cardClass =
-    "rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] p-5";
+    "rounded-2xl border border-[#F2DED3] bg-white p-5";
 
   const inputClass =
-    "w-full rounded-xl border border-[var(--border-color)] bg-[var(--input-bg)] px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition placeholder:text-[var(--text-secondary)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/10";
+    "w-full rounded-xl border border-[#F2DED3] bg-[#FFF9F5] px-4 py-3 text-sm text-[#40332F] outline-none transition placeholder:text-[#918078] focus:border-[#F08068] focus:ring-2 focus:ring-[#F08068]/15";
 
   const primaryButton =
-    "rounded-xl bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[var(--accent-contrast)] transition hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-50";
+    "rounded-xl bg-[#F08068] px-5 py-3 text-sm font-semibold text-white transition hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-50";
 
   return (
-    <main className="min-h-screen w-full min-w-0 overflow-x-hidden bg-[var(--page-bg)] p-3 text-[var(--text-primary)] sm:p-5 lg:p-8">
+    <div className="min-h-full w-full min-w-0 overflow-x-hidden bg-[#FFF7F1] text-[#40332F]">
       <div className="mx-auto w-full max-w-7xl space-y-5 sm:space-y-7 lg:space-y-8">
 
         {/* HEADER */}
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
           <div>
-            <p className="text-sm font-medium text-[var(--accent)]">
+            <p className="text-sm font-medium text-[#C96B50]">
               HABIT MANAGEMENT
             </p>
 
@@ -143,7 +143,7 @@ export default function HabitsPage() {
               My Habits
             </h1>
 
-            <p className="mt-2 text-sm text-[var(--text-secondary)]">
+            <p className="mt-2 text-sm text-[#918078]">
               Build consistency, one habit at a time.
             </p>
           </div>
@@ -193,7 +193,7 @@ export default function HabitsPage() {
               Create a New Habit
             </h2>
 
-            <p className="mt-1 text-sm text-[var(--text-secondary)]">
+            <p className="mt-1 text-sm text-[#918078]">
               What do you want to improve today?
             </p>
 
@@ -233,7 +233,7 @@ export default function HabitsPage() {
                   setTitle("");
                   dispatch(clearHabitMessages());
                 }}
-                className="mt-4 text-sm text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
+                className="mt-4 text-sm text-[#918078] transition hover:text-[#40332F]"
               >
                 Cancel
               </button>
@@ -246,27 +246,27 @@ export default function HabitsPage() {
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-xl font-semibold">All Habits</h2>
-              <p className="mt-1 text-sm text-[var(--text-secondary)]">
+              <p className="mt-1 text-sm text-[#918078]">
                 Track your daily activities.
               </p>
             </div>
 
-            <span className="rounded-lg border border-[var(--border-color)] bg-[var(--card-bg)] px-3 py-2 text-xs text-[var(--text-secondary)]">
+            <span className="rounded-lg border border-[#F2DED3] bg-white px-3 py-2 text-xs text-[#918078]">
               {habits.length} Total
             </span>
           </div>
 
           {isFetching ? (
             <div className={`${cardClass} py-16 text-center`}>
-              <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-[var(--accent)]/30 border-t-[var(--accent)]" />
+              <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-[#F08068]/30 border-t-[#F08068]" />
 
-              <p className="mt-4 text-sm text-[var(--text-secondary)]">
+              <p className="mt-4 text-sm text-[#918078]">
                 Loading your habits...
               </p>
             </div>
           ) : habits.length === 0 ? (
             <div className={`${cardClass} flex flex-col items-center justify-center border-dashed px-5 py-16 text-center`}>
-              <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--accent)]/10 text-3xl text-[var(--accent)]">
+              <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#FCE5D7] text-3xl text-[#C96B50]">
                 +
               </div>
 
@@ -274,7 +274,7 @@ export default function HabitsPage() {
                 No habits created yet
               </h3>
 
-              <p className="mt-2 max-w-sm text-sm text-[var(--text-secondary)]">
+              <p className="mt-2 max-w-sm text-sm text-[#918078]">
                 Start building better habits today. Create your first habit and track your progress.
               </p>
 
@@ -290,7 +290,7 @@ export default function HabitsPage() {
               {habits.map((habit) => (
                 <article
                   key={habit._id}
-                  className={`${cardClass} transition hover:border-[var(--accent)]/50`}
+                  className={`${cardClass} transition hover:border-[#F08068]/50`}
                 >
                   {editingId === habit._id ? (
                     <form onSubmit={handleUpdate}>
@@ -321,7 +321,7 @@ export default function HabitsPage() {
                             setEditingId(null);
                             setEditingTitle("");
                           }}
-                          className="rounded-lg border border-[var(--border-color)] px-4 py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                          className="rounded-lg border border-[#F2DED3] px-4 py-2 text-sm text-[#918078] hover:text-[#40332F]"
                         >
                           Cancel
                         </button>
@@ -331,7 +331,7 @@ export default function HabitsPage() {
                     <>
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex min-w-0 items-center gap-3">
-                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--accent)]/10 text-xl text-[var(--accent)]">
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FCE5D7] text-xl text-[#C96B50]">
                             ◈
                           </div>
 
@@ -340,7 +340,7 @@ export default function HabitsPage() {
                               {habit.title}
                             </h3>
 
-                            <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                            <p className="mt-1 text-xs text-[#918078]">
                               {new Date(habit.date).toLocaleDateString(
                                 "en-IN",
                                 {
@@ -366,13 +366,13 @@ export default function HabitsPage() {
                         </span>
                       </div>
 
-                      <div className="mt-5 border-t border-[var(--border-color)] pt-4">
+                      <div className="mt-5 border-t border-[#F2DED3] pt-4">
                         <div className="flex items-center justify-between text-xs">
-                          <span className="text-[var(--text-secondary)]">
+                          <span className="text-[#918078]">
                             Habit status
                           </span>
 
-                          <span className="font-medium text-[var(--accent)]">
+                          <span className="font-medium text-[#C96B50]">
                             {habit.status === "completed"
                               ? "Done for today"
                               : "Keep going"}
@@ -388,8 +388,8 @@ export default function HabitsPage() {
                         disabled={updatingHabitId === habit._id}
                         className={`mt-4 w-full rounded-xl px-4 py-3 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
                           habit.status === "completed"
-                            ? "border border-[var(--border-color)] bg-[var(--input-bg)] text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                            : "bg-[var(--accent)] text-[var(--accent-contrast)] hover:opacity-85"
+                            ? "border border-[#F2DED3] bg-[#FFF9F5] text-[#918078] hover:border-[#F08068] hover:text-[#C96B50]"
+                            : "bg-[#F08068] text-white hover:opacity-85"
                         }`}
                       >
                         {updatingHabitId === habit._id
@@ -399,12 +399,12 @@ export default function HabitsPage() {
                             : "✓ Mark as Done"}
                       </button>
 
-                      <div className="mt-5 flex flex-wrap justify-end gap-2 border-t border-[var(--border-color)] pt-4">
+                      <div className="mt-5 flex flex-wrap justify-end gap-2 border-t border-[#F2DED3] pt-4">
                         <button
                           onClick={() =>
                             handleEdit(habit._id, habit.title)
                           }
-                          className="rounded-lg border border-[var(--border-color)] px-4 py-2 text-sm font-medium text-[var(--accent)] transition hover:bg-[var(--accent)]/10"
+                          className="rounded-lg border border-[#F2DED3] px-4 py-2 text-sm font-medium text-[#C96B50] transition hover:bg-[#FCE5D7]"
                         >
                           Edit
                         </button>
@@ -427,7 +427,7 @@ export default function HabitsPage() {
           )}
         </section>
       </div>
-    </main>
+    </div>
   );
 }
 
@@ -441,13 +441,13 @@ function StatCard({
   icon: string;
 }) {
   return (
-    <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] p-4 transition hover:border-[var(--accent)]/40 sm:p-5">
+    <div className="rounded-2xl border border-[#F2DED3] bg-white p-4 transition hover:border-[#F08068]/40 sm:p-5">
       <div className="flex items-center justify-between">
-        <p className="text-sm text-[var(--text-secondary)]">{title}</p>
-        <span className="text-2xl text-[var(--accent)]">{icon}</span>
+        <p className="text-sm text-[#918078]">{title}</p>
+        <span className="text-2xl text-[#C96B50]">{icon}</span>
       </div>
 
-      <h3 className="mt-4 text-3xl font-bold text-[var(--text-primary)]">
+      <h3 className="mt-4 text-3xl font-bold text-[#40332F]">
         {value}
       </h3>
     </div>
